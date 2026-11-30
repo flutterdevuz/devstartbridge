@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevStartBridge — Mentor Boshqaruv Paneli (Mentor Portal)</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/mentor.css?v=2.1">
+  <style>
+    /* Boshqaruv paneli avtorizatsiyadan o'tgandagina ko'rinadi */
+    .admin-layout {
+      display: none !important;
+    }
+    body.authenticated .admin-layout {
+      display: flex !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==============================================================================
+       MANAGER & MENTOR LOGIN OVERLAY (MUSTAQIL XAVFSIZ KIRISH OYNASI)
+       ============================================================================== -->
+  <div class="admin-login-overlay" id="managerLoginOverlay" style="display:flex;">
+    <div class="admin-login-card">
+      <div class="login-header-logo">
+        <svg width="44" height="36" viewBox="0 0 43 34" fill="none" stroke="#a855f7" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 2 11 V 3 C 2 2.5 2.5 2 3.2 2 H 16.5 C 17.2 2 17.5 2.5 17.5 3 V 7"/>
+          <path d="M 25.5 7 V 3 C 25.5 2.5 25.8 2 26.5 2 H 39.8 C 40.5 2 41 2.5 41 3 V 11"/>
+          <path d="M 0.5 21.5 L 21.5 11 L 42.5 21.5"/>
+          <path d="M 2 22.5 V 31 C 2 31.5 2.5 32 3.2 32 H 15.5 C 16.2 32 16.5 31.5 16.5 31 V 19.5"/>
+          <path d="M 26.5 19.5 V 31 C 26.5 31.5 26.8 32 27.5 32 H 39.8 C 40.5 32 41 31.5 41 31 V 22.5"/>
+        </svg>
+        <h2 style="font-size:22px; font-weight:800; color:var(--dark-navy); margin-top:12px;">DevStartBridge</h2>
+        <span class="mentor-badge" style="display:inline-block; margin-top:4px;">MENEJER & MENTOR PORTALI</span>
+      </div>
+
+      <form onsubmit="handleManagerLoginSubmit(event)">
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label">Telefon Raqami / Gmail (Login) <span class="req">*</span></label>
+          <input type="text" class="form-input" id="loginManagerPhone" placeholder="+998901234567 yoki email" required autofocus>
+        </div>
+
+        <div class="form-group" style="margin-bottom:20px;">
+          <label class="form-label">Parol / 4 xonali PIN <span class="req">*</span></label>
+          <input type="password" class="form-input" id="loginManagerPassword" placeholder="Parol yoki 4 xonali PIN" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%; padding:12px; font-size:14px; font-weight:700; background:var(--mentor-primary); border-color:var(--mentor-primary);">
+          🔐 Tizimga Kirish
+        </button>
+
+        <div style="margin-top:18px; text-align:center;">
+          <a href="/" onclick="redirectToMainSite(event)" style="font-size:13px; color:var(--text-muted); text-decoration:none; font-weight:600; display:inline-flex; align-items:center; gap:6px; transition: color 0.2s;" onmouseover="this.style.color='var(--mentor-primary)'" onmouseout="this.style.color='var(--text-muted)'">
+            ← Asosiy Saytga Qaytish
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="sidebar-logo">
+          <svg width="32" height="26" viewBox="0 0 43 34" fill="none" stroke="#a855f7" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 2 11 V 3 C 2 2.5 2.5 2 3.2 2 H 16.5 C 17.2 2 17.5 2.5 17.5 3 V 7"/>
+            <path d="M 25.5 7 V 3 C 25.5 2.5 25.8 2 26.5 2 H 39.8 C 40.5 2 41 2.5 41 3 V 11"/>
+            <path d="M 0.5 21.5 L 21.5 11 L 42.5 21.5"/>
+            <path d="M 2 22.5 V 31 C 2 31.5 2.5 32 3.2 32 H 15.5 C 16.2 32 16.5 31.5 16.5 31 V 19.5"/>
+            <path d="M 26.5 19.5 V 31 C 26.5 31.5 26.8 32 27.5 32 H 39.8 C 40.5 32 41 31.5 41 31 V 22.5"/>
+          </svg>
+          <div>
+            <div class="sidebar-logo-text">DevStartBridge</div>
+            <span class="mentor-badge">MENTOR PORTAL</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Asosiy Bo'limlar</div>
+        <a class="sidebar-nav-item active" data-tab="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Boshqaruv Paneli</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="startups">
+          <span class="nav-icon">🚀</span>
+          <span>Mening Startaplarim</span>
+          <span class="nav-count" id="navCountStartups">0</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="sessions">
+          <span class="nav-icon">📅</span>
+          <span>Konsultatsiyalar</span>
+          <span class="nav-count" id="navCountSessions">0</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="evaluations">
+          <span class="nav-icon">📝</span>
+          <span>Startaplarni Baholash</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="tasks">
+          <span class="nav-icon">📋</span>
+          <span>Roadmap & Topshiriqlar</span>
+          <span class="nav-count" id="navCountTasks">0</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="notifications">
+          <span class="nav-icon">📢</span>
+          <span>Xabarnomalar & AI</span>
+        </a>
+
+        <div class="nav-section-title" style="margin-top: 14px;">Profil & Sozlamalar</div>
+        <a class="sidebar-nav-item" data-tab="profile">
+          <span class="nav-icon">👤</span>
+          <span>Mentor Profili</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/admin" class="btn-xs-preset" style="display:flex; justify-content:center; padding:7px; margin-bottom:6px; text-decoration:none; color:#1e293b;">
+          🛡️ Admin Panelga O'tish
+        </a>
+        <a href="/" class="btn-xs-preset" style="display:flex; justify-content:center; padding:7px; text-decoration:none; color:#64748b;">
+          🌐 Asosiy Saytga O'tish
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN WRAPPER -->
+    <main class="admin-main">
+      
+      <!-- TOPBAR -->
+      <header class="admin-topbar">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <h1 class="topbar-title" id="topbarPageTitle">Mentor Boshqaruv Paneli</h1>
+          <span class="status-badge available" style="font-size:11px;">● Mentor Rejimi Faol</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn-secondary" onclick="openSessionModal()" style="font-weight:600;">
+            📅 + Yangi Sessiya
+          </button>
+          <button class="btn-primary" onclick="openEvaluationModal()" style="background:var(--mentor-primary); border-color:var(--mentor-primary); font-weight:600;">
+            📝 + Startapni Baholash
+          </button>
+
+          <div style="display:flex; align-items:center; gap:10px; margin-left:8px; padding-left:12px; border-left:1px solid var(--admin-border);">
+            <div class="user-chip" id="topbarMentorChip">
+              <div class="user-avatar" id="topbarMentorAvatar" style="background:var(--mentor-primary);">M</div>
+              <div class="user-info">
+                <div class="user-name" id="topbarMentorName">Mentor</div>
+                <div class="user-role" id="topbarMentorRole">MENTOR</div>
+              </div>
+            </div>
+            <button class="btn-secondary" style="padding: 7px 12px; color: var(--danger);" onclick="mentorLogout()" title="Tizimdan chiqish">
+              Chiqish
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENT BODY -->
+      <div class="admin-content">
+
+        <!-- ================= TAB 1: DASHBOARD ================= -->
+        <div class="admin-tab active" id="tab-dashboard">
+          
+          <!-- KPI Cards -->
+          <div class="stats-grid">
+            <div class="stat-card blue">
+              <div class="stat-info">
+                <span class="stat-label">Nazoratdagi Startaplar</span>
+                <span class="stat-val" id="kpiStartupsCount">0</span>
+                <span class="stat-sub">↑ Faol kuzatilayotgan jamoalar</span>
+              </div>
+              <div class="stat-icon-wrap blue">🚀</div>
+            </div>
+
+            <div class="stat-card amber">
+              <div class="stat-info">
+                <span class="stat-label">Kutilayotgan Konsultatsiyalar</span>
+                <span class="stat-val" id="kpiUpcomingCount">0</span>
+                <span class="stat-sub">📅 Yaqin kunlardagi uchrashuvlar</span>
+              </div>
+              <div class="stat-icon-wrap amber">📅</div>
+            </div>
+
+            <div class="stat-card green">
+              <div class="stat-info">
+                <span class="stat-label">O'tkazilgan Sessiyalar</span>
+                <span class="stat-val" id="kpiCompletedCount">0</span>
+                <span class="stat-sub">✓ Muvaffaqiyatli maslahatlar</span>
+              </div>
+              <div class="stat-icon-wrap green">✅</div>
+            </div>
+
+            <div class="stat-card purple">
+              <div class="stat-info">
+                <span class="stat-label">Mentorlik Reytingi</span>
+                <span class="stat-val" id="kpiMentorRating">5.0</span>
+                <span class="stat-sub" id="kpiReviewsCount">⭐ 18 ta startap bahosi</span>
+              </div>
+              <div class="stat-icon-wrap purple">⭐</div>
+            </div>
+          </div>
+
+          <!-- Split Dashboard View -->
+          <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; margin-bottom: 24px;">
+            
+            <!-- Yaqinlashayotgan Konsultatsiyalar -->
+            <div class="table-card">
+              <div class="table-header-box" style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="table-header-title">📅 Yaqinlashayotgan Konsultatsiyalar</div>
+                <button class="btn-xs-preset" onclick="loadMentorDashboard()">🔄 Yangilash</button>
+              </div>
+              <div style="padding: 16px;" id="dashboardUpcomingSessionsContainer">
+                <!-- JS orqali to'ldiriladi -->
+              </div>
+            </div>
+
+            <!-- So'nggi Baholangan Startaplar -->
+            <div class="table-card">
+              <div class="table-header-box" style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="table-header-title">📝 So'nggi Baholangan Startaplar</div>
+                <button class="btn-xs-preset" onclick="openEvaluationModal()">+ Baholash</button>
+              </div>
+              <div style="padding: 16px;" id="dashboardRecentEvalsContainer">
+                <!-- JS orqali to'ldiriladi -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ================= TAB 2: STARTUPLAR ================= -->
+        <div class="admin-tab" id="tab-startups">
+          <div class="table-card">
+            <div class="table-header-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <div style="display:flex; gap:10px; flex:1; max-width:600px;">
+                <input type="text" id="filterStartupSearch" class="form-input" placeholder="Startap nomi yoki yo'nalishi bo'yicha qidirish..." oninput="handleStartupFilter()">
+                <select id="filterStartupStage" class="form-input" style="max-width:180px;" onchange="handleStartupFilter()">
+                  <option value="ALL">Barcha Bosqichlar</option>
+                  <option value="IDEA">G'oya (IDEA)</option>
+                  <option value="MVP">MVP (Sinov nusxasi)</option>
+                  <option value="LAUNCHED">Ishga tushirilgan</option>
+                  <option value="SCALE">O'sish bosqichida</option>
+                </select>
+              </div>
+              <button class="btn-primary" onclick="openEvaluationModal()" style="background:var(--mentor-primary); border-color:var(--mentor-primary);">
+                + Startapni Baholash
+              </button>
+            </div>
+
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Startap Nomi</th>
+                  <th>Kategoriya</th>
+                  <th>Bosqich</th>
+                  <th>Asoschi</th>
+                  <th>Roadmap Progressi</th>
+                  <th>Mentor Bahosi</th>
+                  <th style="text-align:right;">Amallar</th>
+                </tr>
+              </thead>
+              <tbody id="startupsTableBody">
+                <!-- JS orqali to'ldiriladi -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= TAB 3: SESSIYALAR ================= -->
+        <div class="admin-tab" id="tab-sessions">
+          <div class="table-card">
+            <div class="table-header-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <div style="display:flex; gap:10px; align-items:center;">
+                <div class="table-header-title">📅 Maslahat Sessiyalari va Taqvim</div>
+                <select id="filterSessionStatus" class="form-input" style="max-width:180px;" onchange="loadMentorSessions()">
+                  <option value="ALL">Barcha Holatlar</option>
+                  <option value="CONFIRMED">Tasdiqlangan</option>
+                  <option value="PENDING">Kutilmoqda</option>
+                  <option value="COMPLETED">Yakunlangan</option>
+                  <option value="CANCELLED">Bekor qilingan</option>
+                </select>
+              </div>
+              <button class="btn-primary" onclick="openSessionModal()" style="background:var(--mentor-primary); border-color:var(--mentor-primary);">
+                + Yangi Sessiya Belgilash
+              </button>
+            </div>
+
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Vaqt & Sana</th>
+                  <th>Startap & Asoschi</th>
+                  <th>Mavzu</th>
+                  <th>Uchrashuv Havolasi</th>
+                  <th>Holat</th>
+                  <th style="text-align:right;">Amallar</th>
+                </tr>
+              </thead>
+              <tbody id="sessionsTableBody">
+                <!-- JS orqali to'ldiriladi -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= TAB 4: BAHOLASH (EVALUATIONS) ================= -->
+        <div class="admin-tab" id="tab-evaluations">
+          <div class="table-card">
+            <div class="table-header-box" style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="table-header-title">📝 Startap Diagnostikasi va Pitch Deck Baholari</div>
+              <button class="btn-primary" onclick="openEvaluationModal()" style="background:var(--mentor-primary); border-color:var(--mentor-primary);">
+                + Yangi Startapni Baholash
+              </button>
+            </div>
+
+            <div style="padding: 20px;" id="evaluationsCardsContainer">
+              <!-- JS orqali to'ldiriladi -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TAB 5: ROADMAP & TOPSHIRIQLAR ================= -->
+        <div class="admin-tab" id="tab-tasks">
+          <div class="table-card">
+            <div class="table-header-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <div class="table-header-title">📋 Startap Jamoalari Uchun Roadmap Topshiriqlari</div>
+              <button class="btn-primary" onclick="openActionItemModal()" style="background:var(--mentor-primary); border-color:var(--mentor-primary);">
+                + Yangi Topshiriq Belgilash
+              </button>
+            </div>
+
+            <div style="padding: 20px;" id="actionItemsContainer">
+              <!-- JS orqali to'ldiriladi -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TAB: XABARNOMALAR & AI MASLAHAT ================= -->
+        <div class="admin-tab" id="tab-notifications">
+          <div style="max-width: 850px; margin: 0 auto; display:flex; flex-direction:column; gap:22px;">
+
+            <!-- Header -->
+            <div class="table-card" style="padding: 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <div>
+                <div class="table-header-title">📢 Startaplarga Xabarnoma & AI Maslahat Yuborish</div>
+                <div style="font-size: 13px; color: var(--mentor-muted); margin-top: 4px;">
+                  Menti asoschilarga in-app bildirishnoma va Firebase Push orqali mentorlik ko'rsatmalari yuboring.
+                </div>
+              </div>
+              <span style="background: rgba(16, 185, 129, 0.12); color: #059669; border: 1px solid rgba(16, 185, 129, 0.3); padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">
+                🔥 Firebase FCM Integratsiya
+              </span>
+            </div>
+
+            <!-- AI Mentor Generator Box -->
+            <div class="table-card" style="padding: 22px; background: linear-gradient(135deg, #fdf4ff 0%, #f0fdf4 100%); border: 1.5px solid #e9d5ff;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+                <div style="font-size: 15px; font-weight: 800; color: #7e22ce; display:flex; align-items:center; gap:8px;">
+                  🤖 AI Mentor Maslahatini Tuzish
+                </div>
+                <span style="background: #a855f7; color: #fff; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 800;">
+                  Mentor AI
+                </span>
+              </div>
+              <p style="font-size: 12.5px; color: #4b5563; margin-bottom: 14px;">
+                AI tanlangan startapning joriy bosqichi va kamchiliklarini tahlil qilib, asoschiga eng dolzarb mentorlik maslahati va harakatlar rejasini shakllantiradi.
+              </p>
+
+              <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;">
+                <input type="text" class="form-input" id="mentorAiPrompt" placeholder="Masalan: Unit-iqtisodiyot, Pitch Deck yangilash yoki mijozlar suhbati..." style="background:#fff;">
+                <button type="button" class="btn-primary" onclick="generateMentorAINotification()" id="btnMentorAiGenerate" style="background: #7e22ce; border-color:#7e22ce; white-space:nowrap; padding: 10px 18px;">
+                  ⚡ AI Maslahat Tuzish
+                </button>
+              </div>
+
+              <div id="mentorAiReasoningBox" style="display:none; margin-top: 12px; padding: 10px 12px; background: #fff; border-radius: 8px; border-left: 4px solid #7e22ce; font-size: 12px; color: #1e293b;">
+                <strong>💡 AI Tahlil Asosi:</strong> <span id="mentorAiReasoningText"></span>
+              </div>
+            </div>
+
+            <!-- Notification Form -->
+            <div class="table-card" style="padding: 24px;">
+              <form onsubmit="handleSendMentorNotification(event)">
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <label class="form-label">Qabul qiluvchi Startap / Asoschi *</label>
+                  <select id="mentorNotifRecipientSelect" class="form-input" required>
+                    <option value="ALL">🚀 Barcha Startap Asoschilari</option>
+                    <!-- JS orqali to'ldiriladi -->
+                  </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <label class="form-label">Xabar Sarlavhasi *</label>
+                  <input type="text" id="mentorNotifTitle" class="form-input" placeholder="Masalan: 💡 Mentor Tavsiyasi: Pitch Deckni yangilang" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <label class="form-label">Qisqa taglavha</label>
+                  <input type="text" id="mentorNotifSubtitle" class="form-input" placeholder="Mentor Tahliliy Eslatmasi">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <label class="form-label" style="margin-bottom:0;">Xabar Matni *</label>
+                    <button type="button" onclick="insertMentorTemplate()" style="font-size:12px; font-weight:600; padding:3px 10px; background:#f3e8ff; color:#7e22ce; border:1px solid #d8b4fe; border-radius:6px; cursor:pointer;">
+                      🎓 Shabloni to'ldirish
+                    </button>
+                  </div>
+                  <textarea id="mentorNotifMessage" class="form-textarea" rows="4" placeholder="Asoschiga yo'llangan mentorlik tavsiyasi yoki yo'riqnomasi..." required></textarea>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                  <label class="form-label">Yo'naltiruvchi havola (Action URL)</label>
+                  <input type="text" id="mentorNotifActionUrl" class="form-input" placeholder="Masalan: /projects/1 yoki /pitch-deck">
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap: 10px;">
+                  <button type="reset" class="btn-secondary">Tozalash</button>
+                  <button type="submit" class="btn-primary" id="btnSendMentorNotif" style="background:var(--mentor-primary); border-color:var(--mentor-primary); padding: 10px 22px;">
+                    🚀 Xabarnoma & Push Yuborish
+                  </button>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================= TAB 6: MENTOR PROFILI ================= -->
+        <div class="admin-tab" id="tab-profile">
+          <div class="table-card" style="max-width: 800px; padding: 24px;">
+            <div class="table-header-title" style="margin-bottom: 20px;">👤 Mentor Profil Sozlamalari</div>
+            
+            <form id="mentorProfileForm" onsubmit="handleMentorProfileSubmit(event)">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                <div>
+                  <label class="form-label">Mentor Unvoni (Title) *</label>
+                  <input type="text" id="profTitle" class="form-input" required placeholder="Masalan: Senior Startup Advisor">
+                </div>
+                <div>
+                  <label class="form-label">Kompaniya / Tashkilot</label>
+                  <input type="text" id="profCompany" class="form-input" placeholder="Masalan: Plug and Play, IT Park, Google">
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                <div>
+                  <label class="form-label">Mentorlik Tajribasi (Yil)</label>
+                  <input type="number" step="0.5" id="profExpYears" class="form-input" placeholder="Masalan: 7.5">
+                </div>
+                <div>
+                  <label class="form-label">Konsultatsiya Narxi (so'm / soat)</label>
+                  <input type="number" id="profRate" class="form-input" placeholder="0 bo'lsa tekin maslahat">
+                </div>
+              </div>
+
+              <div style="margin-bottom: 16px;">
+                <label class="form-label">Ekspertiza Sohalari (Vergul bilan ajrating)</label>
+                <input type="text" id="profExpertise" class="form-input" placeholder="FinTech, EdTech, AI, Go-to-Market, Pitching, B2B SaaS">
+              </div>
+
+              <div style="margin-bottom: 16px;">
+                <label class="form-label">Mentor Haqida Qisqacha (Bio)</label>
+                <textarea id="profBio" class="form-input" rows="4" placeholder="Tajribangiz va startaplarga qanday sohalarda ko'maklasha olishingiz haqida..."></textarea>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+                <div>
+                  <label class="form-label">LinkedIn Profili Havolasi</label>
+                  <input type="url" id="profLinkedin" class="form-input" placeholder="https://linkedin.com/in/username">
+                </div>
+                <div>
+                  <label class="form-label">Telegram Handle</label>
+                  <input type="text" id="profTelegram" class="form-input" placeholder="@username">
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="submit" class="btn-primary" style="background:var(--mentor-primary); border-color:var(--mentor-primary); padding:10px 24px;">
+                  💾 Profilni Saqlash
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ==============================================================================
+       MODALS
+       ============================================================================== -->
+
+  <!-- 1. SESSION MODAL -->
+  <div class="modal-overlay" id="sessionModal">
+    <div class="modal-box" style="max-width: 580px;">
+      <div class="modal-header">
+        <h3 class="modal-title">📅 Yangi Konsultatsiya Sessiyasi Belgilash</h3>
+        <button type="button" class="btn-close-modal" onclick="closeMentorModal('sessionModal')">&times;</button>
+      </div>
+      <form id="sessionForm" onsubmit="handleSessionSubmit(event)">
+        <div class="modal-body">
+          <div style="margin-bottom: 14px;">
+            <label class="form-label">Startap Loyihasi *</label>
+            <select id="sessionProjectId" class="form-input" required>
+              <!-- JS orqali loyihalar to'ldiriladi -->
+            </select>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <label class="form-label">Konsultatsiya Mavzusi *</label>
+            <input type="text" id="sessionTopic" class="form-input" required placeholder="Masalan: Go-to-market strategiyasi va birinchi sotuvlar">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; margin-bottom: 14px;">
+            <div>
+              <label class="form-label">Uchrashuv Vaqti (Sana va Soat) *</label>
+              <input type="datetime-local" id="sessionDate" class="form-input" required>
+            </div>
+            <div>
+              <label class="form-label">Davomiyligi (Daqiqa)</label>
+              <select id="sessionDuration" class="form-input">
+                <option value="30">30 daqiqa</option>
+                <option value="45" selected>45 daqiqa</option>
+                <option value="60">60 daqiqa</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <label class="form-label">Video Uchrashuv Havolasi (Google Meet / Zoom)</label>
+            <input type="url" id="sessionLink" class="form-input" value="https://meet.google.com/dev-start-mentor" placeholder="https://meet.google.com/...">
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <label class="form-label">Startap Egasining Maqsadi / Savollari</label>
+            <textarea id="sessionGoals" class="form-input" rows="2" placeholder="Maslahatdan kutilayotgan asosiy natijalar..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeMentorModal('sessionModal')">Bekor qilish</button>
+          <button type="submit" class="btn-primary" style="background:var(--mentor-primary); border-color:var(--mentor-primary);">
+            Tasdiqlash & Belgilash
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. SESSION NOTES MODAL -->
+  <div class="modal-overlay" id="sessionNotesModal">
+    <div class="modal-box" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 class="modal-title">📝 Sessiya Xulosasi va Maxfiy Tavsiyalar</h3>
+        <button type="button" class="btn-close-modal" onclick="closeMentorModal('sessionNotesModal')">&times;</button>
+      </div>
+      <form id="sessionNotesForm" onsubmit="handleSessionNotesSubmit(event)">
+        <input type="hidden" id="notesSessionId">
+        <div class="modal-body">
+          <div style="margin-bottom: 16px;">
+            <label class="form-label">Mentor Xulosalari va Keyingi Qadamlar</label>
+            <textarea id="sessionNotesText" class="form-input" rows="7" placeholder="Suhbat davomida aniqlangan asosiy to'siqlar, startap jamoasiga berilgan yo'l-yo'riqlar va tavsiyalar..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeMentorModal('sessionNotesModal')">Yopish</button>
+          <button type="submit" class="btn-primary" style="background:var(--mentor-primary); border-color:var(--mentor-primary);">
+            Saqlash
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. ACTION ITEM MODAL -->
+  <div class="modal-overlay" id="actionItemModal">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 class="modal-title">📋 Startapga Yangi Topshiriq Belgilash</h3>
+        <button type="button" class="btn-close-modal" onclick="closeMentorModal('actionItemModal')">&times;</button>
+      </div>
+      <form id="actionItemForm" onsubmit="handleActionItemSubmit(event)">
+        <div class="modal-body">
+          <div style="margin-bottom: 14px;">
+            <label class="form-label">Qaysi Startap Uchun? *</label>
+            <select id="actionProjectId" class="form-input" required>
+              <!-- JS orqali to'ldiriladi -->
+            </select>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <label class="form-label">Topshiriq / Vazifa Nomi *</label>
+            <input type="text" id="actionTitle" class="form-input" required placeholder="Masalan: 5 ta potensial mijoz bilan CustDev intervyusi o'tkazish">
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <label class="form-label">Bajarish Muddati (Deadline)</label>
+            <input type="date" id="actionDueDate" class="form-input">
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <label class="form-label">Qo'shimcha Tavsif / Qo'llanma</label>
+            <textarea id="actionDescription" class="form-input" rows="3" placeholder="Vazifani bajarish bo'yicha mentor yo'riqnomasi..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeMentorModal('actionItemModal')">Bekor qilish</button>
+          <button type="submit" class="btn-primary" style="background:var(--mentor-primary); border-color:var(--mentor-primary);">
+            Vazifani Belgilash
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. EVALUATION MODAL -->
+  <div class="modal-overlay" id="evaluationModal">
+    <div class="modal-box" style="max-width: 640px;">
+      <div class="modal-header">
+        <h3 class="modal-title">📝 Startapni Diagnostika Qilish & Baholash</h3>
+        <button type="button" class="btn-close-modal" onclick="closeMentorModal('evaluationModal')">&times;</button>
+      </div>
+      <form id="evaluationForm" onsubmit="handleEvaluationSubmit(event)">
+        <div class="modal-body">
+          <div style="margin-bottom: 16px;">
+            <label class="form-label">Baholanayotgan Startap *</label>
+            <select id="evalProjectId" class="form-input" required>
+              <!-- JS orqali to'ldiriladi -->
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px;">
+            <div>
+              <label class="form-label">👥 Jamoa va Ijro (1 - 10 ball)</label>
+              <input type="number" id="evalTeamScore" class="form-input" min="1" max="10" step="0.5" value="8.0" required>
+            </div>
+            <div>
+              <label class="form-label">💡 Bozor & Muammo (1 - 10 ball)</label>
+              <input type="number" id="evalMarketScore" class="form-input" min="1" max="10" step="0.5" value="8.5" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px;">
+            <div>
+              <label class="form-label">🛠️ Texnologiya & MVP (1 - 10 ball)</label>
+              <input type="number" id="evalProductScore" class="form-input" min="1" max="10" step="0.5" value="7.5" required>
+            </div>
+            <div>
+              <label class="form-label">💰 Biznes Model (1 - 10 ball)</label>
+              <input type="number" id="evalBusinessScore" class="form-input" min="1" max="10" step="0.5" value="8.0" required>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label class="form-label">Yakuniy Ekspert Xulosasi (Verdict) *</label>
+            <select id="evalVerdict" class="form-input" required>
+              <option value="READY_FOR_INVESTMENT">✅ Investitsiyaga Tayyor (Ready for Investment)</option>
+              <option value="NEEDS_MVP_REFINEMENT" selected>⚠️ MVP Takomillashtirish Zarur (Needs MVP Refinement)</option>
+              <option value="PIVOT_RECOMMENDED">🔄 Pivot / Yo'nalishni O'zgartirish Tavsiya Etiladi</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <label class="form-label">Kuchli Tomonlari (Strengths)</label>
+            <input type="text" id="evalStrengths" class="form-input" placeholder="Kuchli dasturchilar jamoasi, aniq bozor talabi...">
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <label class="form-label">Zaif Tomonlari (Weaknesses)</label>
+            <input type="text" id="evalWeaknesses" class="form-input" placeholder="Mijozlar jalb qilish qimmat, monetizatsiya aniq emas...">
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <label class="form-label">Mentorning Asosiy Tavsiyalari</label>
+            <textarea id="evalRecommendations" class="form-input" rows="3" placeholder="Startapga qisqa muddatda amalga oshirishi shart bo'lgan eng muhim maslahatlar..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeMentorModal('evaluationModal')">Bekor qilish</button>
+          <button type="submit" class="btn-primary" style="background:var(--mentor-primary); border-color:var(--mentor-primary);">
+            Baholashni Saqlash
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. PROJECT DETAIL & DIAGNOSTICS MODAL -->
+  <div class="modal-overlay" id="projectDetailModal">
+    <div class="modal-box" style="max-width: 720px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="projDetailTitle">Startap Diagnostikasi</h3>
+        <button type="button" class="btn-close-modal" onclick="closeMentorModal('projectDetailModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="projDetailBody" style="max-height: 70vh; overflow-y: auto;">
+        <!-- JS orqali to'ldiriladi -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeMentorModal('projectDetailModal')">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/mentor.js?v=2.1"></script>
+</body>
+</html>

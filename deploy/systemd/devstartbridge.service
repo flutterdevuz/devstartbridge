@@ -1,0 +1,25 @@
+[Unit]
+Description=DevStartBridge Unified FastAPI Backend
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/devstartbridge-backend
+Environment="PATH=/var/www/devstartbridge-backend/venv/bin:/usr/local/bin:/usr/bin"
+Environment="PYTHONPATH=/var/www/devstartbridge-backend"
+EnvironmentFile=/var/www/devstartbridge-backend/.env
+ExecStart=/var/www/devstartbridge-backend/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 4 --proxy-headers --forwarded-allow-ips=*
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/devstartbridge/backend.log
+StandardError=append:/var/log/devstartbridge/error.log
+
+# Xavfsizlik choralari
+PrivateTmp=true
+ProtectSystem=full
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

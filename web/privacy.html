@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maxfiylik Siyosati va G'oyalarni Himoya Qilish Kafolati | DevStartBridge</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=8.1">
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.65;
+    }
+    .privacy-container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .privacy-header {
+      background: white;
+      border-radius: 24px;
+      padding: 32px 36px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 28px;
+    }
+    .privacy-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #f1f5f9;
+      color: #0f172a;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .back-btn:hover {
+      background: #e2e8f0;
+      transform: translateX(-2px);
+    }
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid #86efac;
+    }
+    .privacy-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0d233a;
+      margin: 0 0 12px;
+      line-height: 1.25;
+    }
+    .privacy-subtitle {
+      font-size: 16px;
+      color: #475569;
+      margin: 0;
+    }
+    
+    
+    
+    .shield-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .shield-card {
+      background: white;
+      border-radius: 18px;
+      padding: 24px 28px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .shield-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+      border-color: #cbd5e1;
+    }
+    .shield-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .shield-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+    }
+    .shield-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .shield-simple-desc {
+      font-size: 14.5px;
+      color: #334155;
+      margin: 0 0 10px;
+      line-height: 1.6;
+    }
+    .shield-detail-box {
+      background: #f8fafc;
+      border-left: 3px solid #0284c7;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: #64748b;
+    }
+    
+    /* Dedicated 3rd Party Protection Section */
+    .third-party-section {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 32px 36px;
+      border: 2px solid #bae6fd;
+      box-shadow: 0 8px 30px rgba(2, 132, 199, 0.08);
+      margin-bottom: 36px;
+    }
+    .third-party-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .third-party-badge-pill {
+      background: #e0f2fe;
+      color: #0284c7;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      border: 1px solid #7dd3fc;
+    }
+    .third-party-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0d233a;
+      margin: 6px 0 10px;
+    }
+    .third-party-lead {
+      font-size: 15px;
+      color: #475569;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .protection-mechanisms {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .mechanism-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      transition: all 0.2s;
+    }
+    .mechanism-box:hover {
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+    .mech-icon {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+    .mech-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 6px;
+    }
+    .mech-text {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.55;
+      margin: 0;
+    }
+    
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 36px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .policy-content {
+      background: white;
+      border-radius: 20px;
+      padding: 28px 32px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 28px;
+      font-size: 14.5px;
+      color: #334155;
+    }
+    .policy-content h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 20px 0 8px;
+    }
+    .policy-content h4:first-child {
+      margin-top: 0;
+    }
+    .policy-content ul {
+      margin: 8px 0 16px 20px;
+      padding: 0;
+    }
+    .policy-content li {
+      margin-bottom: 6px;
+    }
+    .footer-note {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+    @media (max-width: 680px) {
+      .privacy-container {
+        padding: 20px 14px 60px;
+      }
+      .privacy-header, .third-party-section {
+        padding: 24px 20px;
+      }
+      .privacy-title {
+        font-size: 24px;
+      }
+      .shield-card {
+        padding: 20px;
+      }
+      .protection-mechanisms {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="privacy-container">
+
+    <!-- Top Navigation & Header -->
+    <div class="privacy-header">
+      <div class="privacy-top-bar">
+        <a href="/" class="back-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Bosh sahifaga qaytish
+        </a>
+        <div class="privacy-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Google Play & Qonuniy Kafolat
+        </div>
+      </div>
+
+      <h1 class="privacy-title">Maxfiylik Siyosati va G'oyalarni Himoya Qilish Kafolati</h1>
+      <p class="privacy-subtitle">DevStartBridge platformasida sizning shaxsiy ma'lumotlaringiz va eng asosiysi — <strong>startap g'oyangiz</strong> qanday qilib 100% himoyalanganligi haqida rasmiy bayonot.</p>
+    </div>
+
+    
+
+    <!-- DEDICATED 3RD PARTY PROTECTION SECTION -->
+    <div class="third-party-section">
+      <div class="third-party-badge-pill">🔒 3-SHAXSLARGA KO'RSATILMASLIK KAFOLATI</div>
+      <h2 class="third-party-title">Startapingiz 3-shaxslarga (begonalarga) ko'rsatilmasligi QANDAY ta'minlanadi?</h2>
+      <p class="third-party-lead">
+        Ko'pchilik: <em>"Saytga yozsam, boshqa odamlar yoki raqobatchilar ko'rib oladimi?"</em> deb so'raydi. 
+        Biz bunga <strong>mutlaqo yo'l qo'ymaydigan 4 qavatli texnik va qonuniy devor</strong> qurdik:
+      </p>
+
+      <div class="protection-mechanisms">
+        <div class="mechanism-box">
+          <div class="mech-icon">🛡️</div>
+          <h4 class="mech-title">1. Server darajasida to'liq bloklash</h4>
+          <p class="mech-text">
+            Agar biror begona kishi (3-shaxs) loyihangiz havolasini bilsa ham yoki tizimdan qidirtirsa ham, serverimiz uning kimligini tekshiradi. 
+            Agar u siz tasdiqlagan odam bo'lmasa, server <strong>"Kirish taqiqlangan" (403 Blok)</strong> beradi. Tizim unga loyihaning muammosi, yechimi, AI tahlili yoki biznes-rejasini <strong>hech qachon yubormaydi</strong>.
+          </p>
+        </div>
+
+        <div class="mechanism-box">
+          <div class="mech-icon">👁️</div>
+          <h4 class="mech-title">2. "Ikki bosqichli ko'rish" tizimi</h4>
+          <p class="mech-text">
+            Hatto siz dasturchi qidirish uchun loyihangizni "Ochiq" qilsangiz ham, tashqi nomzodlar sizning butun biznes siringizni o'qiy olmaydi! Ular faqat vakansiya nomini ko'radi (masalan: <em>"Frontend dasturchi kerak"</em>). 
+            G'oyaning asl mag'zi faqat siz arizasini ma'qullab, <strong>NDA imzolagan</strong> mutaxassisgagina ochiladi.
+          </p>
+        </div>
+
+        <div class="mechanism-box">
+          <div class="mech-icon">🚫</div>
+          <h4 class="mech-title">3. Google va botlardan (Scraper) yashirish</h4>
+          <p class="mech-text">
+            Platformamiz qidiruv tizimlariga (Google, Yandex) sizning loyihangizni internetga chiqarishni texnik jihatdan taqiqlaydi. 
+            Shuningdek, begona dasturlar yoki botlar orqali saytdan ma'lumotlarni ommaviy ko'chirib olishga qarshi maxsus qulflar o'rnatilgan.
+          </p>
+        </div>
+
+        <div class="mechanism-box">
+          <div class="mech-icon">🔐</div>
+          <h4 class="mech-title">4. Bank darajasidagi shifrlash (SSL 256-bit)</h4>
+          <p class="mech-text">
+            Telefoningiz va server o'rtasidagi har bir bayt ma'lumot eng zamonaviy shifrlash bilan uzatiladi. 
+            Hatto siz umumiy bepul Wi-Fi tarmog'ida o'tirgan bo'lsangiz ham, internet provayder yoki o'rtadagi 3-shaxslar siz nima yozganingizni ko'ra olmaydi.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Protective Shields -->
+    <div class="shield-grid">
+
+      <!-- Shield 1 -->
+      <div class="shield-card">
+        <div class="shield-header">
+          <div class="shield-icon-box">🔒</div>
+          <div>
+            <h3 class="shield-title">1. To'liq Yopiq va Maxfiy Rejim (Faqat siz ko'rasiz)</h3>
+          </div>
+        </div>
+        <p class="shield-simple-desc">
+          Siz yangi startap ro'yxatdan o'tkazganingizda, u <strong>avtomatik tarzda to'liq yopiq</strong> holatda saqlanadi. Platformadagi birorta ham mutaxassis, dasturchi yoki mehmon siz o'zingiz "Ochiq" qilib ruxsat bermaguningizcha g'oyangizni ko'ra olmaydi.
+        </p>
+        <div class="shield-detail-box">
+          <strong>Amalda:</strong> Loyihangizning barcha tafsilotlari faqat sizning shaxsiy profilingizda shifrlangan holda yotadi.
+        </div>
+      </div>
+
+      <!-- Shield 2 -->
+      <div class="shield-card">
+        <div class="shield-header">
+          <div class="shield-icon-box">⚖️</div>
+          <div>
+            <h3 class="shield-title">2. Raqamli Sir Saqlash Shartnomasi (NDA) — Qonuniy javobgarlik</h3>
+          </div>
+        </div>
+        <p class="shield-simple-desc">
+          Ertaga siz o'z loyihangizga dasturchi yoki dizayner taklif qilganingizda, u jamoaga kirishdan oldin platformadagi <strong>Raqamli Sir Saqlash Shartnomasi (NDA)</strong>ga imzo chekadi.
+        </p>
+        <div class="shield-detail-box">
+          <strong>Amalda:</strong> Agar nomzod sizning g'oyangizni yoki kodingizni boshqalarga sotsa yoki o'g'irlasa, u O'zbekiston Respublikasining Fuqarolik va Jinoyat kodeksi bo'yicha to'liq moddiy tovon to'laydi va qonun oldida javob beradi.
+        </div>
+      </div>
+
+      <!-- Shield 3 -->
+      <div class="shield-card">
+        <div class="shield-header">
+          <div class="shield-icon-box">🕒</div>
+          <div>
+            <h3 class="shield-title">3. Raqamli Vaqt Muhri (Kim birinchi boshlaganining rasmiy isboti)</h3>
+          </div>
+        </div>
+        <p class="shield-simple-desc">
+          Siz startap ma'lumotlarini kiritgan soniyangizdayoq serverimizda o'zgarmas <strong>"Vaqt Muhri" (Digital Timestamp)</strong> qayd etiladi. 
+        </p>
+        <div class="shield-detail-box">
+          <strong>Amalda:</strong> Agar ertaga birov "bu g'oyani men o'ylab topganman" deb da'vo qilsa, sizda "Men ushbu g'oyani DevStartBridge tizimida 2026-yil falon kuni, soat-daqiqa-soniyasigacha birinchi ro'yxatdan o'tkazganman" degan rad etib bo'lmas rasmiy elektron dalil bo'ladi.
+        </div>
+      </div>
+
+      <!-- Shield 4 -->
+      <div class="shield-card">
+        <div class="shield-header">
+          <div class="shield-icon-box">📱</div>
+          <div>
+            <h3 class="shield-title">4. SMS va Telefon orqali Haqiqiy Shaxsni Tasdiqlash</h3>
+          </div>
+        </div>
+        <p class="shield-simple-desc">
+          Platformada noma'lum shaxslar, anonim poyloqchilar yoki soxta akkauntlar bo'lishiga mutlaqo ruxsat berilmaydi. Har bir foydalanuvchi faqat o'zining shaxsiy mobil telefon raqami va bir martalik SMS kod orqali kiradi.
+        </p>
+        <div class="shield-detail-box">
+          <strong>Amalda:</strong> Har bir qadam, yozilgan xabar va taklif kimga tegishli ekanligi doimo aniq va shaffof bo'ladi.
+        </div>
+      </div>
+
+      <!-- Shield 5 -->
+      <div class="shield-card">
+        <div class="shield-header">
+          <div class="shield-icon-box">🤖</div>
+          <div>
+            <h3 class="shield-title">5. Sun'iy Intellekt (AI) Maxfiyligi</h3>
+          </div>
+        </div>
+        <p class="shield-simple-desc">
+          G'oyangizni 10 ballik mezon bo'yicha tahlil qilib beradigan sun'iy intellekt tizimi sizning ma'lumotlaringizni hech qachon ommaviy internetga chiqarmaydi, begona sun'iy intellektlarni o'qitish uchun ishlatmaydi va boshqalarga bermaydi.
+        </p>
+        <div class="shield-detail-box">
+          <strong>Amalda:</strong> AI tahlili faqat sizga o'z g'oyangizdagi zaif tomonlarni to'g'rilash va to'g'ri jamoa yig'ishda yordam berish uchun shaxsiy ekranda ko'rinadi.
+        </div>
+      </div>
+
+      <!-- Shield 6 -->
+      <div class="shield-card">
+        <div class="shield-header">
+          <div class="shield-icon-box">🗑️</div>
+          <div>
+            <h3 class="shield-title">6. To'liq O'chirish va 100% Egalik Huquqi</h3>
+          </div>
+        </div>
+        <p class="shield-simple-desc">
+          Siz o'z loyihangizning yagona va mutlaq xo'jayinisiz. Agar biror sabab bilan loyihani to'xtatmoqchi bo'lsangiz, Sozlamalar bo'limidan birgina tugma orqali startapingizni va hisobingizni bazadan butunlay o'chirib tashlashingiz mumkin.
+        </p>
+        <div class="shield-detail-box">
+          <strong>Amalda:</strong> O'chirilgan ma'lumotlar serverdan ham butunlay tozalab tashlanadi.
+        </div>
+      </div>
+
+      <!-- Shield 7 (Monetizatsiya va To'lovlar) -->
+      <div class="shield-card">
+        <div class="shield-header">
+          <div class="shield-icon-box">💎</div>
+          <div>
+            <h3 class="shield-title">7. Shaffof Monetizatsiya va To'lov Siyosati (Ma'lumotlar sotilmaydi)</h3>
+          </div>
+        </div>
+        <p class="shield-simple-desc">
+          Platformamiz foydalanuvchilar ma'lumotlari yoki startap g'oyalarini sotishdan mutlaqo tiyiladi. Tizim faqatgina ixtiyoriy premium imkoniyatlar — <strong>Startapper Pro</strong> konsalting vositalari (AI chuqur tahlili, 16:9 Pitch Deck eksporti, katalogda ustuvor ko'rsatish) orqali monetizatsiya qilinadi.
+        </p>
+        <div class="shield-detail-box">
+          <strong>Amalda:</strong> Tizimda kartadan avtomatik yoki yashirin pul yechish (auto-recurring) yo'q. Har bir to'lov bir martalik kvitansiya va foydalanuvchi tasdig'i bilan shaffof amalga oshiriladi.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Official Legal Policy (Google Play & Privacy Standards) -->
+    <div class="section-title">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+        <polyline points="10 9 9 9 8 9"></polyline>
+      </svg>
+      Rasmiy Maxfiylik va Ma'lumotlarni Qayta Ishlash Qoidalari (Google Play Talablari)
+    </div>
+
+    <div class="policy-content">
+      <h4>1. Qanday ma'lumotlar to'planadi?</h4>
+      <p>Ilova va veb-saytdan foydalanish jarayonida quyidagi zaruriy ma'lumotlar qayta ishlanadi:</p>
+      <ul>
+        <li><strong>Autentifikatsiya ma'lumotlari:</strong> Telefon raqami (SMS orqali tizimga kirish uchun) va ixtiyoriy ravishda elektron pochta manzili.</li>
+        <li><strong>Foydalanuvchi profili:</strong> Ism-familiya, mutaxassislik yo'nalishi (masalan, Frontend, Backend, UX/UI), tajriba darajasi va ko'nikmalar ro'yxati.</li>
+        <li><strong>Loyiha ma'lumotlari:</strong> Startap nomi, sohasi, muammo va yechim bayoni, maqsadli auditoriya hamda zaruriy vakansiyalar.</li>
+        <li><strong>Qurilma ma'lumotlari:</strong> Ilovaning to'g'ri ishlashi uchun zarur bo'lgan operatsion tizim turi (Android, iOS) va xatoliklar jurnali (Crash analytics).</li>
+      </ul>
+
+      <h4>2. Ma'lumotlardan qanday maqsadda foydalaniladi?</h4>
+      <ul>
+        <li>Startaplar va ularga mos dasturchilarni bir-biriga bog'lash (Matchmaking).</li>
+        <li>SMS orqali xavfsiz kirish va hisobni himoya qilish.</li>
+        <li>Sun'iy intellekt yordamida loyiha sifati va jamoa ehtiyojini tahlil qilish.</li>
+        <li>Google Play Store xavfsizlik va ma'lumotlar daxlsizligi talablariga rioya etish.</li>
+      </ul>
+
+      <h4>3. 3-shaxslarga (begonalarga) bermaslik kafolati</h4>
+      <p>
+        Biz foydalanuvchilarning shaxsiy ma'lumotlarini yoki startap g'oyalarini hech qanday uchinchi tomon reklama beruvchilariga, brokerlarga yoki marketing kompaniyalariga <strong>hech qachon sotmaymiz, ko'rsatmaymiz va bermaymiz</strong>.
+      </p>
+
+      <h4>4. Ma'lumotlarni saqlash va shifrlash</h4>
+      <p>
+        Barcha ma'lumotlar zamonaviy SSL/TLS (HTTPS) shifrlash protokollari orqali uzatiladi. Foydalanuvchilarning parollari va tokenlari qat'iy xesh-algoritmlar (Bcrypt va JWT) yordamida saqlanadi.
+      </p>
+
+      <h4>5. Monetizatsiya va Pullik Xizmatlar Siyosati (Monetization & Commercial Terms)</h4>
+      <p>DevStartBridge platformasining daromad olish (monetizatsiya) mexanizmi mutlaqo ochiq va shaffof tamoyillarga tayanadi:</p>
+      <ul>
+        <li><strong>Foydalanuvchi ma'lumotlari pullanmaydi:</strong> Biz foydalanuvchilarning shaxsiy ma'lumotlari, startap g'oyalari, kontaktlari yoki platformadagi yozishmalarini hech qanday uchinchi tomonlarga, reklama tarmoqlariga yoki brokerlarga sotmaymiz.</li>
+        <li><strong>Ixtiyoriy "Startapper Pro" xizmati:</strong> Asosiy platforma xizmatlari va dasturchilar qidirish bepul. Loyihasini tezroq rivojlantirmoqchi bo'lgan asoschilar uchun qo'shimcha professional instrumentlar (AI chuqur tahlili, 16:9 Pitch Deck eksporti, mutaxassislar bilan cheksiz muloqot va katalogda yuqori o'ringa ko'tarish) ixtiyoriy 30 kunlik Pro xizmat sifatida taklif etiladi.</li>
+        <li><strong>Yashirin va avtomatik yechimlar yo'qligi:</strong> Bizda kartadan foydalanuvchi xabarisiz avtomatik ravishda pul yechib oluvchi yashirin abonent to'lovlari (recurring auto-subscription) mavjud EMAS. Har bir to'lov faqat foydalanuvchi roziligi, bir martalik to'lov kodi (To'lovID) va kvitansiya tekshiruvi orqali amalga oshiriladi.</li>
+        <li><strong>Dasturchi va Mutaxassislar uchun shaffoflik:</strong> Startap asoschilari va mutaxassislar o'rtasida tuziladigan Raqamli Shartnomalarda (ulush, maosh yoki aralash) ko'rsatilgan mablag'lar to'g'ridan-to'g'ri tomonlar o'rtasida hal etiladi, platforma mutaxassislardan yashirin komissiya olib qolmaydi.</li>
+        <li><strong>Google Play & Apple siyosatiga muvofiqlik:</strong> Barcha to'lovlar va xizmatlar ko'p platformali professional konsalting (Multiplatform & Enterprise Consulting) qoidalariga to'liq javob beradi.</li>
+      </ul>
+
+      <h4>6. Hisob va ma'lumotlarni o'chirish (Account Deletion)</h4>
+      <p>
+        Google Play siyosatiga muvofiq, har bir foydalanuvchi mobil ilovaning <strong>"Sozlamalar" &rarr; "Hisobni o'chirish"</strong> tugmasi orqali o'z profilingizni va unga tegishli barcha ma'lumotlarni darhol va to'liq o'chirish huquqiga ega. Shuningdek, <code>startupbridge@gmail.com</code> pochtasiga so'rov yuborish orqali ham barcha ma'lumotlarni tozalash mumkin.
+      </p>
+
+      <h4>7. Aloqa va Savollar</h4>
+      <p>
+        Maxfiylik siyosati yoki loyiha himoyasi bo'yicha savollaringiz bo'lsa, rasmiy aloqa vositalarimiz orqali murojaat qilishingiz mumkin:<br>
+        <strong>Elektron pochta:</strong> <a href="mailto:startupbridge@gmail.com">startupbridge@gmail.com</a><br>
+        <strong>Telegram rasmiy bot/aloqa:</strong> @devstartbridge_support<br>
+        <strong>Telefon:</strong> +998 91 234 56 78
+      </p>
+    </div>
+
+    <div class="footer-note">
+      &copy; 2026 DevStartBridge. Barcha intellektual mulk va shaxsiy ma'lumotlar qonun himoyasida.
+    </div>
+
+  </div>
+
+</body>
+</html>

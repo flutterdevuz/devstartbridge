@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>DevStartBridge — G'oyangiz tayyor. Endi jamoa kerak</title>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=8.6">
+
+
+  <!-- Styles for Quick Star Customizer & Supercharged AI Intelligence -->
+  <style>
+    /* Step 4 AI Executive Insight Card */
+    .ai-insight-box {
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfeff 100%);
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
+      animation: fadeInUp 0.4s ease;
+    }
+    .ai-insight-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .ai-insight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 12px;
+      border: 1px solid #bbf7d0;
+    }
+    .ai-badge-pulse {
+      width: 7px;
+      height: 7px;
+      background: #16a34a;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.3);
+      animation: pulseAnim 1.5s infinite;
+    }
+    .ai-verified-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .ai-insight-desc-text {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #1e293b;
+      margin: 0 0 8px 0;
+    }
+    .ai-insight-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-top: 1px dashed rgba(16, 185, 129, 0.25);
+      padding-top: 6px;
+    }
+    .ai-highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #334155;
+      line-height: 1.35;
+    }
+    .ai-hl-icon {
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* Enhanced Team Role Row */
+    .role-pill-main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .role-pill-tags-row {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .role-tech-tag {
+      font-size: 10px;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .role-priority-tag {
+      font-size: 10px;
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .role-priority-tag.medium {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    @keyframes pulseAnim {
+      0% { transform: scale(0.9); opacity: 0.8; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(0.9); opacity: 0.8; }
+    }
+    @keyframes scaleUp {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Website Language Switcher */
+    .site-flags-wrap {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 3px 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 34, 54, 0.14);
+      gap: 3px;
+      margin-right: 10px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      backdrop-filter: blur(8px);
+    }
+    .btn-flag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 25px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      outline: none;
+    }
+    .btn-flag:hover {
+      background: rgba(2, 132, 199, 0.08);
+      transform: translateY(-1px);
+    }
+    .btn-flag.active {
+      background: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.32);
+      transform: scale(1.06);
+    }
+    .flag-icon {
+      width: 22px;
+      height: 15px;
+      border-radius: 2.5px;
+      display: block;
+      overflow: hidden;
+      box-shadow: 0 0 1px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+  </style>
+
+</head>
+
+<body>
+
+
+
+  <!-- ================= NAVBAR (FLOATING CAPSULE PILL) ================= -->
+
+  <header class="navbar-floating-wrap">
+
+    <div class="nav-container">
+
+      <a href="/" class="logo">
+
+        <svg class="logo-svg" width="34" height="27" viewBox="0 0 43 34" fill="none" stroke="#002236" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+
+          <path d="M 2 11 V 3 C 2 2.5 2.5 2 3.2 2 H 16.5 C 17.2 2 17.5 2.5 17.5 3 V 7"/>
+
+          <path d="M 25.5 7 V 3 C 25.5 2.5 25.8 2 26.5 2 H 39.8 C 40.5 2 41 2.5 41 3 V 11"/>
+
+          <path d="M 0.5 21.5 L 21.5 11 L 42.5 21.5"/>
+
+          <path d="M 2 22.5 V 31 C 2 31.5 2.5 32 3.2 32 H 15.5 C 16.2 32 16.5 31.5 16.5 31 V 19.5"/>
+
+          <path d="M 26.5 19.5 V 31 C 26.5 31.5 26.8 32 27.5 32 H 39.8 C 40.5 32 41 31.5 41 31 V 22.5"/>
+
+        </svg>
+
+        <span class="logo-text">DevStartBridge</span>
+
+      </a>
+
+
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#qanday-ishlaydi" class="nav-link" data-i18n="nav_how">Qanday ishlaydi?</a></li>
+          <li><a href="#startaplar" class="nav-link" data-i18n="nav_startups">Startuplar uchun</a></li>
+          <li><a href="#mutaxassislar" class="nav-link" data-i18n="nav_specialists">Mutaxassislar uchun</a></li>
+          <li><a href="#faq" class="nav-link" data-i18n="nav_faq">Savollar</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right-actions">
+        <div class="site-flags-wrap desktop-flags" id="siteFlagsWrap" role="group" aria-label="Sayt tili">
+          <button type="button" class="btn-flag active" data-lang="uz" onclick="changeWebsiteLanguage('uz')" title="O'zbekcha" aria-label="O'zbekcha">
+            <svg class="flag-icon" viewBox="0 0 24 16">
+              <rect width="24" height="5.2" fill="#0099b5"/>
+              <rect y="5.2" width="24" height="0.4" fill="#ce1126"/>
+              <rect y="5.6" width="24" height="4.8" fill="#ffffff"/>
+              <rect y="10.4" width="24" height="0.4" fill="#ce1126"/>
+              <rect y="10.8" width="24" height="5.2" fill="#1eb53a"/>
+              <circle cx="3.8" cy="2.6" r="1.5" fill="#ffffff"/>
+              <circle cx="4.3" cy="2.6" r="1.3" fill="#0099b5"/>
+              <circle cx="6.4" cy="1.6" r="0.4" fill="#ffffff"/>
+              <circle cx="7.4" cy="1.6" r="0.4" fill="#ffffff"/>
+              <circle cx="8.4" cy="1.6" r="0.4" fill="#ffffff"/>
+              <circle cx="6.4" cy="2.6" r="0.4" fill="#ffffff"/>
+              <circle cx="7.4" cy="2.6" r="0.4" fill="#ffffff"/>
+              <circle cx="8.4" cy="2.6" r="0.4" fill="#ffffff"/>
+              <circle cx="6.4" cy="3.6" r="0.4" fill="#ffffff"/>
+              <circle cx="7.4" cy="3.6" r="0.4" fill="#ffffff"/>
+              <circle cx="8.4" cy="3.6" r="0.4" fill="#ffffff"/>
+            </svg>
+          </button>
+          <button type="button" class="btn-flag" data-lang="ru" onclick="changeWebsiteLanguage('ru')" title="Русский" aria-label="Русский">
+            <svg class="flag-icon" viewBox="0 0 24 16">
+              <rect width="24" height="5.33" fill="#ffffff"/>
+              <rect y="5.33" width="24" height="5.33" fill="#0039a6"/>
+              <rect y="10.66" width="24" height="5.34" fill="#d52b1e"/>
+            </svg>
+          </button>
+          <button type="button" class="btn-flag" data-lang="en" onclick="changeWebsiteLanguage('en')" title="English" aria-label="English">
+            <svg class="flag-icon" viewBox="0 0 24 16">
+              <rect width="24" height="16" fill="#012169"/>
+              <path d="M0 0L24 16M24 0L0 16" stroke="#ffffff" stroke-width="2.6"/>
+              <path d="M0 0L24 16M24 0L0 16" stroke="#c8102e" stroke-width="1.5"/>
+              <path d="M12 0V16M0 8H24" stroke="#ffffff" stroke-width="4.8"/>
+              <path d="M12 0V16M0 8H24" stroke="#c8102e" stroke-width="2.8"/>
+            </svg>
+          </button>
+          <select id="siteLangSelect" onchange="changeWebsiteLanguage(this.value)" style="display:none;" aria-hidden="true">
+            <option value="uz">uz</option>
+            <option value="ru">ru</option>
+            <option value="en">en</option>
+          </select>
+        </div>
+        <button class="btn btn-nav-boshlash desktop-boshlash" onclick="handleNavBoshlashClick()" data-i18n="nav_start">Boshlash</button>
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menyu" aria-expanded="false" onclick="toggleMobileMenu()">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- ================= MOBILE NAVIGATION DRAWER ================= -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="mobile-nav-backdrop" onclick="closeMobileMenu()"></div>
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-header">
+        <div class="mobile-nav-logo">
+          <svg width="28" height="22" viewBox="0 0 43 34" fill="none" stroke="#002236" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 2 11 V 3 C 2 2.5 2.5 2 3.2 2 H 16.5 C 17.2 2 17.5 2.5 17.5 3 V 7"/>
+            <path d="M 25.5 7 V 3 C 25.5 2.5 25.8 2 26.5 2 H 39.8 C 40.5 2 41 2.5 41 3 V 11"/>
+            <path d="M 0.5 21.5 L 21.5 11 L 42.5 21.5"/>
+            <path d="M 2 22.5 V 31 C 2 31.5 2.5 32 3.2 32 H 15.5 C 16.2 32 16.5 31.5 16.5 31 V 19.5"/>
+            <path d="M 26.5 19.5 V 31 C 26.5 31.5 26.8 32 27.5 32 H 39.8 C 40.5 32 41 31.5 41 31 V 22.5"/>
+          </svg>
+          <span class="mobile-nav-brand">DevStartBridge</span>
+        </div>
+        <button type="button" class="mobile-nav-close" onclick="closeMobileMenu()" aria-label="Yopish">✕</button>
+      </div>
+
+      <ul class="mobile-nav-links">
+        <li><a href="#qanday-ishlaydi" class="mobile-nav-link" onclick="closeMobileMenu()" data-i18n="nav_how">🚀 Qanday ishlaydi?</a></li>
+        <li><a href="#startaplar" class="mobile-nav-link" onclick="closeMobileMenu()" data-i18n="nav_startups">💡 Startuplar uchun</a></li>
+        <li><a href="#mutaxassislar" class="mobile-nav-link" onclick="closeMobileMenu()" data-i18n="nav_specialists">👥 Mutaxassislar uchun</a></li>
+        <li><a href="#tahlil" class="mobile-nav-link" onclick="closeMobileMenu()">📊 AI Tahlil tizimi</a></li>
+        <li><a href="#statistika" class="mobile-nav-link" onclick="closeMobileMenu()">📈 Statistika</a></li>
+        <li><a href="#hamkorlar" class="mobile-nav-link" onclick="closeMobileMenu()">🏢 Hamkorlar</a></li>
+        <li><a href="#jamoa" class="mobile-nav-link" onclick="closeMobileMenu()">🤝 Jamoa</a></li>
+        <li><a href="#faq" class="mobile-nav-link" onclick="closeMobileMenu()" data-i18n="nav_faq">❓ Ko'p beriladigan savollar</a></li>
+      </ul>
+
+      <div class="mobile-nav-footer">
+        <div class="mobile-lang-row">
+          <span class="mobile-lang-label">Tilni tanlang:</span>
+          <div class="site-flags-wrap mobile-flags">
+            <button type="button" class="btn-flag active" data-lang="uz" onclick="changeWebsiteLanguage('uz')" title="O'zbekcha">UZ</button>
+            <button type="button" class="btn-flag" data-lang="ru" onclick="changeWebsiteLanguage('ru')" title="Русский">RU</button>
+            <button type="button" class="btn-flag" data-lang="en" onclick="changeWebsiteLanguage('en')" title="English">EN</button>
+          </div>
+        </div>
+        <button class="btn btn-primary mobile-cta-btn" onclick="closeMobileMenu(); handleNavBoshlashClick();" data-i18n="nav_start">Boshlash &rsaquo;</button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <!-- ================= HERO SECTION (SLAYDER VA DOIMIY HARAKATDAGI ANIMATSIYALAR) ================= -->
+
+  <section class="hero-section">
+
+    <div class="container hero-inner">
+
+      
+
+      <!-- 1. TOP-LEFT: Bar Chart (5 ta gradient ustunlar) -->
+
+      <div class="floating-card widget-chart-box">
+
+        <div class="chart-bars-wrap">
+
+          <div class="chart-col">
+
+            <div class="bar-pill h-70"></div>
+
+            <span class="bar-day">Du</span>
+
+          </div>
+
+          <div class="chart-col">
+
+            <div class="bar-pill h-45"></div>
+
+            <span class="bar-day">Se</span>
+
+          </div>
+
+          <div class="chart-col">
+
+            <div class="bar-pill h-85"></div>
+
+            <span class="bar-day">Ch</span>
+
+          </div>
+
+          <div class="chart-col">
+
+            <div class="bar-pill h-95"></div>
+
+            <span class="bar-day">Pa</span>
+
+          </div>
+
+          <div class="chart-col">
+
+            <div class="bar-pill h-75"></div>
+
+            <span class="bar-day">Ju</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- 2. TOP-RIGHT: Loyiha holati (G'oya -> MVP) -->
+
+      <div class="floating-card widget-stage-box">
+
+        <div class="stage-label" data-i18n="widget_stage">Loyiha holati</div>
+
+        <div class="stage-track-wrap">
+
+          <span class="stage-chip-active" data-i18n="widget_idea">G'oya</span>
+
+          <div class="stage-line-cyan"></div>
+
+          <span class="stage-chip-inactive">MVP</span>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- 3. BOTTOM-LEFT: AI Tavsiyasi (Aziz Eshmatov + 3D Capsule Deck) -->
+
+      <div class="hero-candidate-deck-wrap">
+
+        <!-- Layer 3 -->
+
+        <div class="pill-card pill-layer-3">
+
+          <div class="cand-text">
+
+            <span class="cand-sub" data-i18n="widget_ai_rec">AI tavsiyasi</span>
+
+            <span class="cand-name">Lola Jo'rayeva</span>
+
+          </div>
+
+          <div class="cand-plus">+</div>
+
+        </div>
+
+
+
+        <!-- Layer 2 -->
+
+        <div class="pill-card pill-layer-2">
+
+          <div class="cand-text">
+
+            <span class="cand-sub" data-i18n="widget_ai_rec">AI tavsiyasi</span>
+
+            <span class="cand-name">Bahodir Turayev</span>
+
+          </div>
+
+          <div class="cand-plus">+</div>
+
+        </div>
+
+
+
+        <!-- Layer 1 (Front) -->
+
+        <div class="pill-card pill-layer-front" onclick="openModal('founder')">
+
+          <div class="cand-text">
+
+            <span class="cand-sub" data-i18n="widget_ai_rec">AI tavsiyasi</span>
+
+            <span class="cand-name">Aziz Eshmatov</span>
+
+          </div>
+
+          <button class="cand-plus" title="Jamoaga qo'shish">+</button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- 4. BOTTOM-RIGHT: MVP Davri Kalendari -->
+
+      <div class="floating-card widget-calendar-box">
+
+        <div class="cal-title" data-i18n="widget_mvp_period">MVP davri</div>
+
+        <div class="cal-days-head">
+
+          <span>Du</span><span>Se</span><span>Ch</span><span>Pa</span><span>Ju</span><span>Sh</span><span>Ya</span>
+
+        </div>
+
+        <div class="cal-dates-grid">
+
+          <span class="cal-pill active-pill">1</span>
+
+          <span class="cal-pill">2</span>
+
+          <span class="cal-pill">3</span>
+
+          <span class="cal-pill">4</span>
+
+          <span class="cal-pill">5</span>
+
+          <span class="cal-pill">6</span>
+
+          <span class="cal-pill">7</span>
+
+          <span class="cal-pill">8</span>
+
+          <span class="cal-pill">9</span>
+
+          <span class="cal-pill">10</span>
+
+          <span class="cal-pill">11</span>
+
+          <span class="cal-pill">12</span>
+
+          <span class="cal-pill">13</span>
+
+          <span class="cal-pill">14</span>
+
+          <span class="cal-pill">15</span>
+
+          <span class="cal-pill">16</span>
+
+          <span class="cal-pill">17</span>
+
+          <span class="cal-pill">18</span>
+
+          <span class="cal-pill">19</span>
+
+          <span class="cal-pill">20</span>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ================= SLIDE 1 (ASOSIY - SKRINSHOT BILAN BIR XIL) ================= -->
+
+      <div class="hero-slide active" id="slide-1">
+
+        <div class="hero-content">
+
+          <h1 class="hero-title" data-i18n="hero_slide1_title">
+
+            G'oyangiz tayyor.<br>
+
+            Endi <span class="hero-jamoa-pill">jamoa</span> kerak
+
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero_slide1_sub">
+
+            DevStartBridge loyihangizni sun'iy intellekt bilan tahlil qiladi, yetishmayotgan rollarni<br>
+
+            aniqlaydi va sizni mos dasturchi, dizayner va mutaxassislar bilan bog'laydi.
+
+          </p>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ================= SLIDE 2 (AI TAHLIL) ================= -->
+
+      <div class="hero-slide" id="slide-2">
+
+        <div class="hero-content">
+
+          <h1 class="hero-title" data-i18n="hero_slide2_title">
+
+            Sun'iy intellekt bilan<br>
+
+            <span class="hero-jamoa-pill">10 ballik</span> tahlil
+
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero_slide2_sub">
+
+            G'oya unikalligi, muammo dolzarbligi, bozor ehtiyoji va texnik imkoniyatlar bo'yicha<br>
+
+            loyihani to'liq baholaymiz va kuchli jamoa shakllantiramiz.
+
+          </p>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ================= SLIDE 3 (SMART SHARTNOMALAR) ================= -->
+
+      <div class="hero-slide" id="slide-3">
+
+        <div class="hero-content">
+
+          <h1 class="hero-title" data-i18n="hero_slide3_title">
+
+            Kafolatlangan hamkorlik,<br>
+
+            <span class="hero-jamoa-pill">xavfsiz</span> natija
+
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero_slide3_sub">
+
+            Avtomatik yuridik shartnomalar, ulush va maoshlar bo'yicha kafolat hamda<br>
+
+            loyihaning to'liq shaffof rivojlanishi — barchasi bitta joyda.
+
+          </p>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Slayder boshqaruv nuqtalari -->
+
+      <div class="slider-controls">
+
+        <button class="slider-btn prev-btn" onclick="prevSlide()" aria-label="Oldingi">&larr;</button>
+
+        <div class="slider-dots">
+
+          <span class="dot active" onclick="goToSlide(0)"></span>
+
+          <span class="dot" onclick="goToSlide(1)"></span>
+
+          <span class="dot" onclick="goToSlide(2)"></span>
+
+        </div>
+
+        <button class="slider-btn next-btn" onclick="nextSlide()" aria-label="Keyingi">&rarr;</button>
+
+      </div>
+
+
+
+    </div>
+
+
+
+    <!-- KIMLAR UCHUN YORLIG'I VA TICKER (SKRINSHOT 1 BILAN BIR XIL) -->
+
+    <div class="ticker-wrapper">
+
+      <div class="ticker-top-label" data-i18n="ticker_label">KIMLAR UCHUN</div>
+
+      <div class="ticker-section">
+
+        <div class="ticker-track-infinite">
+
+          <div class="ticker-item-block">
+
+            <span class="ticker-role">FRONTEND DASTURCHI</span>
+
+            <span class="ticker-role">GRAFIK DIZAYNER</span>
+
+            <span class="ticker-role">LLM MUTAXASSISI</span>
+
+            <span class="ticker-role">FRONTEND DASTURCHI</span>
+
+            <span class="ticker-role">BACKEND DASTURCHI</span>
+
+            <span class="ticker-role">PRODUCT DESIGNER</span>
+
+            <span class="ticker-role">QA MUHANDIS</span>
+
+            <span class="ticker-role">DEVOPS ENGINEER</span>
+
+          </div>
+
+          <div class="ticker-item-block">
+
+            <span class="ticker-role">FRONTEND DASTURCHI</span>
+
+            <span class="ticker-role">GRAFIK DIZAYNER</span>
+
+            <span class="ticker-role">LLM MUTAXASSISI</span>
+
+            <span class="ticker-role">FRONTEND DASTURCHI</span>
+
+            <span class="ticker-role">BACKEND DASTURCHI</span>
+
+            <span class="ticker-role">PRODUCT DESIGNER</span>
+
+            <span class="ticker-role">QA MUHANDIS</span>
+
+            <span class="ticker-role">DEVOPS ENGINEER</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ================= SIZ QAYSI TOMONDASIZ? ================= -->
+
+  <section class="section-choose" id="startaplar">
+
+    <div class="container">
+
+      <h2 class="section-serif-title" data-i18n="choose_title">Siz qaysi tomondasiz?</h2>
+
+      <p class="section-serif-sub" data-i18n="choose_sub">
+
+        Rolingizni tanlang — platforma takliflar, tahlil va jamoa xaritasini aynan siz uchun moslaydi.
+
+      </p>
+
+
+
+      <div class="choose-grid">
+
+        <!-- 1-Karta: Jamoa kerak -->
+
+        <div class="choose-card" onclick="openModal('founder')">
+
+          <div class="choose-icon-circle">
+
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0084d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+
+              <circle cx="9" cy="7" r="4"></circle>
+
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+
+            </svg>
+
+          </div>
+
+          <h3 data-i18n="choose_founder_title">G'oyam bor, menga jamoa kerak</h3>
+
+          <p data-i18n="choose_founder_desc">
+
+            AI loyihani tahlil qilib, qaysi mutaxassislar kerakligini aytadi va ularga taklif yuborishga yordam beradi.
+
+          </p>
+
+          <button class="btn btn-primary" data-i18n="choose_founder_btn">Jamoa topish &rsaquo;</button>
+
+        </div>
+
+
+
+        <!-- 2-Karta: Startapga qo'shilish -->
+
+        <div class="choose-card" onclick="openModal('specialist')" id="mutaxassislar">
+
+          <div class="choose-icon-circle">
+
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0084d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M3 3v18h18"></path>
+
+              <path d="M18 9l-5 5-4-4-3 3"></path>
+
+            </svg>
+
+          </div>
+
+          <h3 data-i18n="choose_spec_title">Qiziqarli startapga qo'shilaman</h3>
+
+          <p data-i18n="choose_spec_desc">
+
+            Rolingiz va sohagingizga mos loyihalar taklif qilinadi — jamoa tarkibi va loyiha bahosini oldindan ko'rasiz.
+
+          </p>
+
+          <button class="btn btn-outline" data-i18n="choose_spec_btn">Jamoaga qo'shilish</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ================= UCH QADAM ================= -->
+
+  <section class="section-steps" id="qanday-ishlaydi">
+
+    <div class="container">
+
+      <div class="section-tag-cyan" data-i18n="steps_tag">QANDAY ISHLAYDI?</div>
+
+      <h2 class="section-serif-title" style="text-align:left; margin-bottom: 12px;" data-i18n="steps_title">Uch qadam — va<br>jamoangiz tayyor.</h2>
+
+      <p style="color:var(--text-muted); font-size: 15.5px; max-width: 600px; margin-bottom: 30px;" data-i18n="steps_sub">
+
+        Ma'lumot kiritish 30 soniya oladi. Qolgan ishni sun'iy intellekt bajaradi: baholaydi, rollarni aniqlaydi va mos odamlarni topadi.
+
+      </p>
+
+
+
+      <div class="steps-cards-row">
+
+        <!-- Qadam 01 -->
+
+        <div class="step-box light-blue">
+
+          <div class="step-watermark">
+
+            <svg viewBox="0 0 362 215" width="100%" height="100%" fill="none" style="display: block;">
+
+              <circle cx="308" cy="25" r="37" fill="#bde4fc"/>
+
+              <path d="M 362 60 C 320 60 286 75 286 100 C 286 120 310 135 362 135 Z" fill="#bde4fc"/>
+
+            </svg>
+
+          </div>
+
+          <div class="step-number-badge">01</div>
+
+          <h4 data-i18n="step1_title">Rolingizni tanlang</h4>
+
+          <p data-i18n="step1_desc">Startap egasi yoki jamoa a'zosi —<br>tanlovingiz butun tajribani moslaydi.</p>
+
+        </div>
+
+
+
+        <!-- Qadam 02 -->
+
+        <div class="step-box light-blue">
+
+          <div class="step-watermark">
+
+            <svg viewBox="0 0 362 215" width="100%" height="100%" fill="none" style="display: block;">
+
+              <path d="M 304 0 L 288 68 L 298 98 L 303 98 L 338 68 L 358 0 Z" fill="#bde4fc"/>
+
+              <path d="M 314 116 L 362 76 L 362 90 L 322 120 Z" fill="#bde4fc"/>
+
+            </svg>
+
+          </div>
+
+          <div class="step-number-badge">02</div>
+
+          <h4 data-i18n="step2_title">Loyihani tasvirlang</h4>
+
+          <p data-i18n="step2_desc">Nomi, tavsifi, kategoriya, auditoriya va<br>bosqich — jami 30 soniya.</p>
+
+        </div>
+
+
+
+        <!-- Qadam 03 (Moviy gradient) -->
+
+        <div class="step-box blue-gradient">
+
+          <div class="step-watermark">
+
+            <svg viewBox="0 0 362 215" width="100%" height="100%" fill="none" style="display: block;">
+
+              <path d="M 263.5 6.2 Q 263.5 32.2 293.9 32.2 Q 263.5 32.2 263.5 58.2 Q 263.5 32.2 233.1 32.2 Q 263.5 32.2 263.5 6.2 Z" fill="#bde4fc"/>
+
+              <path d="M 326.7 6.3 Q 326.7 41.3 358.9 41.3 Q 326.7 41.3 326.7 76.3 Q 326.7 41.3 294.5 41.3 Q 326.7 41.3 326.7 6.3 Z" fill="#bde4fc"/>
+
+            </svg>
+
+          </div>
+
+          <div class="step-number-badge">03</div>
+
+          <h4 data-i18n="step3_title">AI jamoani tuzadi</h4>
+
+          <p data-i18n="step3_desc">Loyiha 4 mezon bo'yicha baholanadi,<br>zarur rollar va mos kandidatlar chiqariladi.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ================= TAXMIN EMAS — ANIQ TAHLIL ================= -->
+
+  <section class="section-analysis" id="tahlil">
+
+    <div class="container analysis-layout">
+
+      <div class="analysis-left">
+
+        <h2 data-i18n="analysis_title">Taxmin emas — aniq<br>tahlil, ikkala tomon uchun.</h2>
+
+        <p data-i18n="analysis_desc">
+
+          AI loyihani 4 mezon bo'yicha baholaydi va asoschiga zaif joylarni<br>
+
+          ko'rsatadi. Mutaxassisga esa unga eng mos startaplar moslik foizi bilan<br>
+
+          tavsiya qiladi.
+
+        </p>
+
+      </div>
+
+
+
+      <!-- 3D Tilted Blue Scorecard with Pointer Graphic -->
+
+      <!-- 3D Tilted Blue Scorecard with Pointer Graphic (media_1793114542395_c2ce06ca.png) -->
+
+      <!-- 3D Tilted Blue Scorecard (Exact Match to media_1793114912888_8f7abb46.png) -->
+
+      <!-- 3D Tilted Blue Scorecard (Exact 1:1 match to media_1793114912888_8f7abb46.png) -->
+
+      <div class="score-card-3d-wrap">
+
+        <img src="scorecard-illustration.png" alt="Loyiha bahosi — tahlil" class="score-card-illustration-img">
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ================= NEGA AYNAN STARTUPBRIDGE? (2-COLUMN SPLIT) ================= -->
+
+  <section class="section-features">
+
+    <div class="container features-split-layout">
+
+      <div class="features-left-col">
+
+        <div class="section-tag-cyan" data-i18n="feat_tag">AFZALLIKLAR</div>
+
+        <h2 class="section-serif-title" style="text-align:left; margin-bottom: 14px;" data-i18n="feat_title">Nega aynan<br>DevStartBridge?</h2>
+
+        <p class="features-subtext" data-i18n="feat_desc">
+
+          Biz jamoa qidirishni tasodifdan tizimga aylantiramiz: har<br>
+
+          bir qaror ma'lumotga, har bir taklif moslikka asoslanadi.
+
+        </p>
+
+      </div>
+
+
+
+      <div class="features-box-container">
+
+        <!-- 1. 10 Ballik Baho -->
+
+        <div class="feature-cell">
+
+          <svg class="feature-3d-icon" width="38" height="38" viewBox="0 0 36 36" fill="none">
+
+            <defs>
+
+              <linearGradient id="starGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+
+                <stop offset="0%" stop-color="#38bdf8"/>
+
+                <stop offset="100%" stop-color="#0284c7"/>
+
+              </linearGradient>
+
+            </defs>
+
+            <path d="M18 3.5l4.5 9.1 10 1.5-7.2 7 1.7 10-9-4.7-9 4.7 1.7-10-7.2-7 10-1.5z" fill="url(#starGrad)" stroke="#0284c7" stroke-width="0.5" stroke-linejoin="round"/>
+
+          </svg>
+
+          <h4 data-i18n="feat1_title">10 BALLIK BAHO</h4>
+
+          <p data-i18n="feat1_desc">Loyiha aniqligi, muammo, bozor<br>va texnika alohida baholanadi.</p>
+
+        </div>
+
+
+
+        <!-- 2. Rol-Xarita -->
+
+        <div class="feature-cell">
+
+          <svg class="feature-3d-icon" width="38" height="38" viewBox="0 0 36 36" fill="none">
+
+            <defs>
+
+              <linearGradient id="mapGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+
+                <stop offset="0%" stop-color="#38bdf8"/>
+
+                <stop offset="100%" stop-color="#0284c7"/>
+
+              </linearGradient>
+
+            </defs>
+
+            <path d="M6 8.5l8-3.5 8 3.5 8-3.5v20l-8 3.5-8-3.5-8 3.5v-20z" fill="url(#mapGrad)"/>
+
+            <path d="M14 5v20M22 8.5v20" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+
+          </svg>
+
+          <h4 data-i18n="feat2_title">ROL-XARITA</h4>
+
+          <p data-i18n="feat2_desc">Zarur mutaxassislar prioritet<br>bo'yicha tartiblab chiqariladi.</p>
+
+        </div>
+
+
+
+        <!-- 3. Tez Taklif -->
+
+        <div class="feature-cell">
+
+          <svg class="feature-3d-icon" width="38" height="38" viewBox="0 0 36 36" fill="none">
+
+            <defs>
+
+              <linearGradient id="planeGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+
+                <stop offset="0%" stop-color="#38bdf8"/>
+
+                <stop offset="100%" stop-color="#0284c7"/>
+
+              </linearGradient>
+
+            </defs>
+
+            <path d="M5 18l26-11-11 26-4.5-9.5L5 18z" fill="url(#planeGrad)"/>
+
+            <path d="M15.5 23.5l15.5-16.5" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+
+          </svg>
+
+          <h4 data-i18n="feat3_title">TEZ TAKLIF</h4>
+
+          <p data-i18n="feat3_desc">Bir tugma bilan butun jamoaga<br>taklif yuborasiz.</p>
+
+        </div>
+
+
+
+        <!-- 4. Maxfiylik -->
+
+        <div class="feature-cell">
+
+          <svg class="feature-3d-icon" width="38" height="38" viewBox="0 0 36 36" fill="none">
+
+            <defs>
+
+              <linearGradient id="lockGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+
+                <stop offset="0%" stop-color="#38bdf8"/>
+
+                <stop offset="100%" stop-color="#0284c7"/>
+
+              </linearGradient>
+
+            </defs>
+
+            <rect x="7" y="14" width="22" height="17" rx="5" fill="url(#lockGrad)"/>
+
+            <path d="M12 14v-4.5a6 6 0 0 1 12 0v4.5" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round"/>
+
+            <circle cx="18" cy="22.5" r="2.2" fill="#ffffff"/>
+
+          </svg>
+
+          <h4 data-i18n="feat4_title">MAXFIYLIK</h4>
+
+          <p data-i18n="feat4_desc">Ma'lumotlaringiz faqat siz<br>tanlagan doirada ko'rinadi.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ================= STATISTIKA (IMAGE 2 ASOSIDA, SAYTGA MOSLANGAN) ================= -->
+
+  <section class="section-stats-banner" id="statistika">
+
+    <div class="container">
+
+      <div class="stats-counter-card">
+
+        <div class="stat-col">
+
+          <div class="stat-num" id="stat-visits-count" data-target="173">173</div>
+
+          <div class="stat-label" data-i18n="stat_visits">UMUMIY TASHRIFLAR</div>
+
+          <div class="stat-accent-bar"></div>
+
+        </div>
+
+        <div class="stat-sep"></div>
+
+        <div class="stat-col">
+
+          <div class="stat-num" id="stat-partners-count" data-target="8">8</div>
+
+          <div class="stat-label" data-i18n="stat_partners">HAMKOR KOMPANIYALAR</div>
+
+          <div class="stat-accent-bar"></div>
+
+        </div>
+
+        <div class="stat-sep"></div>
+
+        <div class="stat-col">
+
+          <div class="stat-num" id="stat-team-count" data-target="12">12</div>
+
+          <div class="stat-label" data-i18n="stat_team">JAMOADOSHLAR SONI</div>
+
+          <div class="stat-accent-bar"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ================= HAMKOR KOMPANIYALAR ================= -->
+
+  <section class="section-partners is-hidden" id="hamkorlar" style="display: none !important;">
+
+    <div class="container">
+
+      <div class="section-tag-cyan" data-i18n="partners_tag">HAMKORLAR</div>
+
+      <h2 class="section-serif-title" style="margin-bottom: 8px;" data-i18n="partners_title">Hamkor kompaniyalar</h2>
+
+      <p style="color:var(--text-muted); font-size:15px; margin-bottom: 32px; max-width: 650px;" data-i18n="partners_sub">
+
+        Startaplarimiz va iqtidorli mutaxassislarimizni qo'llab-quvvatlovchi yetakchi tashkilotlar hamda venchur fondlar.
+
+      </p>
+
+
+
+      <div class="partners-grid-exact" id="partners-container">
+
+        <!-- Dynamically loaded from /api/v1/system/partners via JS -->
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ================= LOYIHA A'ZOLARI (JAMOA) ================= -->
+
+  <section class="section-team" id="jamoa">
+
+    <div class="container">
+
+      <div class="section-tag-cyan" data-i18n="team_tag">JAMOA</div>
+
+      <h2 class="section-serif-title" style="margin-bottom: 8px;" data-i18n="team_title">Loyiha a'zolari</h2>
+
+
+
+      <div class="team-grid-exact" id="team-container">
+
+        <!-- Dynamically loaded from /api/v1/specialists via JS or fallback cards -->
+
+        <div class="team-member-card">
+
+          <div class="member-avatar-box">
+
+            <div class="member-placeholder-shape"></div>
+
+          </div>
+
+          <div class="member-info-content">
+
+            <div class="member-name">Alisher Karimov</div>
+
+            <div class="member-role">CEO</div>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="team-member-card">
+
+          <div class="member-avatar-box">
+
+            <div class="member-placeholder-shape"></div>
+
+          </div>
+
+          <div class="member-info-content">
+
+            <div class="member-name">Aziz Eshmatov</div>
+
+            <div class="member-role">Developer</div>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="team-member-card">
+
+          <div class="member-avatar-box">
+
+            <div class="member-placeholder-shape"></div>
+
+          </div>
+
+          <div class="member-info-content">
+
+            <div class="member-name">Dilnoza Rahimova</div>
+
+            <div class="member-role">Designer</div>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="team-member-card">
+
+          <div class="member-avatar-box">
+
+            <div class="member-placeholder-shape"></div>
+
+          </div>
+
+          <div class="member-info-content">
+
+            <div class="member-name">Malika Saidova</div>
+
+            <div class="member-role">Designer</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ================= KO'P BERILADIGAN SAVOLLAR (FAQ) ================= -->
+
+  <section class="section-faq" id="faq">
+
+    <div class="container faq-split-layout">
+
+      <div class="faq-left-col">
+
+        <div class="section-tag-cyan" data-i18n="faq_tag">SAVOLLAR</div>
+
+        <h2 class="section-serif-title" style="text-align:left; margin-bottom: 14px;" data-i18n="faq_title">Ko'p beriladigan<br>savollar</h2>
+
+        <p class="faq-subtext" data-i18n="faq_sub">
+
+          Biz jamoa qidirishni tasodifdan tizimga aylantiramiz: har bir qaror ma'lumotga, har bir taklif moslikka asoslanadi.
+
+        </p>
+
+      </div>
+
+
+
+      <div class="faq-accordion-exact" id="faq-container">
+
+        <!-- 1. DevStartBridge bepulmi? (Default active) -->
+
+        <div class="faq-card-item active">
+
+          <button class="faq-btn-trigger" onclick="toggleFaq(this)">
+
+            <span class="faq-question-text">DevStartBridge bepulmi?</span>
+
+            <svg class="faq-chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M6 9l6 6 6-6"/>
+
+            </svg>
+
+          </button>
+
+          <div class="faq-card-body">
+
+            <p>Ha, MVP davrida barcha asosiy funksiyalar — AI baho, rol-xarita va takliflar — to'liq bepul.</p>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- 2. AI loyihani qanday baholaydi? -->
+
+        <div class="faq-card-item">
+
+          <button class="faq-btn-trigger" onclick="toggleFaq(this)">
+
+            <span class="faq-question-text">AI loyihani qanday baholaydi?</span>
+
+            <svg class="faq-chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M6 9l6 6 6-6"/>
+
+            </svg>
+
+          </button>
+
+          <div class="faq-card-body">
+
+            <p>AI loyihani 4 asosiy mezon bo'yicha baholaydi: g'oya unikalligi (8/10), muammo dolzarbligi (8/10), bozordagi ehtiyoj (3/10) va texnik imkoniyatlar (7/10).</p>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- 3. Mutaxassis sifatida nima qilishim kerak? -->
+
+        <div class="faq-card-item">
+
+          <button class="faq-btn-trigger" onclick="toggleFaq(this)">
+
+            <span class="faq-question-text">Mutaxassis sifatida nima qilishim kerak?</span>
+
+            <svg class="faq-chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M6 9l6 6 6-6"/>
+
+            </svg>
+
+          </button>
+
+          <div class="faq-card-body">
+
+            <p>Rolingizni tanlang (Frontend, Backend, Dizayner), tajriba va ko'nikmalaringizni kiritasiz. Tizim sizga mos bo'lgan eng qiziqarli startap takliflarini taqdim etadi.</p>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- 4. G'oyam o'g'irlanmaydimi? -->
+
+        <div class="faq-card-item">
+
+          <button class="faq-btn-trigger" onclick="toggleFaq(this)">
+
+            <span class="faq-question-text">G'oyam o'g'irlanmaydimi?</span>
+
+            <svg class="faq-chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M6 9l6 6 6-6"/>
+
+            </svg>
+
+          </button>
+
+          <div class="faq-card-body">
+
+            <p>Maxfiylik tizimi asosida ma'lumotlaringiz faqat siz tanlagan doirada va faqat tasdiqlangan mutaxassislarga ko'rinadi.</p>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- 5. Moslik foizi nimani anglatadi? -->
+
+        <div class="faq-card-item">
+
+          <button class="faq-btn-trigger" onclick="toggleFaq(this)">
+
+            <span class="faq-question-text">Moslik foizi nimani anglatadi?</span>
+
+            <svg class="faq-chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M6 9l6 6 6-6"/>
+
+            </svg>
+
+          </button>
+
+          <div class="faq-card-body">
+
+            <p>Sizning ko'nikmalaringiz, tajribangiz va loyihaning talab etilayotgan 'Rol-xarita'si o'rtasidagi AI tomonidan hisoblangan o'xshashlik darajasini bildiradi.</p>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- 6. Qaysi sohalar qo'llab-quvvatlanadi? -->
+
+        <div class="faq-card-item">
+
+          <button class="faq-btn-trigger" onclick="toggleFaq(this)">
+
+            <span class="faq-question-text">Qaysi sohalar qo'llab-quvvatlanadi?</span>
+
+            <svg class="faq-chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M6 9l6 6 6-6"/>
+
+            </svg>
+
+          </button>
+
+          <div class="faq-card-body">
+
+            <p>Platformada IT, Edtech, Fintech, Sun'iy intellekt (AI/ML), SaaS, E-commerce, HealthTech, Agrotech va boshqa barcha innovatsion startap yo'nalishlari to'liq qo'llab-quvvatlanadi.</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+
+
+  <!-- ================= CTA BOX (ILOVANI YUKLAB OLISH) ================= -->
+
+  <section class="section-cta">
+
+    <div class="container">
+
+      <div class="cta-rounded-card">
+
+        <h2 class="cta-title" data-i18n="cta_title">Ilovani yuklab olish</h2>
+
+        <p class="cta-subtitle" data-i18n="cta_sub">
+
+          Rolingizni tanlang — qolganini sun'iy intellekt bilan birga<br>hal qilamiz.
+
+        </p>
+
+        <div class="cta-btn-group">
+
+          <button class="btn-cta-dark" onclick="openModal('founder')" data-i18n="cta_founder_btn">Jamoa topish &rsaquo;</button>
+
+          <button class="btn-cta-light" onclick="openModal('specialist')" data-i18n="cta_spec_btn">Jamoaga qo'shilish</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer class="footer">
+
+    <div class="container footer-exact-layout">
+
+      <div class="footer-left">
+
+        <a href="/" class="logo">
+
+          <svg class="logo-svg" width="34" height="27" viewBox="0 0 43 34" fill="none" stroke="#002236" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+
+          <path d="M 2 11 V 3 C 2 2.5 2.5 2 3.2 2 H 16.5 C 17.2 2 17.5 2.5 17.5 3 V 7"/>
+
+          <path d="M 25.5 7 V 3 C 25.5 2.5 25.8 2 26.5 2 H 39.8 C 40.5 2 41 2.5 41 3 V 11"/>
+
+          <path d="M 0.5 21.5 L 21.5 11 L 42.5 21.5"/>
+
+          <path d="M 2 22.5 V 31 C 2 31.5 2.5 32 3.2 32 H 15.5 C 16.2 32 16.5 31.5 16.5 31 V 19.5"/>
+
+          <path d="M 26.5 19.5 V 31 C 26.5 31.5 26.8 32 27.5 32 H 39.8 C 40.5 32 41 31.5 41 31 V 22.5"/>
+
+        </svg>
+
+          <span class="logo-text">DevStartBridge</span>
+
+        </a>
+
+        <div class="footer-copyright" data-i18n="footer_rights">
+
+          &copy; 2026 DevStartBridge. Barcha huquqlar himoyalangan.
+
+        </div>
+
+      </div>
+
+
+
+      <div class="footer-right">
+
+        <div class="footer-contact-title" data-i18n="footer_contact">Aloqa uchun:</div>
+
+        <div class="footer-contact-item"><a href="mailto:startupbridge@gmail.com" id="footer-email">startupbridge@gmail.com</a></div>
+
+        <div class="footer-contact-item" id="footer-phone">+998 91 234 56 78</div>
+
+        <div class="footer-contact-item">
+          <a href="https://t.me/devstartbridgesupportbot" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+            Telegram: @devstartbridgesupportbot
+          </a>
+        </div>
+
+        <div class="footer-privacy-link">
+
+          <a href="/privacy" data-i18n="footer_privacy">Maxfiylik siyosati</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- Landing Page Script -->
+  <script src="app.js?v=8.6"></script>
+  <script src="/in-place-editor.js"></script>
+
+    <!-- ==========================================================================
+       Maxfiylik Siyosati va G'oyani Himoya Qilish Modali (SHU JOYGA ULANDI)
+       ========================================================================== -->
+  <div id="privacy-modal-overlay" class="privacy-modal-overlay" onclick="handlePrivacyOverlayClick(event)">
+    <div class="privacy-modal-card" onclick="event.stopPropagation()">
+      <div class="privacy-modal-header">
+        <div class="privacy-modal-title-row">
+          <span class="privacy-modal-badge">🛡️ 100% Rasmiy Himoya</span>
+          <button type="button" class="privacy-modal-close" onclick="closePrivacyModal()" aria-label="Yopish">✕</button>
+        </div>
+        <h2 class="privacy-modal-heading">Maxfiylik Siyosati va G'oyani Himoya Qilish</h2>
+        <p class="privacy-modal-subheading">Dasturlashni bilmaydiganlar uchun sodda va tushunarli tilda: <strong>Startap g'oyangiz qanday himoyalanadi va 3-shaxslarga ko'rsatilmasligi qanday ta'minlanadi?</strong></p>
+      </div>
+
+      <div class="privacy-modal-body">
+        
+          <p>Biz bilamiz: har bir asoschining eng katta xavotiri — bu o'z g'oyasini birov ko'rib olib, undan oldin qilib qo'yishidir. DevStartBridge aynan shu xavfni 100% yo'q qilish uchun qurilgan. Quyida sizning loyihangiz qanday qilib temirday qattiq himoyalanganini oddiy tilda tushuntiramiz:</p>
+        </div>
+
+        <!-- 3-shaxslarga ko'rsatilmaslik kafolati bloki -->
+        <div style="background: #ffffff; border: 2px solid #bae6fd; border-radius: 16px; padding: 18px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);">
+          <div style="display: inline-block; background: #e0f2fe; color: #0284c7; font-weight: 800; font-size: 11px; padding: 3px 10px; border-radius: 100px; margin-bottom: 8px;">🔒 3-SHAXSLARDAN HIMOYA</div>
+          <h3 style="font-size: 16px; font-weight: 800; color: #0d233a; margin: 0 0 8px;">Startapingiz 3-shaxslarga (begonalarga) ko'rsatilmasligi QANDAY ta'minlanadi?</h3>
+          
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; gap: 10px; background: #f8fafc; padding: 10px 12px; border-radius: 10px; border: 1px solid #e2e8f0;">
+              <span style="font-size: 18px;">🛡️</span>
+              <div>
+                <strong style="font-size: 13px; color: #0f172a;">Server darajasida to'liq bloklash:</strong>
+                <p style="margin: 2px 0 0; font-size: 12px; color: #475569; line-height: 1.45;">Begona kishi loyihangiz havolasini bilsa ham, serverimiz uni bloklaydi (403 Blok) va loyiha ma'lumotlarini unga hech qachon yubormaydi.</p>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; background: #f8fafc; padding: 10px 12px; border-radius: 10px; border: 1px solid #e2e8f0;">
+              <span style="font-size: 18px;">👁️</span>
+              <div>
+                <strong style="font-size: 13px; color: #0f172a;">"Ikki bosqichli ko'rish" tizimi:</strong>
+                <p style="margin: 2px 0 0; font-size: 12px; color: #475569; line-height: 1.45;">Loyiha ochiq qilinganda ham, begona nomzodlarga faqat vakansiya nomi ko'rinadi. Asl biznes sirlari faqat siz tasdiqlagan va NDA imzolagan nomzodlargagina ochiladi.</p>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; background: #f8fafc; padding: 10px 12px; border-radius: 10px; border: 1px solid #e2e8f0;">
+              <span style="font-size: 18px;">🚫</span>
+              <div>
+                <strong style="font-size: 13px; color: #0f172a;">Google va botlardan yashirish:</strong>
+                <p style="margin: 2px 0 0; font-size: 12px; color: #475569; line-height: 1.45;">Qidiruv tizimlari (Google, Yandex) va avtomatlashtirilgan botlar loyihangizni internetga chiqarish yoki nusxalashdan to'liq bloklangan.</p>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; background: #f8fafc; padding: 10px 12px; border-radius: 10px; border: 1px solid #e2e8f0;">
+              <span style="font-size: 18px;">🔐</span>
+              <div>
+                <strong style="font-size: 13px; color: #0f172a;">Bank darajasidagi shifrlash (SSL 256-bit):</strong>
+                <p style="margin: 2px 0 0; font-size: 12px; color: #475569; line-height: 1.45;">Barcha ma'lumotlar shifrlangan holatda uzatiladi. Hech qanday internet provayder yoki o'rtadagi 3-shaxs uni tutib ololmaydi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size: 16px; font-weight: 800; color: #0d233a; margin: 0 0 12px;">Loyihani himoya qiluvchi va monetizatsiya tamoyillari (7 ta asosiy qoida):</h3>
+
+        <div class="privacy-shields-list">
+          <div class="privacy-shield-box">
+            <div class="privacy-shield-icon">🔒</div>
+            <div class="privacy-shield-info">
+              <h4>1. 100% Yopiq va Maxfiy Rejim (Faqat siz ko'rasiz)</h4>
+              <p>Yangi ochilgan har bir startap avtomatik tarzda <strong>"To'liq Yopiq" (Maxfiy)</strong> bo'ladi. Siz o'zingiz ruxsat bermaguningizcha uni platformadagi birorta ham dasturchi, mutaxassis yoki mehmon ko'ra olmaydi.</p>
+            </div>
+          </div>
+
+          <div class="privacy-shield-box">
+            <div class="privacy-shield-icon">⚖️</div>
+            <div class="privacy-shield-info">
+              <h4>2. Raqamli Sir Saqlash Shartnomasi (NDA) — Qonuniy javobgarlik</h4>
+              <p>Jamoangizga qo'shiladigan har qanday mutaxassis a'zo bo'lishdan oldin platformada rasmiy <strong>Sir Saqlash Shartnomasiga (NDA)</strong> imzo chekadi. G'oya va kodlarni o'g'irlash yoki oshkor qilish qat'iyan taqiqlanadi va qonun oldida to'liq moddiy javobgarlikka sabab bo'ladi.</p>
+            </div>
+          </div>
+
+          <div class="privacy-shield-box">
+            <div class="privacy-shield-icon">🕒</div>
+            <div class="privacy-shield-info">
+              <h4>3. Raqamli Vaqt Muhri (Birinchi siz boshlaganingiz isboti)</h4>
+              <p>G'oyangizni kiritgan soniyangizdayoq serverimizda o'zgarmas <strong>"Vaqt Muhri" (Timestamp)</strong> yoziladi. Ertaga birov "bu mening g'oyam edi" desa, sizda g'oyani birinchi bo'lib ro'yxatga olganingizni tasdiqlovchi rasmiy rad etib bo'lmas dalil bo'ladi.</p>
+            </div>
+          </div>
+
+          <div class="privacy-shield-box">
+            <div class="privacy-shield-icon">📱</div>
+            <div class="privacy-shield-info">
+              <h4>4. SMS va Telefon orqali Haqiqiy Shaxsni Tasdiqlash</h4>
+              <p>Platformada anonim poyloqchilar yoki soxta akkauntlar bo'lishiga yo'l qo'yilmaydi. Har bir foydalanuvchi faqat o'zining shaxsiy mobil telefon raqami va bir martalik SMS kodi orqali kiradi.</p>
+            </div>
+          </div>
+
+          <div class="privacy-shield-box">
+            <div class="privacy-shield-icon">🤖</div>
+            <div class="privacy-shield-info">
+              <h4>5. Sun'iy Intellekt (AI) Maxfiyligi</h4>
+              <p>Loyihangizni baholovchi AI tizimi ma'lumotlaringizni hech kimga sotmaydi va ommaga chiqarmaydi. Tahlil faqat shaxsiy kabinetingizda sizga tavsiya berish uchungina ishlaydi.</p>
+            </div>
+          </div>
+
+          <div class="privacy-shield-box">
+            <div class="privacy-shield-icon">🗑️</div>
+            <div class="privacy-shield-info">
+              <h4>6. Istalgan paytda to'liq o'chirish huquqi (100% sizning mulkingiz)</h4>
+              <p>Siz o'z loyihangizning yagona egasisiz. Istalgan vaqtda bir tugma bilan barcha ma'lumotlaringizni va hisobingizni serverdan butunlay o'chirib yuborishingiz mumkin.</p>
+            </div>
+          </div>
+
+          <div class="privacy-shield-box">
+            <div class="privacy-shield-icon">💎</div>
+            <div class="privacy-shield-info">
+              <h4>7. Shaffof Monetizatsiya va To'lov Siyosati</h4>
+              <p>Ma'lumotlar yoki g'oyalar hech qachon sotilmaydi! Platforma faqat ixtiyoriy <strong>Startapper Pro</strong> konsalting instrumentlari (AI chuqur tahlili, Pitch Deck eksporti, mutaxassislar bilan cheksiz muloqot) orqali monetizatsiya qilinadi. Yashirin yoki avtomatik obuna yechib olish mavjud emas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="privacy-modal-legal-note">
+          <p><strong>Google Play & Qonuniy qoidalar:</strong> Ma'lumotlaringiz SSL protokoli bilan shifrlanadi, monetizatsiya qat'iy shaffof kechadi va uchinchi tomonlarga berilmaydi. Savollar uchun: <a href="mailto:startupbridge@gmail.com">startupbridge@gmail.com</a></p>
+        </div>
+      </div>
+
+      <div class="privacy-modal-footer">
+        <a href="/privacy" target="_blank" class="privacy-btn-secondary">Alohida to'liq sahifada ochish ↗</a>
+        <button type="button" class="privacy-btn-primary" onclick="closePrivacyModal()">Tushundim, yopish ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* Privacy Modal Styles */
+    .privacy-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(13, 35, 58, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 999999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .privacy-modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+    .privacy-modal-card {
+      background: #ffffff;
+      border-radius: 24px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(13, 35, 58, 0.35);
+      border: 1px solid #e2e8f0;
+      animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+    @keyframes modalSlideUp {
+      from { transform: translateY(20px) scale(0.97); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .privacy-modal-header {
+      padding: 22px 26px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      background: #ffffff;
+    }
+    .privacy-modal-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .privacy-modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 100px;
+      border: 1px solid #86efac;
+    }
+    .privacy-modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      color: #64748b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .privacy-modal-close:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .privacy-modal-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0d233a;
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+    .privacy-modal-subheading {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0;
+      line-height: 1.45;
+    }
+    .privacy-modal-body {
+      padding: 20px 26px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .privacy-callout-banner {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .privacy-callout-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .privacy-callout-banner p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      opacity: 0.95;
+    }
+    .privacy-shields-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .privacy-shield-box {
+      display: flex;
+      gap: 14px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      transition: background 0.2s;
+    }
+    .privacy-shield-box:hover {
+      background: #f1f5f9;
+    }
+    .privacy-shield-icon {
+      font-size: 22px;
+      width: 40px;
+      height: 40px;
+      background: #ffffff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      border: 1px solid #e2e8f0;
+    }
+    .privacy-shield-info h4 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .privacy-shield-info p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .privacy-modal-legal-note {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .privacy-modal-legal-note a {
+      color: #0284c7;
+      text-decoration: underline;
+    }
+    .privacy-modal-footer {
+      padding: 16px 26px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .privacy-btn-secondary {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0284c7;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #e0f2fe;
+      transition: background 0.2s;
+    }
+    .privacy-btn-secondary:hover {
+      background: #bae6fd;
+    }
+    .privacy-btn-primary {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #0d233a;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .privacy-btn-primary:hover {
+      background: #0284c7;
+    }
+  </style>
+
+  <script>
+    function openPrivacyModal(e) {
+      if (e) e.preventDefault();
+      const modal = document.getElementById('privacy-modal-overlay');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closePrivacyModal() {
+      const modal = document.getElementById('privacy-modal-overlay');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function handlePrivacyOverlayClick(e) {
+      if (e.target && e.target.id === 'privacy-modal-overlay') {
+        closePrivacyModal();
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closePrivacyModal();
+      }
+    });
+  </script>
+
+</body>
+
+</html>

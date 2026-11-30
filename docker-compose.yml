@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  translator:
+    build:
+      context: ./translator
+      dockerfile: Dockerfile
+    container_name: devstart-translator
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    environment:
+      - NLLB_MODEL_NAME=facebook/nllb-200-distilled-600M
+      - TRANSFORMERS_CACHE=/root/.cache/huggingface
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        limits:
+          memory: 3G
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: devstart-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - TRANSLATION_SERVICE_URL=http://translator:8001
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_MODEL=qwen2.5:0.5b
+      - DATABASE_URL=sqlite:///./devstart_bridge.db
+      - SEED_DEMO_DATA=false
+    depends_on:
+      - translator
+      - ollama
+    volumes:
+      - .:/app
+      - db_data:/app/data
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: devstart-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+
+volumes:
+  hf_cache:
+    name: devstart_hf_cache
+  db_data:
+    name: devstart_db_data
+  ollama_models:
+    name: devstart_ollama_models

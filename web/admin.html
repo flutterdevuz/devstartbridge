@@ -1,0 +1,3210 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevStartBridge — Boshqaruv Paneli (Admin Panel)</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=2.2">
+
+  <style>
+    .btn-xs-preset {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+      padding: 3px 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .btn-xs-preset:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+    .btn-tab-lang {
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 6px;
+      border: 1px solid var(--border-color, #cbd5e1);
+      background: var(--card-bg, #ffffff);
+      color: var(--text-color, #334155);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-tab-lang.active {
+      background: #2563eb !important;
+      color: #ffffff !important;
+      border-color: #2563eb !important;
+      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25);
+    }
+    .badge-auto {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .badge-verified {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    /* Avtorizatsiyadan o'tmaguncha admin layout butunlay yashirin bo'ladi */
+    .admin-layout {
+      display: none !important;
+    }
+    body.authenticated .admin-layout {
+      display: flex !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="sidebar-logo">
+          <svg width="32" height="26" viewBox="0 0 43 34" fill="none" stroke="#38bdf8" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 2 11 V 3 C 2 2.5 2.5 2 3.2 2 H 16.5 C 17.2 2 17.5 2.5 17.5 3 V 7"/>
+            <path d="M 25.5 7 V 3 C 25.5 2.5 25.8 2 26.5 2 H 39.8 C 40.5 2 41 2.5 41 3 V 11"/>
+            <path d="M 0.5 21.5 L 21.5 11 L 42.5 21.5"/>
+            <path d="M 2 22.5 V 31 C 2 31.5 2.5 32 3.2 32 H 15.5 C 16.2 32 16.5 31.5 16.5 31 V 19.5"/>
+            <path d="M 26.5 19.5 V 31 C 26.5 31.5 26.8 32 27.5 32 H 39.8 C 40.5 32 41 31.5 41 31 V 22.5"/>
+          </svg>
+          <div>
+            <div class="sidebar-logo-text">DevStartBridge</div>
+            <span class="sidebar-badge">ADMIN DASHBOARD</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title" data-i18n="nav_main">Asosiy Bo'limlar</div>
+        <a class="sidebar-nav-item active" data-tab="dashboard">
+          <span class="nav-icon">📊</span>
+          <span data-i18n="tab_dashboard">Boshqaruv Paneli</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="users">
+          <span class="nav-icon">👤</span>
+          <span data-i18n="tab_users">Foydalanuvchilar & RBAC</span>
+          <span class="nav-count" id="navCountUsers">0</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="specialists">
+          <span class="nav-icon">👥</span>
+          <span data-i18n="tab_specialists">Mutaxassislar</span>
+          <span class="nav-count" id="navCountSpecialists">0</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="faqs">
+          <span class="nav-icon">❓</span>
+          <span data-i18n="tab_faqs">FAQ Savollar</span>
+          <span class="nav-count" id="navCountFaqs">0</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="support">
+          <span class="nav-icon">💬</span>
+          <span data-i18n="tab_support">Telegram Support Bot</span>
+          <span class="nav-count" id="navCountSupport" style="background:#0284c7;color:#fff;">0</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="payments">
+          <span class="nav-icon">💳</span>
+          <span>To'lovlar va Pro</span>
+          <span class="nav-count" id="navCountPayments" style="background:#10b981;color:#fff;">0</span>
+        </a>
+
+        <div class="nav-section-title" style="margin-top: 14px;" data-i18n="nav_resources">Platforma Resurslari</div>
+        <a class="sidebar-nav-item" data-tab="projects">
+          <span class="nav-icon">🚀</span>
+          <span data-i18n="tab_projects">Startap Loyihalari</span>
+          <span class="nav-count" id="navCountProjects">0</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="contracts">
+          <span class="nav-icon">📜</span>
+          <span data-i18n="tab_contracts">Shartnomalar</span>
+          <span class="nav-count" id="navCountContracts">0</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="partners">
+          <span class="nav-icon">🤝</span>
+          <span data-i18n="tab_partners">Hamkorlar</span>
+          <span class="nav-count" id="navCountPartners">0</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="broadcast">
+          <span class="nav-icon">📢</span>
+          <span data-i18n="tab_broadcast">Bildirishnomalar</span>
+        </a>
+
+        <div class="nav-section-title" style="margin-top: 14px;" data-i18n="nav_security">Xavfsizlik & Monitoring</div>
+        <a class="sidebar-nav-item" data-tab="audit-logs">
+          <span class="nav-icon">🛡️</span>
+          <span data-i18n="tab_audit">Xavfsizlik & Audit</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="moderation-reports">
+          <span class="nav-icon">⚠️</span>
+          <span data-i18n="tab_moderation">Shikoyatlar (UGC)</span>
+          <span class="nav-count" id="navCountReports">0</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="system-health">
+          <span class="nav-icon">💾</span>
+          <span data-i18n="tab_system">Zaxira & Tizim</span>
+        </a>
+        <a class="sidebar-nav-item" data-tab="translations">
+          <span class="nav-icon">🌐</span>
+          <span data-i18n="tab_translations">Ko'p tillilik (i18n)</span>
+        </a>
+
+        <div class="nav-section-title" style="margin-top: 14px;" data-i18n="nav_design">Veb-Sayt Dizayni</div>
+        <a class="sidebar-nav-item" data-tab="site-settings">
+          <span class="nav-icon">🎨</span>
+          <span data-i18n="tab_cms">Saytni Tahrirlash (CMS)</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar">AD</div>
+          <div class="user-info">
+            <div class="user-name">Administrator</div>
+            <div class="user-role">Super Admin</div>
+          </div>
+        </div>
+        <a href="/mentor" class="btn-view-site" style="margin-bottom: 6px; background: rgba(124, 58, 237, 0.12); color: #c084fc; border-color: rgba(124, 58, 237, 0.3);">
+          <span>🎓 Mentor Panelga O'tish</span>
+          <span>↗</span>
+        </a>
+        <a href="/" class="btn-view-site">
+          <span>🌐 Asosiy Saytga O'tish</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="admin-main">
+      
+      <!-- TOPBAR -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="btn-sidebar-toggle" id="btnSidebarToggle" title="Menyuni ochish/yopish" onclick="toggleSidebar()">☰</button>
+          <h1 class="topbar-title" id="topbarPageTitle">Boshqaruv Paneli (Dashboard)</h1>
+          <div class="status-indicator">
+            <span class="status-dot"></span>
+            <span id="systemStatusLabel">API Online • Tizim Ishchi</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <!-- Til tanlash (Language Switcher) -->
+          <div class="lang-switcher-wrap">
+            <select class="admin-lang-select" id="adminLangSelect" onchange="changeAdminLanguage(this.value)" title="Tilni tanlang">
+              <option value="uz">🇺🇿 O'zbekcha (lotin)</option>
+              <option value="uz_cyrl">🇺🇿 Ўзбекча (кирилл)</option>
+              <option value="ru">🇷🇺 Русский</option>
+              <option value="en">🇬🇧 English</option>
+            </select>
+          </div>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button class="btn-theme-toggle" id="btnThemeToggle" onclick="toggleDarkMode()" title="Tungi/Kunduzgi rejim">
+            <span id="themeToggleIcon">🌙</span>
+          </button>
+
+          <!-- Current Admin Chip -->
+          <div class="current-admin-chip" id="currentAdminChip" onclick="openRbacMatrixModal()" title="Rollar va ruxsatlarni ko'rish">
+            <div class="admin-avatar-small" id="topbarAdminAvatar">AD</div>
+            <div class="admin-chip-info">
+              <span class="admin-chip-name" id="topbarAdminName">Super Admin</span>
+              <span class="admin-chip-role" id="topbarAdminRole">SUPER_ADMIN</span>
+            </div>
+          </div>
+
+          <!-- Logout button -->
+          <button class="btn-logout" onclick="handleAdminLogout()" title="Tizimdan chiqish">
+            🚪 <span data-i18n="btn_logout">Chiqish</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTENT BODY -->
+      <div class="admin-content">
+        
+        <!-- ================= TAB 1: DASHBOARD ================= -->
+        <div class="admin-tab active" id="tab-dashboard">
+          
+          <!-- Tezkor Harakatlar (Quick Actions Toolbar) -->
+          <div class="quick-actions-bar">
+            <button class="btn-quick-action" onclick="openAddUserModal()">
+              <span>👤</span> Yangi Foydalanuvchi
+            </button>
+            <button class="btn-quick-action" onclick="openAddSpecialistModal()">
+              <span>🧑‍💻</span> Yangi Mutaxassis
+            </button>
+            <button class="btn-quick-action" onclick="switchTab('broadcast')">
+              <span>📢</span> Bildirishnoma Yuborish
+            </button>
+            <button class="btn-quick-action" onclick="downloadDatabaseBackup()">
+              <span>💾</span> Zaxira Yuklash (Backup)
+            </button>
+            <button class="btn-quick-action" onclick="clearAdminCache()">
+              <span>🧹</span> Keshni Yangilash
+            </button>
+          </div>
+
+          <!-- KPI Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card blue">
+              <div class="stat-info">
+                <span class="stat-label">Ro'yxatdan o'tgan Mutaxassislar</span>
+                <span class="stat-val" id="statSpecialists">0</span>
+                <span class="stat-sub">↑ Faol nomzodlar</span>
+              </div>
+              <div class="stat-icon-wrap blue">👥</div>
+            </div>
+
+            <div class="stat-card purple">
+              <div class="stat-info">
+                <span class="stat-label">Startap Loyihalari</span>
+                <span class="stat-val" id="statProjects">0</span>
+                <span class="stat-sub">↑ EduPay, FinTravel...</span>
+              </div>
+              <div class="stat-icon-wrap purple">🚀</div>
+            </div>
+
+            <div class="stat-card green">
+              <div class="stat-info">
+                <span class="stat-label">FAQ Savollari</span>
+                <span class="stat-val" id="statFaqs">0</span>
+                <span class="stat-sub">✓ Barcha toifalar</span>
+              </div>
+              <div class="stat-icon-wrap green">❓</div>
+            </div>
+
+            <div class="stat-card amber">
+              <div class="stat-info">
+                <span class="stat-label">AI Moslik Ko'rsatkichi</span>
+                <span class="stat-val" id="statScore">92.5%</span>
+                <span class="stat-sub">⚡ O'rtacha aniqlik</span>
+              </div>
+              <div class="stat-icon-wrap amber">✨</div>
+            </div>
+          </div>
+
+          <!-- Interaktiv Grafiklar (Charts Grid) -->
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title">📈 Ro'yxatdan O'tishlar Dinamikasi (Oxirgi 7 kun)</div>
+                <span style="font-size:12px; color:var(--primary); font-weight:700;">+24% o'sish</span>
+              </div>
+              <div class="chart-body" id="regTrendChart">
+                <!-- JS orqali chiziladi -->
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title">📊 Startap Kategoriyalari</div>
+              </div>
+              <div id="catChartList" style="padding-top:10px;">
+                <!-- JS orqali to'ldiriladi -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Split Dashboard Row -->
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+            
+            <!-- So'nggi mutaxassislar -->
+            <div class="table-card">
+              <div class="table-header-box">
+                <div class="table-header-title">So'nggi Qo'shilgan Mutaxassislar</div>
+                <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="switchTab('specialists')">
+                  Barchasini ko'rish &rsaquo;
+                </button>
+              </div>
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Mutaxassis</th>
+                    <th>Yo'nalishi</th>
+                    <th>Tajribasi</th>
+                    <th>Holat</th>
+                    <th style="text-align:right">Amal</th>
+                  </tr>
+                </thead>
+                <tbody id="recentSpecialistsTable">
+                  <!-- JS orqali to'ldiriladi -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Dasturchilar yo'nalishi taqsimoti -->
+            <div class="table-card" style="padding: 24px;">
+              <div style="font-size: 16px; font-weight: 700; color: var(--dark-navy); margin-bottom: 18px;">
+                Dasturchi Yo'nalishlari Taqsimoti
+              </div>
+              <div id="roleDistList">
+                <!-- JS orqali to'ldiriladi -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        
+        <!-- ================= TAB: FOYDALANUVCHILAR (USERS & RBAC) ================= -->
+        <div class="admin-tab" id="tab-users">
+          
+          <div class="controls-bar">
+            <div class="controls-left">
+              <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="userSearchInput" placeholder="Ism, email yoki telefon orqali qidirish...">
+              </div>
+
+              <select class="filter-select" id="userRoleFilter">
+                <option value="">Barcha Rollar</option>
+                <option value="SUPER_ADMIN">👑 Super Admin</option>
+                <option value="ADMIN">🛡️ Admin</option>
+                <option value="MODERATOR">⚖️ Moderator</option>
+                <option value="OPERATOR">🎧 Operator</option>
+                <option value="FOUNDER">🚀 Startap Egasi (Founder)</option>
+                <option value="SPECIALIST">💻 Mutaxassis (Specialist)</option>
+              </select>
+
+              <select class="filter-select" id="userStatusFilter">
+                <option value="">Barcha Holatlar</option>
+                <option value="true">● Faol</option>
+                <option value="false">● Bloklangan</option>
+              </select>
+
+              <span style="font-size: 13px; font-weight: 700; color: var(--text-muted);" id="usersFilterCount">(0 ta)</span>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="btn-secondary" onclick="openRbacMatrixModal()">
+                🛡️ Rollar Matritsasi (RBAC)
+              </button>
+              <a href="/api/v1/admin/export-csv/users" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                📥 CSV Eksport
+              </a>
+              <button class="btn-primary" onclick="openAddUserModal()">
+                <span>+</span> Yangi Foydalanuvchi
+              </button>
+            </div>
+          </div>
+
+          <!-- Floating Bulk Actions Bar -->
+          <div class="bulk-bar" id="usersBulkBar">
+            <span style="font-weight:700; font-size:13px;" id="usersBulkCount">0 ta foydalanuvchi tanlandi</span>
+            <div class="bulk-actions-group">
+              <button class="btn-bulk success" onclick="handleBulkUsers('activate')">✓ Faollashtirish</button>
+              <button class="btn-bulk warning" onclick="handleBulkUsers('block')">🚫 Bloklash</button>
+              <button class="btn-bulk danger" onclick="handleBulkUsers('delete')">🗑️ O'chirish</button>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width:40px;"><input type="checkbox" id="selectAllUsersCheckbox" onchange="toggleSelectAllUsers(this)"></th>
+                  <th>Foydalanuvchi</th>
+                  <th>Rol</th>
+                  <th>Holat</th>
+                  <th>Loyihalari</th>
+                  <th>Ro'yxatdan O'tgan</th>
+                  <th style="text-align:right">Amallar</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <!-- JS orqali to'ldiriladi -->
+              </tbody>
+            </table>
+
+            <div class="pagination-wrap">
+              <span id="usersPaginationInfo">Sahifa 1 / 1 (Jami: 0 ta)</span>
+              <div class="pagination-btns" id="usersPaginationBtns">
+                <!-- JS orqali to'ldiriladi -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ================= TAB: BILDIRISHNOMALAR (BROADCAST & AI PUSH) ================= -->
+        <div class="admin-tab" id="tab-broadcast">
+          <div style="max-width: 900px; margin: 0 auto; display:flex; flex-direction:column; gap:24px;">
+
+            <!-- Header & Firebase Status -->
+            <div class="table-card" style="padding: 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <div>
+                <div style="font-size: 20px; font-weight: 800; color: var(--dark-navy);">
+                  📢 Bildirishnomalar & Firebase Push Boshqaruvi
+                </div>
+                <div style="font-size: 13.5px; color: var(--text-muted); margin-top: 4px;">
+                  Platforma foydalanuvchilariga in-app bildirishnoma va Firebase Cloud Messaging (FCM) orqali push xabarlar yuborish.
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="background: rgba(16, 185, 129, 0.12); color: #059669; border: 1px solid rgba(16, 185, 129, 0.3); padding: 6px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 700; display:inline-flex; align-items:center; gap:6px;">
+                  🔥 Firebase FCM Faol (devstartbridge)
+                </span>
+              </div>
+            </div>
+
+            <!-- AI Notification Generator Card -->
+            <div class="table-card" style="padding: 24px; background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); border: 1.5px solid #bae6fd;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
+                <div style="font-size: 16px; font-weight: 800; color: #0369a1; display:flex; align-items:center; gap:8px;">
+                  🤖 AI Tahlil & Smart Xabarnoma Generatori
+                </div>
+                <span style="background: #38bdf8; color: #ffffff; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 800; text-transform: uppercase;">
+                  Sun'iy Intellekt
+                </span>
+              </div>
+              <p style="font-size: 13px; color: #334155; margin-bottom: 16px; line-height: 1.5;">
+                AI auditoriya xulq-atvorini va platforma ma'lumotlarini tahlil qilib, eng yuqori konversiyali xabarnoma matnini avtomatik tuzib beradi.
+              </p>
+              
+              <div style="display: grid; grid-template-columns: 1fr 2fr auto; gap: 12px; align-items: flex-end;">
+                <div>
+                  <label class="form-label" style="font-size:12px; color:#475569;">Auditoriya Segmente</label>
+                  <select class="form-select" id="aiBroadcastAudience" style="background:#ffffff;">
+                    <option value="ALL">Barcha foydalanuvchilar</option>
+                    <option value="FOUNDER">Faqat Startaplar</option>
+                    <option value="SPECIALIST">Faqat Mutaxassislar</option>
+                    <option value="INACTIVE">Nofaol foydalanuvchilar</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" style="font-size:12px; color:#475569;">Yo'nalish / Mavzu (Ixtiyoriy)</label>
+                  <input type="text" class="form-input" id="aiBroadcastPrompt" placeholder="Masalan: Investorlar taqdimoti yoki yangi vakansiyalar..." style="background:#ffffff;">
+                </div>
+                <div>
+                  <button type="button" class="btn-primary" onclick="generateAdminAINotification()" id="btnGenerateAiBroadcast" style="padding: 10px 18px; background: #0284c7; white-space: nowrap;">
+                    ⚡ AI Bilan Tuzish
+                  </button>
+                </div>
+              </div>
+
+              <!-- AI Reasoning Banner (Hidden by default) -->
+              <div id="aiBroadcastReasoningBox" style="display:none; margin-top: 14px; padding: 12px 14px; background: #ffffff; border-radius: 8px; border-left: 4px solid #0284c7; font-size: 12.5px; color: #1e293b;">
+                <strong>💡 AI Tahliliy Asosi:</strong> <span id="aiBroadcastReasoningText"></span>
+              </div>
+            </div>
+
+            <!-- Main Broadcast Form -->
+            <div class="table-card" style="padding: 28px;">
+              <div style="font-size: 17px; font-weight: 800; color: var(--dark-navy); margin-bottom: 6px;">
+                ✍️ Xabarnomani Ko'rish va Yuborish
+              </div>
+              <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+                Xabar matnini to'g'rilab, darhol platformadagi In-App va Firebase Push orqali yetkazishingiz mumkin.
+              </p>
+
+              <form onsubmit="handleSendBroadcast(event)">
+                <div class="form-group" style="margin-bottom:18px;">
+                  <label class="form-label">Qabul qiluvchilar auditoriyasi <span class="req">*</span></label>
+                  <select class="form-select" id="broadcastTargetRole" required>
+                    <option value="ALL">Barcha Faol Foydalanuvchilar (All Users)</option>
+                    <option value="FOUNDER">Faqat Startap Asoschilari (Founders)</option>
+                    <option value="SPECIALIST">Faqat Mutaxassislar (Specialists)</option>
+                    <option value="ADMIN">Faqat Boshqaruvchilar (Admins & Staff)</option>
+                  </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom:18px;">
+                  <label class="form-label">Xabar Sarlavhasi <span class="req">*</span></label>
+                  <input type="text" class="form-input" id="broadcastTitle" placeholder="Masalan: Yangi platforma imkoniyatlari ishga tushirildi!" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom:18px;">
+                  <label class="form-label">Qisqa taglavha (Ixtiyoriy)</label>
+                  <input type="text" class="form-input" id="broadcastSubtitle" placeholder="Masalan: Versiya 2.0 yangilanishi">
+                </div>
+
+                <div class="form-group" style="margin-bottom:18px;">
+                  <label class="form-label">Xabar Matni <span class="req">*</span></label>
+                  <textarea class="form-textarea" id="broadcastMessage" rows="4" placeholder="Foydalanuvchilarga ko'rinadigan to'liq xabarnoma matni..." required></textarea>
+                </div>
+
+                <div class="form-group" style="margin-bottom:24px;">
+                  <label class="form-label">Harakat Havolasi (Action URL)</label>
+                  <input type="text" class="form-input" id="broadcastActionUrl" placeholder="Masalan: /projects yoki /pitch-deck yoki /vacancies">
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <button type="button" class="btn-secondary" onclick="loadNotificationHistory()">
+                    🔄 Tarixni yangilash
+                  </button>
+                  <div style="display:flex; gap:12px;">
+                    <button type="reset" class="btn-secondary">Tozalash</button>
+                    <button type="submit" class="btn-primary" id="btnSendBroadcastSubmit" style="padding:10px 24px;">
+                      🚀 Bildirishnoma & Push Yuborish
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- Sent Notifications History Card -->
+            <div class="table-card" style="padding: 24px;">
+              <div style="font-size: 16px; font-weight: 800; color: var(--dark-navy); margin-bottom: 12px; display:flex; justify-content:space-between; align-items:center;">
+                <span>📜 Yuborilgan Xabarnomalar Tarixi</span>
+                <span id="notifHistoryCount" style="font-size:12px; color:var(--text-muted); font-weight:600;">Jami: 0 ta</span>
+              </div>
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Sarlavha</th>
+                      <th>Qabul qiluvchi</th>
+                      <th>Matn</th>
+                      <th>Sana</th>
+                      <th>Holat</th>
+                    </tr>
+                  </thead>
+                  <tbody id="notifHistoryTableBody">
+                    <tr><td colspan="6" style="text-align:center; padding:18px; color:var(--text-muted);">Yuklanmoqda...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================= TAB: ZAXIRA VA TIZIM (SYSTEM & BACKUP) ================= -->
+        <div class="admin-tab" id="tab-system-health">
+          
+          <div class="health-grid" id="systemHealthCards">
+            <!-- JS orqali to'ldiriladi -->
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;">
+            
+            <!-- Backup Card -->
+            <div class="table-card" style="padding: 24px;">
+              <div style="font-size: 16px; font-weight: 700; color: var(--dark-navy); margin-bottom: 8px;">
+                💾 Tizim Ma'lumotlarini Zaxiralash (Backup)
+              </div>
+              <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px;">
+                Barcha foydalanuvchilar, startap loyihalari, mutaxassislar, shartnomalar, FAQ savollari va sayt sozlamalarini xavfsiz JSON faylida kompyuteringizga saqlab oling.
+              </p>
+              <button class="btn-primary" style="display:inline-flex; align-items:center; gap:8px;" onclick="downloadDatabaseBackup()">
+                📥 To'liq JSON Zaxirasini Yuklab Olish
+              </button>
+            </div>
+
+            <!-- Restore Card -->
+            <div class="table-card" style="padding: 24px;">
+              <div style="font-size: 16px; font-weight: 700; color: var(--dark-navy); margin-bottom: 8px;">
+                🔄 Zaxiradan Qayta Tiklash (Restore)
+              </div>
+              <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
+                Oldin yuklab olingan <code>.json</code> zaxira faylini tanlab, platforma ma'lumotlarini bir zumda qayta tiklang.
+              </p>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <input type="file" id="backupRestoreFileInput" accept=".json" style="display:none;" onchange="handleRestoreBackup(this)">
+                <button class="btn-secondary" onclick="document.getElementById('backupRestoreFileInput').click()">
+                  📁 .JSON Faylini Tanlash
+                </button>
+                <span style="font-size:12px; color:var(--text-muted);" id="restoreFileSelectedName">Fayl tanlanmagan</span>
+              </div>
+            </div>
+
+            <!-- Super Admin Maintenance Card -->
+            <div class="table-card" style="padding: 24px; border: 1px solid #e0e7ff; background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);">
+              <div style="font-size: 16px; font-weight: 700; color: #1e293b; margin-bottom: 8px;">
+                ⚡ Super Admin Tizim Boshqaruvi
+              </div>
+              <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
+                Boshlang'ich demo startaplar va foydalanuvchilarni qayta to'ldirish yoki xotira keshini butkul yangilash.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button class="btn-secondary" style="border-color:#cbd5e1; font-weight:600; cursor:pointer;" onclick="seedDemoDataDirect()">
+                  🌱 Demo Ma'lumotlarni Qayta Seed Qilish
+                </button>
+                <button class="btn-secondary" style="border-color:#cbd5e1; font-weight:600; cursor:pointer;" onclick="clearSystemCacheDirect()">
+                  🧹 Xotira Keshini Tozalash
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Tizim Loglari -->
+          <div class="table-card">
+            <div class="table-header-box" style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="table-header-title">📋 Tizim Faoliyati va Xavfsizlik Voqealari</div>
+              <button class="btn-secondary" onclick="loadSystemHealth()">🔄 Yangilash</button>
+            </div>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Vaqt</th>
+                  <th>Harakat</th>
+                  <th>Foydalanuvchi</th>
+                  <th>Modul</th>
+                  <th>IP Manzil</th>
+                  <th>Tafsilot</th>
+                </tr>
+              </thead>
+              <tbody id="systemLogsTableBody">
+                <!-- JS orqali to'ldiriladi -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- ================= TAB 2: MUTAXASSISLAR ================= -->
+        <div class="admin-tab" id="tab-specialists">
+          
+          <!-- Filters & Controls Bar -->
+          <div class="controls-bar">
+            <div class="controls-left">
+              <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="Ism, kasb yoki ko'nikma bo'yicha qidirish...">
+              </div>
+
+              <select class="filter-select" id="roleFilter">
+                <option value="">Barcha Yo'nalishlar</option>
+                <option value="Frontend">Frontend dasturchi</option>
+                <option value="Backend">Backend dasturchi</option>
+                <option value="Mobile">Mobile dasturchi</option>
+                <option value="Fullstack">Fullstack dasturchi</option>
+                <option value="UI/UX">UI/UX dizayner</option>
+                <option value="DevOps">DevOps muhandis</option>
+                <option value="AI">AI & ML mutaxassis</option>
+              </select>
+
+              <select class="filter-select" id="expFilter">
+                <option value="">Barcha Tajribalar</option>
+                <option value="Tajribasiz">Tajribasiz</option>
+                <option value="1 yilgacha">1 yilgacha</option>
+                <option value="1-3 yil">1-3 yil</option>
+                <option value="3-5 yil">3-5 yil</option>
+                <option value="3-6 yil">3-6 yil</option>
+                <option value="5+ yil Senior">5+ yil Senior</option>
+              </select>
+
+              <span style="font-size: 13px; font-weight: 700; color: var(--text-muted);" id="specialistsFilterCount">(0 ta)</span>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="view-toggle">
+                <button class="view-btn active" data-mode="grid" onclick="setViewMode('grid')" title="Karta ko'rinishi">🪟 Karta</button>
+                <button class="view-btn" data-mode="table" onclick="setViewMode('table')" title="Jadval ko'rinishi">📋 Jadval</button>
+              </div>
+
+              <a href="/api/v1/admin/export-csv/specialists" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                📥 CSV Eksport
+              </a>
+              <button class="btn-primary" onclick="openAddSpecialistModal()">
+                <span>+</span> Yangi Odam Qo'shish
+              </button>
+            </div>
+          </div>
+
+          <!-- Specialists Container -->
+          <div id="specialistsContainer">
+            <!-- JS orqali to'ldiriladi -->
+          </div>
+
+        </div>
+
+        <!-- ================= TAB 3: FAQ SAVOLLAR ================= -->
+        <div class="admin-tab" id="tab-faqs">
+          
+          <div class="controls-bar">
+            <div class="controls-left">
+              <span style="font-size: 15px; font-weight: 700; color: var(--dark-navy);">Ko'p Beriladigan Savollar Ro'yxati</span>
+              <select class="filter-select" id="faqCategoryFilter" style="margin-left: 12px;">
+                <option value="">Barcha Kategoriyalar</option>
+                <option value="Platforma">Platforma</option>
+                <option value="AI Baholash">AI Baholash</option>
+                <option value="Mutaxassislar">Mutaxassislar</option>
+                <option value="Xavfsizlik">Xavfsizlik</option>
+                <option value="Matchmaking">Matchmaking</option>
+                <option value="Sohalar">Sohalar</option>
+              </select>
+            </div>
+
+            <button class="btn-primary" onclick="openAddFaqModal()">
+              <span>+</span> Yangi FAQ Savoli Qo'shish
+            </button>
+          </div>
+
+          <div class="faq-grid" id="faqsListContainer">
+            <!-- JS orqali to'ldiriladi -->
+          </div>
+
+        </div>
+
+        <!-- ================= TAB: TELEGRAM SUPPORT BOT ================= -->
+        <div class="admin-tab" id="tab-support">
+          <!-- Top Info Card -->
+          <div class="table-card" style="padding: 16px 20px; margin-bottom: 16px; background: linear-gradient(135deg, rgba(2, 132, 199, 0.08), rgba(56, 189, 248, 0.05)); border: 1px solid rgba(2, 132, 199, 0.2);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div style="width:42px; height:42px; border-radius:12px; background:#0284c7; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px;">
+                  🤖
+                </div>
+                <div>
+                  <div style="font-size:16px; font-weight:800; color:var(--dark-navy);">Telegram Qo'llab-quvvatlash Xizmati</div>
+                  <div style="font-size:12.5px; color:#64748b;">
+                    Bot: <a href="https://t.me/devstartbridgesupportbot" target="_blank" style="color:#0284c7; font-weight:700; text-decoration:none;">@devstartbridgesupportbot</a>
+                    <span style="display:inline-flex; align-items:center; gap:4px; margin-left:10px; padding:2px 8px; border-radius:100px; background:#dcfce7; color:#15803d; font-size:11px; font-weight:700;">
+                      <span style="width:6px; height:6px; border-radius:50%; background:#16a34a;"></span> Faol (Live Polling)
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; gap:12px; align-items:center;">
+                <div style="text-align:right;">
+                  <div style="font-size:11px; color:#64748b;">O'qilmagan xabarlar</div>
+                  <div style="font-size:16px; font-weight:800; color:#ef4444;" id="supportStatUnread">0 ta</div>
+                </div>
+                <button class="btn-secondary" style="padding:8px 14px; font-size:12px; display:flex; align-items:center; gap:6px;" onclick="loadSupportConversations(true)">
+                  🔄 Yangilash
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Column Chat Layout -->
+          <div class="support-layout">
+            <!-- Left: Conversations List -->
+            <div class="support-sidebar-card">
+              <div class="support-sidebar-header">
+                <input type="text" class="support-search-input" id="supportSearchInput" placeholder="Foydalanuvchi yoki xabar qidirish..." oninput="onSupportSearchInput()">
+                <div class="support-filter-tabs">
+                  <div class="support-filter-tab active" data-status="" onclick="setSupportStatusFilter('', this)">Barchasi</div>
+                  <div class="support-filter-tab" data-status="new" onclick="setSupportStatusFilter('new', this)">Yangi</div>
+                  <div class="support-filter-tab" data-status="in_progress" onclick="setSupportStatusFilter('in_progress', this)">Jarayonda</div>
+                  <div class="support-filter-tab" data-status="resolved" onclick="setSupportStatusFilter('resolved', this)">Hal qilindi</div>
+                </div>
+              </div>
+              <div class="support-chats-list" id="supportChatsList">
+                <div style="padding:30px 20px; text-align:center; color:#94a3b8; font-size:13px;">
+                  Xabarlar yuklanmoqda...
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Active Chat Area -->
+            <div class="support-chat-card" id="supportChatDetail">
+              <div id="supportEmptyState" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px; text-align:center; color:#94a3b8;">
+                <div style="font-size:48px; margin-bottom:12px;">💬</div>
+                <div style="font-size:16px; font-weight:700; color:var(--dark-navy); margin-bottom:6px;">Muloqotni tanlang</div>
+                <div style="font-size:13px; max-width:320px;">Chap tomondan Telegram foydalanuvchisini tanlang va unga to'g'ridan-to'g'ri Telegram bot orqali javob yozing.</div>
+              </div>
+
+              <div id="supportActiveChatWrapper" style="display:none; flex-direction:column; height:100%;">
+                <div class="support-chat-header">
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="support-avatar" id="activeChatAvatar">U</div>
+                    <div>
+                      <div style="font-size:15px; font-weight:800; color:var(--dark-navy);" id="activeChatName">Foydalanuvchi</div>
+                      <div style="font-size:12px; color:#64748b;" id="activeChatMeta">@username • ID: 12345678</div>
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <select class="filter-select" id="activeChatStatusSelect" onchange="changeActiveChatStatus(this.value)" style="padding:6px 10px; font-size:12px;">
+                      <option value="new">🟡 Yangi</option>
+                      <option value="in_progress">🔵 Jarayonda</option>
+                      <option value="resolved">🟢 Hal qilindi</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="support-chat-messages" id="supportMessagesContainer">
+                  <!-- Messages will be populated by JS -->
+                </div>
+
+                <div class="support-chat-input-area">
+                  <div class="quick-replies-row">
+                    <span class="quick-reply-pill" onclick="insertMentorGreetingTemplate()">🎓 Mentor Xabari</span>
+                    <span class="quick-reply-pill" onclick="insertQuickReply('Assalomu alaykum! Sizga qanday yordam bera olamiz?')">👋 Salomlashish</span>
+                    <span class="quick-reply-pill" onclick="insertQuickReply('Murojaatingiz qabul qilindi, mutaxassislarimiz ko\'rib chiqmoqda.')">⏳ Ko'rib chiqilmoqda</span>
+                    <span class="quick-reply-pill" onclick="insertQuickReply('Iltimos, bog\'lanish uchun telefon raqamingizni qoldiring.')">📞 Telefon so'rash</span>
+                    <span class="quick-reply-pill" onclick="insertQuickReply('Muammoingiz muvaffaqiyatli hal etildi. Yana savollaringiz bormi?')">✅ Hal etildi</span>
+                  </div>
+                  <div class="support-input-row">
+                    <textarea class="support-textarea" id="supportReplyText" placeholder="Telegram foydalanuvchisiga javob yozing (Enter — yuborish)..." onkeydown="onSupportReplyKeydown(event)"></textarea>
+                    <button class="btn-support-send" id="btnSendSupportReply" onclick="sendActiveSupportReply()">
+                      <span>Yuborish</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TAB: TO'LOVLAR VA PRO (@devstartbridgepaymentbot) ================= -->
+        <div class="admin-tab" id="tab-payments">
+          <!-- Top Stats Row -->
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px;">
+            <div class="table-card" style="padding: 16px 20px; display:flex; align-items:center; gap: 14px;">
+              <div style="width:48px; height:48px; border-radius:12px; background:rgba(16, 185, 129, 0.12); color:#10b981; display:flex; align-items:center; justify-content:center; font-size:24px;">💰</div>
+              <div>
+                <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Jami Tushum</div>
+                <div style="font-size:20px; font-weight:800; color:var(--dark-navy);" id="payStatRevenue">0 so'm</div>
+              </div>
+            </div>
+            <div class="table-card" style="padding: 16px 20px; display:flex; align-items:center; gap: 14px;">
+              <div style="width:48px; height:48px; border-radius:12px; background:rgba(245, 158, 11, 0.12); color:#f59e0b; display:flex; align-items:center; justify-content:center; font-size:24px;">⏳</div>
+              <div>
+                <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Kvitansiya Tekshiruvda</div>
+                <div style="font-size:20px; font-weight:800; color:#f59e0b;" id="payStatUnderReview">0</div>
+              </div>
+            </div>
+            <div class="table-card" style="padding: 16px 20px; display:flex; align-items:center; gap: 14px;">
+              <div style="width:48px; height:48px; border-radius:12px; background:rgba(59, 130, 246, 0.12); color:#3b82f6; display:flex; align-items:center; justify-content:center; font-size:24px;">💎</div>
+              <div>
+                <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Tasdiqlangan / Pro</div>
+                <div style="font-size:20px; font-weight:800; color:#3b82f6;" id="payStatApproved">0</div>
+              </div>
+            </div>
+            <div class="table-card" style="padding: 16px 20px; display:flex; align-items:center; gap: 14px;">
+              <div style="width:48px; height:48px; border-radius:12px; background:rgba(239, 68, 68, 0.12); color:#ef4444; display:flex; align-items:center; justify-content:center; font-size:24px;">❌</div>
+              <div>
+                <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Rad Etilgan</div>
+                <div style="font-size:20px; font-weight:800; color:#ef4444;" id="payStatRejected">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bot Info & Card Settings Card -->
+          <div class="table-card" style="padding: 20px 24px; margin-bottom: 24px; border: 1px solid rgba(16, 185, 129, 0.25); background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(5, 150, 105, 0.02) 100%);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 14px; margin-bottom: 18px; border-bottom: 1px solid rgba(0,0,0,0.06); padding-bottom: 14px;">
+              <div style="display:flex; align-items:center; gap: 12px;">
+                <div style="width:42px; height:42px; border-radius:12px; background:#10b981; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px;">💳</div>
+                <div>
+                  <div style="font-size:16px; font-weight:800; color:var(--dark-navy);">To'lov va Pro Ta'rif Sozlamalari</div>
+                  <div style="font-size:12.5px; color:#64748b;">Karta rekvizitlari, oylik obuna narxi va chegirmalarni boshqarish</div>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap: 10px;">
+                <a href="https://t.me/devstartbridgepaymentbot" target="_blank" class="btn-secondary" style="font-size:13px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:#fff;">
+                  <span>🤖 @devstartbridgepaymentbot</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <button class="btn-primary" style="background:#10b981; border:none; padding:8px 18px; font-size:13px; font-weight:700; border-radius:8px; cursor:pointer;" onclick="savePaymentSettings()">
+                  💾 Sozlamalarni Saqlash
+                </button>
+              </div>
+            </div>
+
+            <!-- Settings Form Inputs Grid -->
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+              <div>
+                <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom: 6px;">Karta Raqami</label>
+                <input type="text" id="paySetCardNumber" class="search-input" style="width:100%; font-family:monospace; font-weight:700; letter-spacing:1px;" placeholder="8600 5304 9182 7401">
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom: 6px;">Karta Egasi</label>
+                <input type="text" id="paySetCardHolder" class="search-input" style="width:100%; font-weight:600;" placeholder="DEVSTARTBRIDGE PLATFORM">
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom: 6px;">Bank Nomi</label>
+                <input type="text" id="paySetBankName" class="search-input" style="width:100%;" placeholder="Kapitalbank ATB">
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom: 6px;">Oylik Asosiy Narx (so'm)</label>
+                <input type="number" id="paySetMonthlyPrice" class="search-input" style="width:100%; font-weight:700;" placeholder="50000" oninput="calculateDiscountPrice()">
+              </div>
+              <div>
+                <label style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#475569; margin-bottom: 6px; cursor:pointer;">
+                  <input type="checkbox" id="paySetDiscountActive" onchange="toggleDiscountInputs()"> Chegirma Faol
+                </label>
+                <div style="display:flex; gap: 8px; align-items:center;">
+                  <input type="number" id="paySetDiscountPercent" class="search-input" style="width:75px; font-weight:700;" placeholder="20" oninput="calculateDiscountPrice()">
+                  <span style="font-weight:700; color:#64748b;">%</span>
+                  <input type="number" id="paySetDiscountPrice" class="search-input" style="width:100%; font-weight:700; color:#10b981;" placeholder="40000">
+                </div>
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom: 6px;">Aksiya / Promo Matni</label>
+                <input type="text" id="paySetPromoText" class="search-input" style="width:100%;" placeholder="🔥 Maxsus taklif! Birinchi oy uchun 20% chegirma!">
+              </div>
+            </div>
+          </div>
+
+          <!-- Orders Table Card -->
+          <div class="table-card">
+            <div class="table-header-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 12px;">
+              <div style="display:flex; align-items:center; gap: 10px; flex-wrap:wrap;">
+                <div class="table-header-title">📋 To'lov Arizalari va Kvitansiyalar</div>
+                <div style="display:flex; gap: 6px;" id="payFilterButtons">
+                  <button class="btn-secondary active" style="padding:4px 10px; font-size:12px; border-radius:6px;" onclick="filterPaymentOrders('ALL', this)">Barchasi</button>
+                  <button class="btn-secondary" style="padding:4px 10px; font-size:12px; border-radius:6px; color:#f59e0b;" onclick="filterPaymentOrders('UNDER_REVIEW', this)">⏳ Tekshiruvda</button>
+                  <button class="btn-secondary" style="padding:4px 10px; font-size:12px; border-radius:6px; color:#10b981;" onclick="filterPaymentOrders('APPROVED', this)">✅ Tasdiqlangan</button>
+                  <button class="btn-secondary" style="padding:4px 10px; font-size:12px; border-radius:6px; color:#ef4444;" onclick="filterPaymentOrders('REJECTED', this)">❌ Rad etilgan</button>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap: 10px;">
+                <input type="text" class="search-input" id="paySearchInput" placeholder="Kod, ism yoki loyiha..." style="width:200px;" oninput="onPaymentSearchInput()">
+                <button class="btn-secondary" onclick="loadPaymentOrders()" title="Yangilash">🔄</button>
+              </div>
+            </div>
+
+            <div style="overflow-x:auto;">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>To'lov ID</th>
+                    <th>Startapper</th>
+                    <th>Loyiha</th>
+                    <th>Summa</th>
+                    <th>Kvitansiya (Chek)</th>
+                    <th>Telegram</th>
+                    <th>Sana</th>
+                    <th>Holat</th>
+                    <th style="text-align:right;">Harakatlar</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentOrdersTableBody">
+                  <tr>
+                    <td colspan="9" style="text-align:center; padding: 24px; color: var(--text-muted);">
+                      Yuklanmoqda...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TAB 4: STARTAP LOYIHALARI ================= -->
+        <div class="admin-tab" id="tab-projects">
+          <div class="controls-bar" style="margin-bottom:16px;">
+            <div class="controls-left">
+              <input type="text" class="search-input" id="projectsSearchInput" placeholder="Loyiha yoki asoschi bo'yicha qidirish..." oninput="filterProjectsTable()">
+              <select class="filter-select" id="projectsStageFilter" onchange="filterProjectsTable()">
+                <option value="">Barcha Bosqichlar</option>
+                <option value="IDEA">💡 G'oya (IDEA)</option>
+                <option value="MVP">🚀 MVP</option>
+                <option value="PROTOTYPE">🛠️ Prototip</option>
+                <option value="GROWTH">📈 O'sish</option>
+              </select>
+              <select class="filter-select" id="projectsStatusFilter" onchange="filterProjectsTable()">
+                <option value="">Barcha Holatlar</option>
+                <option value="ACTIVE">Faol (ACTIVE)</option>
+                <option value="COMPLETED">Tugallangan</option>
+                <option value="DRAFT">Qoralama</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn-secondary" onclick="loadProjects()">🔄 Yangilash</button>
+              <a href="/api/v1/admin/export-csv/projects" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                📥 CSV Eksport
+              </a>
+              <button class="btn-primary" onclick="openAddProjectModal()">
+                <span>+</span> Yangi Loyiha Qo'shish
+              </button>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Loyiha Nomi</th>
+                  <th>Kategoriya</th>
+                  <th>Bosqich</th>
+                  <th>Asoschi (Founder)</th>
+                  <th>Jamoa</th>
+                  <th>Holat</th>
+                  <th style="text-align:right;">Amallar</th>
+                </tr>
+              </thead>
+              <tbody id="projectsTableBody">
+                <!-- JS orqali to'ldiriladi -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+                <!-- ================= TAB 6: HAMKOR KOMPANIYALAR ================= -->
+        <div class="admin-tab" id="tab-partners">
+          <div class="controls-bar">
+            <div class="controls-left">
+              <span style="font-size: 15px; font-weight: 700; color: var(--dark-navy);">Hamkor Kompaniyalar Ro'yxati</span>
+            </div>
+            <button class="btn-primary" onclick="openAddPartnerModal()">
+              <span>+</span> Yangi Hamkor Qo'shish
+            </button>
+          </div>
+
+          <div class="specialists-grid" id="partnersAdminContainer">
+            <!-- JS orqali to'ldiriladi -->
+          </div>
+        </div>
+
+        <!-- ================= TAB 5: SHARTNOMALAR ================= -->
+        <div class="admin-tab" id="tab-contracts">
+          <div class="controls-bar" style="margin-bottom:16px;">
+            <div class="controls-left">
+              <span style="font-size:15px; font-weight:700; color:var(--dark-navy);">Raqamli Smart-Shartnomalar Nazorati</span>
+              <select class="filter-select" id="contractsStatusFilter" onchange="filterContractsTable()">
+                <option value="">Barcha Shartnomalar</option>
+                <option value="ACCEPTED">✅ Tasdiqlangan (ACCEPTED)</option>
+                <option value="PENDING">⏳ Kutilmoqda (PENDING)</option>
+                <option value="REJECTED">❌ Rad etilgan (REJECTED)</option>
+                <option value="CANCELLED">🚫 Bekor qilingan (CANCELLED)</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn-secondary" onclick="loadContracts()">🔄 Yangilash</button>
+              <a href="/api/v1/admin/export-csv/contracts" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                📥 CSV Eksport
+              </a>
+              <button class="btn-primary" onclick="openAddContractModal()">
+                <span>+</span> Yangi Shartnoma Tuzish
+              </button>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Shartnoma #</th>
+                  <th>Loyiha</th>
+                  <th>Asoschi</th>
+                  <th>Mutaxassis</th>
+                  <th>Ulush / To'lov</th>
+                  <th>Holat</th>
+                  <th style="text-align:right;">Amallar</th>
+                </tr>
+              </thead>
+              <tbody id="contractsTableBody">
+                <!-- JS orqali to'ldiriladi -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= TAB: KO'P TILLILIK (i18n & TARJIMALAR) ================= -->
+        <div class="admin-tab" id="tab-translations">
+          <div class="content-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <div>
+              <h2 style="font-size:20px; font-weight:700; color:var(--dark-navy); margin-bottom:4px;">🌐 Ko'p Tillilik (i18n) va Avtomatik Tarjima</h2>
+              <p style="font-size:13px; color:var(--text-muted);">4 ta rasmiy til (uz, uz_cyrl, ru, en), Meta NLLB-200 modeli, MyMemory va transliteratsiya boshqaruvi</p>
+            </div>
+            <button class="btn-primary" onclick="runBatchTranslation()" style="display:inline-flex; align-items:center; gap:8px;">
+              <span>⚡</span> Barcha Ma'lumotlarni Qayta Tarjima Qilish
+            </button>
+          </div>
+
+          <!-- Cards Grid -->
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; margin-bottom:24px;">
+            
+            <!-- Card 1: Tillar -->
+            <div class="table-card" style="padding:20px;">
+              <div style="font-size:15px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <span>📚</span> Platformadagi Tillar (4 ta)
+              </div>
+              <div id="i18nLanguagesList" style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:rgba(0,0,0,0.02); border-radius:8px;">
+                  <div><strong>🇺🇿 O'zbekcha (uz)</strong> <span style="font-size:11px; background:#dbeafe; color:#1e40af; padding:2px 6px; border-radius:4px; margin-left:6px;">Default</span></div>
+                  <span style="color:#16a34a; font-weight:600; font-size:12px;">Faol ✓</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:rgba(0,0,0,0.02); border-radius:8px;">
+                  <div><strong>🇺🇿 Ўзбекча (uz_cyrl)</strong> <span style="font-size:11px; background:#fef3c7; color:#92400e; padding:2px 6px; border-radius:4px; margin-left:6px;">Translit</span></div>
+                  <span style="color:#16a34a; font-weight:600; font-size:12px;">Faol ✓</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:rgba(0,0,0,0.02); border-radius:8px;">
+                  <div><strong>🇷🇺 Русский (ru)</strong></div>
+                  <span style="color:#16a34a; font-weight:600; font-size:12px;">Faol ✓</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:rgba(0,0,0,0.02); border-radius:8px;">
+                  <div><strong>🇬🇧 English (en)</strong></div>
+                  <span style="color:#16a34a; font-weight:600; font-size:12px;">Faol ✓</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: AI Tarjima Mexanizmlari -->
+            <div class="table-card" style="padding:20px;">
+              <div style="font-size:15px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <span>🤖</span> Tarjima Provayderlari
+              </div>
+              <div style="font-size:13px; line-height:1.6; color:var(--text-color);">
+                <div style="margin-bottom:8px;">
+                  <strong>1. Meta NLLB-200 (Asosiy):</strong><br>
+                  <span style="color:var(--text-muted); font-size:12px;">facebook/nllb-200-distilled-600M bepul mikroservis (uzn_Latn, rus_Cyrl, eng_Latn)</span>
+                </div>
+                <div style="margin-bottom:8px;">
+                  <strong>2. Uzbek Transliteratsiya (Qoidali):</strong><br>
+                  <span style="color:var(--text-muted); font-size:12px;">O'zbek lotin ↔ kirill ikki tomonlama qoidaviy transliteratsiya (sh, ch, o', g', ye, yo, yu, ya)</span>
+                </div>
+                <div>
+                  <strong>3. MyMemory API (Zaxira):</strong><br>
+                  <span style="color:var(--text-muted); font-size:12px;">NLLB mavjud bo'lmaganda avtomatik kalitsiz zaxira tarjima</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Jonli Sinov (Live Translation) -->
+            <div class="table-card" style="padding:20px;">
+              <div style="font-size:15px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <span>🧪</span> Tezkor Tarjima Sinovi
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <input type="text" id="liveTranslateInput" class="form-input" placeholder="O'zbekcha matn kiriting..." style="font-size:13px;">
+                <div style="display:flex; gap:8px;">
+                  <button type="button" class="btn-primary" onclick="testLiveTranslation('uz_cyrl')" style="flex:1; padding:6px; font-size:12px;">Ўзбекча</button>
+                  <button type="button" class="btn-primary" onclick="testLiveTranslation('ru')" style="flex:1; padding:6px; font-size:12px;">Русский</button>
+                  <button type="button" class="btn-primary" onclick="testLiveTranslation('en')" style="flex:1; padding:6px; font-size:12px;">English</button>
+                </div>
+                <div id="liveTranslateResult" style="padding:10px; background:rgba(0,0,0,0.03); border-radius:6px; font-size:13px; min-height:38px; color:var(--text-color);">
+                  Tarjima natijasi bu yerda ko'rinadi...
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Section: Tarjimalar Ro'yxati / Explorer -->
+          <div class="table-card">
+            <div class="table-card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div style="font-weight:700; font-size:15px;">📋 Mavjud Ob'yektlar va Ularning 4 Tildagi Tarjimalari</div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <select id="i18nEntitySelector" class="form-select" style="font-size:13px; width:auto;" onchange="loadI18nEntityTable(this.value)">
+                  <option value="faq_item">FAQ Savollari</option>
+                  <option value="partner_company">Hamkor Kompaniyalar</option>
+                  <option value="project">Startap Loyihalari</option>
+                </select>
+                <button class="btn-secondary" onclick="loadI18nEntityTable()" style="padding:6px 12px; font-size:12px;">🔄 Yangilash</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:60px;">ID</th>
+                    <th style="width:120px;">Maydon</th>
+                    <th>🇺🇿 O'zbekcha (uz)</th>
+                    <th>🇺🇿 Ўзбекча (uz_cyrl)</th>
+                    <th>🇷🇺 Русский (ru)</th>
+                    <th>🇬🇧 English (en)</th>
+                    <th style="width:90px;">Harakat</th>
+                  </tr>
+                </thead>
+                <tbody id="i18nTranslationsTableBody">
+                  <!-- JS orqali to'ldiriladi -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ================= TAB 7: SAYTNI TAHRIRLASH (CMS) ================= -->
+        <!-- ================= TAB: AUDIT LOGS ================= -->
+        <div class="admin-tab" id="tab-audit-logs">
+          <div class="table-card">
+            <div class="table-header-box" style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="table-header-title">🛡️ Tizim Xavfsizlik Audit Jurnali (Audit Logs)</div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <button class="btn-secondary" onclick="loadAuditLogs()">🔄 Yangilash</button>
+                <a href="/api/v1/admin/export-csv/audit_logs" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                  📥 CSV Eksport
+                </a>
+                <button class="btn-danger" style="background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; padding:8px 14px; border-radius:8px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;" onclick="clearAuditLogsDirect()">
+                  🗑️ Jurnallarni Tozalash
+                </button>
+              </div>
+            </div>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Vaqt</th>
+                  <th>Harakat</th>
+                  <th>Foydalanuvchi</th>
+                  <th>Entity</th>
+                  <th>IP Manzil</th>
+                  <th>Tafsilotlar</th>
+                </tr>
+              </thead>
+              <tbody id="auditLogsTableBody">
+                <!-- JS orqali to'ldiriladi -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= TAB: MODERATSIYA VA SHIKOYATLAR ================= -->
+        <div class="admin-tab" id="tab-moderation-reports">
+          <div class="table-card">
+            <div class="table-header-box" style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="table-header-title">⚠️ Foydalanuvchilar Shikoyatlari (UGC Moderatsiya)</div>
+              <button class="btn-secondary" onclick="loadModerationReports()">🔄 Yangilash</button>
+            </div>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Vaqt</th>
+                  <th>Shikoyat Qiluvchi</th>
+                  <th>Maqsad</th>
+                  <th>Sabab</th>
+                  <th>Izoh</th>
+                  <th>Holat</th>
+                </tr>
+              </thead>
+              <tbody id="moderationTableBody">
+                <!-- JS orqali to'ldiriladi -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= TAB: KO'P TILLILIK (i18n & TARJIMALAR) ================= -->
+        <div class="admin-tab" id="tab-translations">
+          <div class="content-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <div>
+              <h2 style="font-size:20px; font-weight:700; color:var(--dark-navy); margin-bottom:4px;">🌐 Ko'p Tillilik (i18n) va Avtomatik Tarjima</h2>
+              <p style="font-size:13px; color:var(--text-muted);">4 ta rasmiy til (uz, uz_cyrl, ru, en), Meta NLLB-200 modeli, MyMemory va transliteratsiya boshqaruvi</p>
+            </div>
+            <button class="btn-primary" onclick="runBatchTranslation()" style="display:inline-flex; align-items:center; gap:8px;">
+              <span>⚡</span> Barcha Ma'lumotlarni Qayta Tarjima Qilish
+            </button>
+          </div>
+
+          <!-- Cards Grid -->
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; margin-bottom:24px;">
+            
+            <!-- Card 1: Tillar -->
+            <div class="table-card" style="padding:20px;">
+              <div style="font-size:15px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <span>📚</span> Platformadagi Tillar (4 ta)
+              </div>
+              <div id="i18nLanguagesList" style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:rgba(0,0,0,0.02); border-radius:8px;">
+                  <div><strong>🇺🇿 O'zbekcha (uz)</strong> <span style="font-size:11px; background:#dbeafe; color:#1e40af; padding:2px 6px; border-radius:4px; margin-left:6px;">Default</span></div>
+                  <span style="color:#16a34a; font-weight:600; font-size:12px;">Faol ✓</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:rgba(0,0,0,0.02); border-radius:8px;">
+                  <div><strong>🇺🇿 Ўзбекча (uz_cyrl)</strong> <span style="font-size:11px; background:#fef3c7; color:#92400e; padding:2px 6px; border-radius:4px; margin-left:6px;">Translit</span></div>
+                  <span style="color:#16a34a; font-weight:600; font-size:12px;">Faol ✓</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:rgba(0,0,0,0.02); border-radius:8px;">
+                  <div><strong>🇷🇺 Русский (ru)</strong></div>
+                  <span style="color:#16a34a; font-weight:600; font-size:12px;">Faol ✓</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:rgba(0,0,0,0.02); border-radius:8px;">
+                  <div><strong>🇬🇧 English (en)</strong></div>
+                  <span style="color:#16a34a; font-weight:600; font-size:12px;">Faol ✓</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: AI Tarjima Mexanizmlari -->
+            <div class="table-card" style="padding:20px;">
+              <div style="font-size:15px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <span>🤖</span> Tarjima Provayderlari
+              </div>
+              <div style="font-size:13px; line-height:1.6; color:var(--text-color);">
+                <div style="margin-bottom:8px;">
+                  <strong>1. Meta NLLB-200 (Asosiy):</strong><br>
+                  <span style="color:var(--text-muted); font-size:12px;">facebook/nllb-200-distilled-600M bepul mikroservis (uzn_Latn, rus_Cyrl, eng_Latn)</span>
+                </div>
+                <div style="margin-bottom:8px;">
+                  <strong>2. Uzbek Transliteratsiya (Qoidali):</strong><br>
+                  <span style="color:var(--text-muted); font-size:12px;">O'zbek lotin ↔ kirill ikki tomonlama qoidaviy transliteratsiya (sh, ch, o', g', ye, yo, yu, ya)</span>
+                </div>
+                <div>
+                  <strong>3. MyMemory API (Zaxira):</strong><br>
+                  <span style="color:var(--text-muted); font-size:12px;">NLLB mavjud bo'lmaganda avtomatik kalitsiz zaxira tarjima</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Jonli Sinov (Live Translation) -->
+            <div class="table-card" style="padding:20px;">
+              <div style="font-size:15px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <span>🧪</span> Tezkor Tarjima Sinovi
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <input type="text" id="liveTranslateInput" class="form-input" placeholder="O'zbekcha matn kiriting..." style="font-size:13px;">
+                <div style="display:flex; gap:8px;">
+                  <button type="button" class="btn-primary" onclick="testLiveTranslation('uz_cyrl')" style="flex:1; padding:6px; font-size:12px;">Ўзбекча</button>
+                  <button type="button" class="btn-primary" onclick="testLiveTranslation('ru')" style="flex:1; padding:6px; font-size:12px;">Русский</button>
+                  <button type="button" class="btn-primary" onclick="testLiveTranslation('en')" style="flex:1; padding:6px; font-size:12px;">English</button>
+                </div>
+                <div id="liveTranslateResult" style="padding:10px; background:rgba(0,0,0,0.03); border-radius:6px; font-size:13px; min-height:38px; color:var(--text-color);">
+                  Tarjima natijasi bu yerda ko'rinadi...
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Section: Tarjimalar Ro'yxati / Explorer -->
+          <div class="table-card">
+            <div class="table-card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div style="font-weight:700; font-size:15px;">📋 Mavjud Ob'yektlar va Ularning 4 Tildagi Tarjimalari</div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <select id="i18nEntitySelector" class="form-select" style="font-size:13px; width:auto;" onchange="loadI18nEntityTable(this.value)">
+                  <option value="faq_item">FAQ Savollari</option>
+                  <option value="partner_company">Hamkor Kompaniyalar</option>
+                  <option value="project">Startap Loyihalari</option>
+                </select>
+                <button class="btn-secondary" onclick="loadI18nEntityTable()" style="padding:6px 12px; font-size:12px;">🔄 Yangilash</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:60px;">ID</th>
+                    <th style="width:120px;">Maydon</th>
+                    <th>🇺🇿 O'zbekcha (uz)</th>
+                    <th>🇺🇿 Ўзбекча (uz_cyrl)</th>
+                    <th>🇷🇺 Русский (ru)</th>
+                    <th>🇬🇧 English (en)</th>
+                    <th style="width:90px;">Harakat</th>
+                  </tr>
+                </thead>
+                <tbody id="i18nTranslationsTableBody">
+                  <!-- JS orqali to'ldiriladi -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ================= TAB 7: SAYTNI TAHRIRLASH (CMS) ================= -->
+        <div class="admin-tab" id="tab-site-settings">
+          
+          <!-- Top Live Visual Builder Toolbar -->
+          <div class="cms-toolbar-wrap">
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <!-- Mode Switcher -->
+              <div class="cms-mode-switch">
+                <button type="button" class="cms-mode-btn active" id="btnModePreview" onclick="setCmsMode('preview')">
+                  🌐 Saytni O'zida Tahrirlash (To'liq Ekran)
+                </button>
+                <button type="button" class="cms-mode-btn" id="btnModeSplit" onclick="setCmsMode('split')">
+                  ⚡ Split-View (Yonma-yon)
+                </button>
+                <button type="button" class="cms-mode-btn" id="btnModeForm" onclick="setCmsMode('form')">
+                  📝 Kengaytirilgan Sozlamalar
+                </button>
+              </div>
+
+              <!-- Device Switcher for Live Site Preview -->
+              <div class="cms-device-switch" id="cmsDeviceSwitchWrap">
+                <button type="button" class="cms-device-btn active" id="devBtnDesktop" onclick="setCmsDevice('desktop')" title="Kompyuter">
+                  💻 Desktop
+                </button>
+                <button type="button" class="cms-device-btn" id="devBtnLaptop" onclick="setCmsDevice('laptop')" title="Noutbuk">
+                  💻 1080px
+                </button>
+                <button type="button" class="cms-device-btn" id="devBtnTablet" onclick="setCmsDevice('tablet')" title="Planshet">
+                  📱 Planshet
+                </button>
+                <button type="button" class="cms-device-btn" id="devBtnMobile" onclick="setCmsDevice('mobile')" title="Mobil telefon">
+                  📱 Mobil
+                </button>
+                <button type="button" class="cms-device-btn" onclick="reloadLiveFrame()" title="Saytni qayta yuklash">
+                  🔄
+                </button>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; align-items:center;">
+              <button type="button" class="btn-secondary" onclick="resetSiteSettings()">
+                🔄 Birlamchi holat
+              </button>
+              <a href="/" target="_blank" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                👁️ Saytni ochish
+              </a>
+              <button type="button" class="btn-primary" onclick="saveSiteSettings()" style="padding:8px 22px;">
+                💾 O'zgarishlarni Saqlash
+              </button>
+            </div>
+          </div>
+
+          <!-- SPLIT CONTAINER: Left Editor Pane + Right Live Website Mockup -->
+          <div class="cms-split-container mode-preview" id="cmsSplitContainer">
+            
+            <!-- LEFT: Editor Pane with All Controls & Typography Sliders -->
+            <div class="cms-editor-pane" id="cmsEditorPane">
+              <div class="cms-sections-grid">
+            
+            <!-- 1. UMUMIY & LOGO -->
+            <div class="cms-card">
+              <div class="cms-card-header">
+                <span class="cms-badge">1</span>
+                <h3>🏷️ Umumiy Sozlamalar & Logo</h3>
+              </div>
+              <div class="cms-card-body">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Sayt Nomi (Title)</label>
+                    <input type="text" class="form-input" id="cmsSiteName">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Logo Matni</label>
+                    <input type="text" class="form-input" id="cmsLogoText">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Header Tugmasi Matni</label>
+                  <input type="text" class="form-input" id="cmsNavBtnText">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Logo Ikona Turi</label>
+                  <select class="form-select" id="cmsLogoIconType" onchange="toggleLogoInput()">
+                    <option value="svg">SVG Kod</option>
+                    <option value="image">Rasm / URL</option>
+                  </select>
+                </div>
+                <div class="form-group" id="cmsLogoSvgGroup">
+                  <label class="form-label">Logo SVG Kodi</label>
+                  <div class="icon-upload-control" style="margin-top:4px;">
+                    <div class="icon-preview-box" id="preview_cmsLogoSvg">
+                      <span class="icon-placeholder">🌐</span>
+                    </div>
+                    <div class="icon-upload-details">
+                      <div class="icon-upload-btn-row">
+                        <button type="button" class="btn-notebook-upload" onclick="document.getElementById('file_cmsLogoSvg').click()">
+                          💻 Notebookdan .SVG yuklash
+                        </button>
+                        <button type="button" class="btn-icon-clear" onclick="clearCmsIcon('cmsLogoSvg', 'preview_cmsLogoSvg', '🌐')">
+                          ❌ Tozalash
+                        </button>
+                      </div>
+                      <input type="file" id="file_cmsLogoSvg" accept=".svg,image/svg+xml" style="display:none;" onchange="uploadCmsIcon(this, 'cmsLogoSvg', 'preview_cmsLogoSvg')">
+                      <textarea class="form-textarea" id="cmsLogoSvg" style="min-height: 60px; font-family: monospace; font-size: 11.5px;" placeholder="<svg ...></svg>"></textarea>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group" id="cmsLogoImgGroup" style="display:none;">
+                  <label class="form-label">Logo Rasm / Fayl</label>
+                  <div class="icon-upload-control" style="margin-top:4px;">
+                    <div class="icon-preview-box" id="preview_cmsLogoImageUrl">
+                      <span class="icon-placeholder">🖼️</span>
+                    </div>
+                    <div class="icon-upload-details">
+                      <div class="icon-upload-btn-row">
+                        <button type="button" class="btn-notebook-upload" onclick="document.getElementById('file_cmsLogoImg').click()">
+                          💻 Notebookdan tanlash
+                        </button>
+                        <button type="button" class="btn-icon-clear" onclick="clearCmsIcon('cmsLogoImageUrl', 'preview_cmsLogoImageUrl', '🖼️')">
+                          ❌ Tozalash
+                        </button>
+                      </div>
+                      <input type="file" id="file_cmsLogoImg" accept="image/*,.svg,.png,.jpg,.jpeg,.webp,.ico" style="display:none;" onchange="uploadCmsIcon(this, 'cmsLogoImageUrl', 'preview_cmsLogoImageUrl')">
+                      <input type="text" class="form-input icon-url-input" id="cmsLogoImageUrl" placeholder="/web/uploads/... yoki https://...">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. KONTEYNER VA LAYOUT O'LCHAMLARI -->
+            <div class="cms-card">
+              <div class="cms-card-header">
+                <span class="cms-badge" style="background:#e0f2fe; color:#0284c7;">📐</span>
+                <h3>📐 Konteyner va Layout O'lchamlari (Container Sizes)</h3>
+              </div>
+              <div class="cms-card-body">
+                <!-- Preset buttons -->
+                <div style="margin-bottom:14px;">
+                  <label class="form-label">Tezkor Konteyner Kengligi Presetlari</label>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                    <button type="button" class="btn-secondary" style="padding:5px 12px; font-size:12px;" onclick="applyContainerPreset('1040px')">📱 1040px (Kompakt)</button>
+                    <button type="button" class="btn-secondary" style="padding:5px 12px; font-size:12px;" onclick="applyContainerPreset('1180px')">💻 1180px (Standart)</button>
+                    <button type="button" class="btn-secondary" style="padding:5px 12px; font-size:12px;" onclick="applyContainerPreset('1280px')">🖥️ 1280px (Keng)</button>
+                    <button type="button" class="btn-secondary" style="padding:5px 12px; font-size:12px;" onclick="applyContainerPreset('1440px')">🖥️ 1440px (Ultra Keng)</button>
+                    <button type="button" class="btn-secondary" style="padding:5px 12px; font-size:12px;" onclick="applyContainerPreset('100%')">🌐 100% (To'liq Ekran)</button>
+                  </div>
+                </div>
+
+                <!-- Asosiy Konteyner Kengligi -->
+                <div class="slider-control-group">
+                  <div class="slider-control-header">
+                    <span class="slider-label">Asosiy Konteyner Maksimal Kengligi (.container max-width)</span>
+                    <span class="slider-value-badge" id="cmsLayoutContainerMaxWidthVal">1180px</span>
+                  </div>
+                  <input type="range" class="slider-range-input" id="cmsLayoutContainerMaxWidth" min="960" max="1600" value="1180" oninput="updateLayoutInput('cmsLayoutContainerMaxWidth', 'cmsLayoutContainerMaxWidthVal', 'px', '--container-max-width')">
+                </div>
+
+                <!-- Konteyner Yon Masofasi -->
+                <div class="slider-control-group">
+                  <div class="slider-control-header">
+                    <span class="slider-label">Konteyner Yon Bo'shliqlari (Padding)</span>
+                    <span class="slider-value-badge" id="cmsLayoutContainerPaddingVal">24px</span>
+                  </div>
+                  <input type="range" class="slider-range-input" id="cmsLayoutContainerPadding" min="12" max="64" value="24" oninput="updateLayoutInput('cmsLayoutContainerPadding', 'cmsLayoutContainerPaddingVal', 'px', '--container-padding')">
+                </div>
+
+                <!-- Bo'limlar Vertikal Oralig'i -->
+                <div class="slider-control-group">
+                  <div class="slider-control-header">
+                    <span class="slider-label">Bo'limlar Orasidagi Vertikal Masofa (Section Spacing)</span>
+                    <span class="slider-value-badge" id="cmsLayoutSectionSpacingVal">85px</span>
+                  </div>
+                  <input type="range" class="slider-range-input" id="cmsLayoutSectionSpacing" min="30" max="150" value="85" oninput="updateLayoutInput('cmsLayoutSectionSpacing', 'cmsLayoutSectionSpacingVal', 'px', '--section-spacing-y')">
+                </div>
+
+                <div class="form-row">
+                  <!-- Navigatsiya Kengligi -->
+                  <div class="form-group">
+                    <div class="slider-control-group">
+                      <div class="slider-control-header">
+                        <span class="slider-label">Navigatsiya Kapsulasi Kengligi</span>
+                        <span class="slider-value-badge" id="cmsLayoutNavMaxWidthVal">1040px</span>
+                      </div>
+                      <input type="range" class="slider-range-input" id="cmsLayoutNavMaxWidth" min="880" max="1400" value="1040" oninput="updateLayoutInput('cmsLayoutNavMaxWidth', 'cmsLayoutNavMaxWidthVal', 'px', '--nav-max-width')">
+                    </div>
+                  </div>
+
+                  <!-- Hero Matn Kengligi -->
+                  <div class="form-group">
+                    <div class="slider-control-group">
+                      <div class="slider-control-header">
+                        <span class="slider-label">Hero Matn Kengligi</span>
+                        <span class="slider-value-badge" id="cmsLayoutHeroMaxWidthVal">820px</span>
+                      </div>
+                      <input type="range" class="slider-range-input" id="cmsLayoutHeroMaxWidth" min="600" max="1100" value="820" oninput="updateLayoutInput('cmsLayoutHeroMaxWidth', 'cmsLayoutHeroMaxWidthVal', 'px', '--hero-content-max-width')">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <!-- Statistika Kartasi Kengligi -->
+                  <div class="form-group">
+                    <div class="slider-control-group">
+                      <div class="slider-control-header">
+                        <span class="slider-label">Statistika Kartasi Kengligi</span>
+                        <span class="slider-value-badge" id="cmsLayoutStatsMaxWidthVal">980px</span>
+                      </div>
+                      <input type="range" class="slider-range-input" id="cmsLayoutStatsMaxWidth" min="760" max="1300" value="980" oninput="updateLayoutInput('cmsLayoutStatsMaxWidth', 'cmsLayoutStatsMaxWidthVal', 'px', '--stats-card-max-width')">
+                    </div>
+                  </div>
+
+                  <!-- CTA Karta Kengligi -->
+                  <div class="form-group">
+                    <div class="slider-control-group">
+                      <div class="slider-control-header">
+                        <span class="slider-label">CTA Karta Kengligi</span>
+                        <span class="slider-value-badge" id="cmsLayoutCtaMaxWidthVal">1000px</span>
+                      </div>
+                      <input type="range" class="slider-range-input" id="cmsLayoutCtaMaxWidth" min="760" max="1300" value="1000" oninput="updateLayoutInput('cmsLayoutCtaMaxWidth', 'cmsLayoutCtaMaxWidthVal', 'px', '--cta-card-max-width')">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <!-- Kartalar Burchak Radiusi -->
+                  <div class="form-group">
+                    <div class="slider-control-group">
+                      <div class="slider-control-header">
+                        <span class="slider-label">Kartalar Burchak Radiusi</span>
+                        <span class="slider-value-badge" id="cmsLayoutCardRadiusVal">24px</span>
+                      </div>
+                      <input type="range" class="slider-range-input" id="cmsLayoutCardRadius" min="8" max="40" value="24" oninput="updateLayoutInput('cmsLayoutCardRadius', 'cmsLayoutCardRadiusVal', 'px', '--card-border-radius')">
+                    </div>
+                  </div>
+
+                  <!-- Kartalar Oralig'i -->
+                  <div class="form-group">
+                    <div class="slider-control-group">
+                      <div class="slider-control-header">
+                        <span class="slider-label">Kartalar Oralig'i (Grid Gap)</span>
+                        <span class="slider-value-badge" id="cmsLayoutCardGapVal">28px</span>
+                      </div>
+                      <input type="range" class="slider-range-input" id="cmsLayoutCardGap" min="14" max="48" value="28" oninput="updateLayoutInput('cmsLayoutCardGap', 'cmsLayoutCardGapVal', 'px', '--card-gap')">
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 2. HERO BO'LIMI -->
+            <div class="cms-card">
+              <div class="cms-card-header">
+                <span class="cms-badge">2</span>
+                <h3>⚡ Bosh Sahifa Hero Bo'limi</h3>
+              </div>
+              <div class="cms-card-body">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Sarlavha (1-qism)</label>
+                    <input type="text" class="form-input" id="cmsHeroTitleLine1">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Moviy Kapsula Matni (Highlight)</label>
+                    <input type="text" class="form-input" id="cmsHeroTitleHighlight">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Sarlavha (2-qism)</label>
+                    <input type="text" class="form-input" id="cmsHeroTitleLine2">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Taglavha (Katta tavsif)</label>
+                  <textarea class="form-textarea" id="cmsHeroSubtitle" style="min-height: 70px;"></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">AI Tavsiyasi: Ko'rsatiladigan Ism</label>
+                    <input type="text" class="form-input" id="cmsWidgetRecName" oninput="triggerLiveSync()">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Kalendar Vidjeti Sarlavhasi</label>
+                    <input type="text" class="form-input" id="cmsWidgetCalTitle" oninput="triggerLiveSync()">
+                  </div>
+                </div>
+
+                <!-- Hero Typography & Sizes -->
+                <div class="slider-control-group">
+                  <div class="slider-control-header">
+                    <span class="slider-label">Hero Katta Sarlavha Shrift O'lchami (Font Size)</span>
+                    <span class="slider-value-badge" id="cmsHeroTitleSizeVal">54px</span>
+                  </div>
+                  <input type="range" class="slider-range-input" id="cmsHeroTitleSize" min="32" max="76" value="54" oninput="updateSizeInput('cmsHeroTitleSize', 'cmsHeroTitleSizeVal', 'px')">
+                </div>
+
+                <div class="slider-control-group">
+                  <div class="slider-control-header">
+                    <span class="slider-label">Hero Taglavha Shrift O'lchami</span>
+                    <span class="slider-value-badge" id="cmsHeroSubtitleSizeVal">16px</span>
+                  </div>
+                  <input type="range" class="slider-range-input" id="cmsHeroSubtitleSize" min="12" max="24" value="16" oninput="updateSizeInput('cmsHeroSubtitleSize', 'cmsHeroSubtitleSizeVal', 'px')">
+                </div>
+
+                <div class="form-group" style="margin-top:8px;">
+                  <label class="form-label">Moviy Kapsula Fon Rangi (Highlight Color)</label>
+                  <div class="color-picker-row">
+                    <input type="color" class="color-input-styled" id="cmsHeroHighlightBg" value="#0084d1" oninput="triggerLiveSync()">
+                    <span style="font-size:12px; color:var(--text-muted);">Ta'kidlangan so'z kapsulasi fon rangi</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. YUGURUVCHI QATOR (KIMLAR UCHUN) -->
+            <div class="cms-card">
+              <div class="cms-card-header">
+                <span class="cms-badge">3</span>
+                <h3>🎞️ Yuguruvchi Qator (Kimlar uchun)</h3>
+              </div>
+              <div class="cms-card-body">
+                <div class="form-group">
+                  <label class="form-label">Qator Sarlavhasi (Yorliq)</label>
+                  <input type="text" class="form-input" id="cmsTickerTopLabel">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Kasblar / Rollar (Vergul bilan ajrating)</label>
+                  <input type="text" class="form-input" id="cmsTickerRoles">
+                  <span style="font-size:11.5px; color:var(--text-muted); margin-top:4px; display:block;">
+                    Masalan: FRONTEND DASTURCHI, GRAFIK DIZAYNER, LLM MUTAXASSISI, QA MUHANDIS
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. STATISTIKA BLOKI (2-RASM) -->
+            <div class="cms-card">
+              <div class="cms-card-header">
+                <span class="cms-badge">4</span>
+                <h3>📊 Statistika Bloki (2-rasmdagi ko'rsatkichlar)</h3>
+              </div>
+              <div class="cms-card-body">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">1-ko'rsatkich: Soni</label>
+                    <input type="text" class="form-input" id="cmsStat1Num">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">1-ko'rsatkich: Yozuvi</label>
+                    <input type="text" class="form-input" id="cmsStat1Label">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">2-ko'rsatkich (Hamkorlar): Soni</label>
+                    <input type="text" class="form-input" id="cmsStat2Num">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">2-ko'rsatkich: Yozuvi</label>
+                    <input type="text" class="form-input" id="cmsStat2Label">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">3-ko'rsatkich (Jamoadoshlar): Soni</label>
+                    <input type="text" class="form-input" id="cmsStat3Num">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">3-ko'rsatkich: Yozuvi</label>
+                    <input type="text" class="form-input" id="cmsStat3Label" oninput="triggerLiveSync()">
+                  </div>
+                </div>
+
+                <!-- Stats Typography -->
+                <div class="slider-control-group">
+                  <div class="slider-control-header">
+                    <span class="slider-label">Statistika Raqamlar Shrift O'lchami</span>
+                    <span class="slider-value-badge" id="cmsStatNumSizeVal">44px</span>
+                  </div>
+                  <input type="range" class="slider-range-input" id="cmsStatNumSize" min="26" max="64" value="44" oninput="updateSizeInput('cmsStatNumSize', 'cmsStatNumSizeVal', 'px')">
+                </div>
+
+                <div class="slider-control-group">
+                  <div class="slider-control-header">
+                    <span class="slider-label">Statistika Yozuvlar Shrift O'lchami</span>
+                    <span class="slider-value-badge" id="cmsStatLabelSizeVal">12px</span>
+                  </div>
+                  <input type="range" class="slider-range-input" id="cmsStatLabelSize" min="10" max="18" value="12" oninput="updateSizeInput('cmsStatLabelSize', 'cmsStatLabelSizeVal', 'px')">
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. SIZ QAYSI TOMONDASIZ? -->
+            <div class="cms-card">
+              <div class="cms-card-header">
+                <span class="cms-badge">5</span>
+                <h3>👥 "Siz qaysi tomondasiz?" Bo'limi & Ikonkalari</h3>
+              </div>
+              <div class="cms-card-body">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Bo'lim Sarlavhasi</label>
+                    <input type="text" class="form-input" id="cmsChooseTitle">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Bo'lim Taglavhasi</label>
+                    <input type="text" class="form-input" id="cmsChooseSubtitle" oninput="triggerLiveSync()">
+                  </div>
+                </div>
+
+                <div class="slider-control-group">
+                  <div class="slider-control-header">
+                    <span class="slider-label">Bo'lim Sarlavha Shrift O'lchami</span>
+                    <span class="slider-value-badge" id="cmsChooseTitleSizeVal">36px</span>
+                  </div>
+                  <input type="range" class="slider-range-input" id="cmsChooseTitleSize" min="24" max="48" value="36" oninput="updateSizeInput('cmsChooseTitleSize', 'cmsChooseTitleSizeVal', 'px')">
+                </div>
+
+                <div class="form-row">
+                  <div class="slider-control-group" style="flex:1;">
+                    <div class="slider-control-header">
+                      <span class="slider-label">Karta Sarlavha Shrifti</span>
+                      <span class="slider-value-badge" id="cmsCardTitleSizeVal">18px</span>
+                    </div>
+                    <input type="range" class="slider-range-input" id="cmsCardTitleSize" min="14" max="26" value="18" oninput="updateSizeInput('cmsCardTitleSize', 'cmsCardTitleSizeVal', 'px')">
+                  </div>
+                  <div class="slider-control-group" style="flex:1;">
+                    <div class="slider-control-header">
+                      <span class="slider-label">Karta Tavsif Shrifti</span>
+                      <span class="slider-value-badge" id="cmsCardDescSizeVal">14px</span>
+                    </div>
+                    <input type="range" class="slider-range-input" id="cmsCardDescSize" min="12" max="18" value="14" oninput="updateSizeInput('cmsCardDescSize', 'cmsCardDescSizeVal', 'px')">
+                  </div>
+                </div>
+
+                <div class="slider-control-group">
+                  <div class="slider-control-header">
+                    <span class="slider-label">Kartalar Ikonkasi O'lchami</span>
+                    <span class="slider-value-badge" id="cmsCardIconSizeVal">34px</span>
+                  </div>
+                  <input type="range" class="slider-range-input" id="cmsCardIconSize" min="24" max="56" value="34" oninput="updateSizeInput('cmsCardIconSize', 'cmsCardIconSizeVal', 'px')">
+                </div>
+
+                <!-- 1-Karta -->
+                <div style="background:#f8fafc; padding:16px; border-radius:12px; margin-bottom:16px; border:1px solid #e2e8f0;">
+                  <div style="font-weight:700; font-size:14px; margin-bottom:10px; color:var(--dark-navy);">1-Karta (Jamoa kerak)</div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Ikonka</label>
+                      <select class="form-select" id="cmsCard1IconType">
+                        <option value="users">👥 Jamoa / Foydalanuvchilar (Users)</option>
+                        <option value="rocket">🚀 Raketa (Rocket)</option>
+                        <option value="lightbulb">💡 G'oya (Lightbulb)</option>
+                        <option value="code">💻 Dasturlash (Code)</option>
+                        <option value="chart">📈 Grafik (Chart)</option>
+                        <option value="briefcase">💼 Portfolio (Briefcase)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Tugma Matni</label>
+                      <input type="text" class="form-input" id="cmsCard1Btn">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Karta Sarlavhasi</label>
+                    <input type="text" class="form-input" id="cmsCard1Title">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Karta Tavsifi</label>
+                    <textarea class="form-textarea" id="cmsCard1Desc" style="min-height:55px;"></textarea>
+                  </div>
+                  <div class="form-group" style="margin-top: 8px;">
+                    <label class="form-label">Maxsus Ikonka (Notebookdan tanlash yoki SVG/URL)</label>
+                    <div class="icon-upload-control">
+                      <div class="icon-preview-box" id="preview_cmsCard1CustomIcon">
+                        <span class="icon-placeholder">👥</span>
+                      </div>
+                      <div class="icon-upload-details">
+                        <div class="icon-upload-btn-row">
+                          <button type="button" class="btn-notebook-upload" onclick="document.getElementById('file_cmsCard1CustomIcon').click()">
+                            💻 Notebookdan tanlash
+                          </button>
+                          <button type="button" class="btn-icon-clear" onclick="clearCmsIcon('cmsCard1CustomIcon', 'preview_cmsCard1CustomIcon', '👥')">
+                            ❌ Tozalash
+                          </button>
+                        </div>
+                        <input type="file" id="file_cmsCard1CustomIcon" accept="image/*,.svg,.png,.jpg,.jpeg,.webp,.ico" style="display:none;" onchange="uploadCmsIcon(this, 'cmsCard1CustomIcon', 'preview_cmsCard1CustomIcon')">
+                        <input type="text" class="form-input icon-url-input" id="cmsCard1CustomIcon" placeholder="Preset o'rniga maxsus SVG kodi yoki fayl URL">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2-Karta -->
+                <div style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid #e2e8f0;">
+                  <div style="font-weight:700; font-size:14px; margin-bottom:10px; color:var(--dark-navy);">2-Karta (Startapga qo'shilish)</div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Ikonka</label>
+                      <select class="form-select" id="cmsCard2IconType">
+                        <option value="chart">📈 O'sish Grafigi (Trend Chart)</option>
+                        <option value="briefcase">💼 Ish / Portfolio (Briefcase)</option>
+                        <option value="star">⭐ Yulduz (Star)</option>
+                        <option value="search">🔍 Qidiruv (Search)</option>
+                        <option value="users">👥 Jamoa (Users)</option>
+                        <option value="rocket">🚀 Raketa (Rocket)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Tugma Matni</label>
+                      <input type="text" class="form-input" id="cmsCard2Btn">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Karta Sarlavhasi</label>
+                    <input type="text" class="form-input" id="cmsCard2Title">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Karta Tavsifi</label>
+                    <textarea class="form-textarea" id="cmsCard2Desc" style="min-height:55px;"></textarea>
+                  </div>
+                  <div class="form-group" style="margin-top: 8px;">
+                    <label class="form-label">Maxsus Ikonka (Notebookdan tanlash yoki SVG/URL)</label>
+                    <div class="icon-upload-control">
+                      <div class="icon-preview-box" id="preview_cmsCard2CustomIcon">
+                        <span class="icon-placeholder">📈</span>
+                      </div>
+                      <div class="icon-upload-details">
+                        <div class="icon-upload-btn-row">
+                          <button type="button" class="btn-notebook-upload" onclick="document.getElementById('file_cmsCard2CustomIcon').click()">
+                            💻 Notebookdan tanlash
+                          </button>
+                          <button type="button" class="btn-icon-clear" onclick="clearCmsIcon('cmsCard2CustomIcon', 'preview_cmsCard2CustomIcon', '📈')">
+                            ❌ Tozalash
+                          </button>
+                        </div>
+                        <input type="file" id="file_cmsCard2CustomIcon" accept="image/*,.svg,.png,.jpg,.jpeg,.webp,.ico" style="display:none;" onchange="uploadCmsIcon(this, 'cmsCard2CustomIcon', 'preview_cmsCard2CustomIcon')">
+                        <input type="text" class="form-input icon-url-input" id="cmsCard2CustomIcon" placeholder="Preset o'rniga maxsus SVG kodi yoki fayl URL">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+                        <!-- 6. UCH QADAM (100% TO'LIQ BOSHQARUV) -->
+            <div class="cms-card">
+              <div class="cms-card-header">
+                <span class="cms-badge">6</span>
+                <h3>🪜 "Uch qadam" Bo'limi (Barcha Shakllar, Masshtab va Ranglar)</h3>
+              </div>
+              <div class="cms-card-body">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Kichik Tag (Yorliq)</label>
+                    <input type="text" class="form-input" id="cmsStepsTag">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Sarlavha</label>
+                    <input type="text" class="form-input" id="cmsStepsTitle">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Taglavha</label>
+                  <textarea class="form-textarea" id="cmsStepsSubtitle" style="min-height:55px;"></textarea>
+                </div>
+
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
+                  <!-- 1-Qadam -->
+                  <div style="background:#f8fafc; padding:16px; border-radius:14px; border:1px solid #e2e8f0; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <label class="form-label" style="font-weight:800; color:#0f172a; margin-bottom:0; font-size:14px;">1-Qadam (01)</label>
+                        <span style="font-size:11px; background:#e0f2fe; color:#0284c7; padding:2px 8px; border-radius:10px; font-weight:700;">Rol tanlash</span>
+                      </div>
+                      <input type="text" class="form-input" id="cmsStep1Title" style="margin-bottom:6px;" placeholder="Sarlavha (masalan: Rolingizni tanlang)">
+                      <input type="text" class="form-input" id="cmsStep1Desc" style="margin-bottom:10px;" placeholder="Tavsif">
+                    </div>
+
+                    <!-- Step 1 Watermark editor -->
+                    <div style="margin-top:6px; padding:12px; background:#ffffff; border:1px dashed #cbd5e1; border-radius:10px;">
+                      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <label class="form-label" style="font-weight:700; color:#334155; margin-bottom:0; font-size:12px;">👤 01-Shakl (Watermark)</label>
+                        <span id="cmsStep1ScaleVal" style="font-size:11px; font-weight:700; color:#0284c7;">100%</span>
+                      </div>
+
+                      <!-- Scale Presets & Slider -->
+                      <div style="background:#f8fafc; padding:8px 10px; border-radius:8px; margin-bottom:10px; border:1px solid #f1f5f9;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                          <span style="font-size:11px; font-weight:600; color:#64748b;">📐 Masshtab:</span>
+                          <div style="display:flex; gap:3px;">
+                            <button type="button" class="btn-xs-preset" onclick="setStepScale(1, 0.85)">85%</button>
+                            <button type="button" class="btn-xs-preset active" onclick="setStepScale(1, 1.0)">100%</button>
+                            <button type="button" class="btn-xs-preset" onclick="setStepScale(1, 1.25)">125%</button>
+                            <button type="button" class="btn-xs-preset" onclick="setStepScale(1, 1.5)">150%</button>
+                          </div>
+                        </div>
+                        <input type="range" min="0.5" max="2.0" step="0.05" value="1.0" id="slider_cmsStep1Scale" style="width:100%; cursor:pointer;" oninput="setStepScale(1, this.value)">
+                        <input type="hidden" id="cmsStep1Scale" value="1.0">
+                      </div>
+
+                      <!-- Color Dots -->
+                      <div style="margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+                        <span style="font-size:11px; font-weight:600; color:#64748b;">🎨 Rangi:</span>
+                        <button type="button" class="star-color-dot active" style="width:18px; height:18px; border-radius:50%; background:#bde4fc; border:1px solid #93c5fd; cursor:pointer;" onclick="setStepColor(1, '#bde4fc')" title="Moviy"></button>
+                        <button type="button" class="star-color-dot" style="width:18px; height:18px; border-radius:50%; background:#ffffff; border:1px solid #cbd5e1; cursor:pointer;" onclick="setStepColor(1, '#ffffff')" title="Oq"></button>
+                        <button type="button" class="star-color-dot" style="width:18px; height:18px; border-radius:50%; background:#38bdf8; border:1px solid #0284c7; cursor:pointer;" onclick="setStepColor(1, '#38bdf8')" title="Yorqin"></button>
+                        <button type="button" class="star-color-dot" style="width:18px; height:18px; border-radius:50%; background:#c084fc; border:1px solid #a855f7; cursor:pointer;" onclick="setStepColor(1, '#c084fc')" title="Binafsha"></button>
+                        <button type="button" class="star-color-dot" style="width:18px; height:18px; border-radius:50%; background:#fde047; border:1px solid #eab308; cursor:pointer;" onclick="setStepColor(1, '#fde047')" title="Sariq"></button>
+                      </div>
+
+                      <div style="display:flex; gap:10px; align-items:flex-start;">
+                        <div id="preview_cmsStep1Icon" style="width:80px; height:56px; background:#ebf6fe; border-radius:8px; border:1px solid #c7e5fc; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0; position:relative;" title="Chetki shakl ko'rinishi">
+                        </div>
+                        <div style="flex:1;">
+                          <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px;">
+                            <button type="button" class="btn-xs-preset" onclick="setStepWatermarkPreset(1, 'figma')">👤 Figma Odam</button>
+                            <button type="button" class="btn-xs-preset" onclick="setStepWatermarkPreset(1, 'team')">👥 Jamoa</button>
+                            <button type="button" class="btn-xs-preset" onclick="setStepWatermarkPreset(1, 'crystal')">💎 Kristall</button>
+                            <button type="button" class="btn-xs-preset" onclick="document.getElementById('file_cmsStep1Icon').click()">💻 Yuklash</button>
+                            <button type="button" class="btn-xs-preset" style="color:#ef4444;" onclick="clearStepWatermark(1)">❌</button>
+                          </div>
+                          <input type="file" id="file_cmsStep1Icon" accept="image/*,.svg,.png,.jpg,.jpeg,.webp,.ico" style="display:none;" onchange="uploadStepWatermark(this, 1)">
+                          <textarea class="form-textarea" id="cmsStep1Icon" rows="2" style="font-family:monospace; font-size:10px; width:100%; resize:vertical; line-height:1.2; padding:5px 8px;" placeholder="Chetki shakl SVG kodi yoki rasm URL..." oninput="updateStepWatermarkPreview(1, this.value)"></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 2-Qadam -->
+                  <div style="background:#f8fafc; padding:16px; border-radius:14px; border:1px solid #e2e8f0; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <label class="form-label" style="font-weight:800; color:#0f172a; margin-bottom:0; font-size:14px;">2-Qadam (02)</label>
+                        <span style="font-size:11px; background:#e0f2fe; color:#0284c7; padding:2px 8px; border-radius:10px; font-weight:700;">Loyiha tasviri</span>
+                      </div>
+                      <input type="text" class="form-input" id="cmsStep2Title" style="margin-bottom:6px;" placeholder="Sarlavha (masalan: Loyihani tasvirlang)">
+                      <input type="text" class="form-input" id="cmsStep2Desc" style="margin-bottom:10px;" placeholder="Tavsif">
+                    </div>
+
+                    <!-- Step 2 Watermark editor -->
+                    <div style="margin-top:6px; padding:12px; background:#ffffff; border:1px dashed #cbd5e1; border-radius:10px;">
+                      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <label class="form-label" style="font-weight:700; color:#334155; margin-bottom:0; font-size:12px;">✏️ 02-Shakl (Watermark)</label>
+                        <span id="cmsStep2ScaleVal" style="font-size:11px; font-weight:700; color:#0284c7;">100%</span>
+                      </div>
+
+                      <!-- Scale Presets & Slider -->
+                      <div style="background:#f8fafc; padding:8px 10px; border-radius:8px; margin-bottom:10px; border:1px solid #f1f5f9;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                          <span style="font-size:11px; font-weight:600; color:#64748b;">📐 Masshtab:</span>
+                          <div style="display:flex; gap:3px;">
+                            <button type="button" class="btn-xs-preset" onclick="setStepScale(2, 0.85)">85%</button>
+                            <button type="button" class="btn-xs-preset active" onclick="setStepScale(2, 1.0)">100%</button>
+                            <button type="button" class="btn-xs-preset" onclick="setStepScale(2, 1.25)">125%</button>
+                            <button type="button" class="btn-xs-preset" onclick="setStepScale(2, 1.5)">150%</button>
+                          </div>
+                        </div>
+                        <input type="range" min="0.5" max="2.0" step="0.05" value="1.0" id="slider_cmsStep2Scale" style="width:100%; cursor:pointer;" oninput="setStepScale(2, this.value)">
+                        <input type="hidden" id="cmsStep2Scale" value="1.0">
+                      </div>
+
+                      <!-- Color Dots -->
+                      <div style="margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+                        <span style="font-size:11px; font-weight:600; color:#64748b;">🎨 Rangi:</span>
+                        <button type="button" class="star-color-dot active" style="width:18px; height:18px; border-radius:50%; background:#bde4fc; border:1px solid #93c5fd; cursor:pointer;" onclick="setStepColor(2, '#bde4fc')" title="Moviy"></button>
+                        <button type="button" class="star-color-dot" style="width:18px; height:18px; border-radius:50%; background:#ffffff; border:1px solid #cbd5e1; cursor:pointer;" onclick="setStepColor(2, '#ffffff')" title="Oq"></button>
+                        <button type="button" class="star-color-dot" style="width:18px; height:18px; border-radius:50%; background:#38bdf8; border:1px solid #0284c7; cursor:pointer;" onclick="setStepColor(2, '#38bdf8')" title="Yorqin"></button>
+                        <button type="button" class="star-color-dot" style="width:18px; height:18px; border-radius:50%; background:#c084fc; border:1px solid #a855f7; cursor:pointer;" onclick="setStepColor(2, '#c084fc')" title="Binafsha"></button>
+                        <button type="button" class="star-color-dot" style="width:18px; height:18px; border-radius:50%; background:#fde047; border:1px solid #eab308; cursor:pointer;" onclick="setStepColor(2, '#fde047')" title="Sariq"></button>
+                      </div>
+
+                      <div style="display:flex; gap:10px; align-items:flex-start;">
+                        <div id="preview_cmsStep2Icon" style="width:80px; height:56px; background:#ebf6fe; border-radius:8px; border:1px solid #c7e5fc; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0; position:relative;" title="Chetki shakl ko'rinishi">
+                        </div>
+                        <div style="flex:1;">
+                          <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px;">
+                            <button type="button" class="btn-xs-preset" onclick="setStepWatermarkPreset(2, 'figma')">✏️ Figma Shakl</button>
+                            <button type="button" class="btn-xs-preset" onclick="setStepWatermarkPreset(2, 'idea')">💡 G'oya</button>
+                            <button type="button" class="btn-xs-preset" onclick="setStepWatermarkPreset(2, 'puzzle')">🧩 Puzzle</button>
+                            <button type="button" class="btn-xs-preset" onclick="document.getElementById('file_cmsStep2Icon').click()">💻 Yuklash</button>
+                            <button type="button" class="btn-xs-preset" style="color:#ef4444;" onclick="clearStepWatermark(2)">❌</button>
+                          </div>
+                          <input type="file" id="file_cmsStep2Icon" accept="image/*,.svg,.png,.jpg,.jpeg,.webp,.ico" style="display:none;" onchange="uploadStepWatermark(this, 2)">
+                          <textarea class="form-textarea" id="cmsStep2Icon" rows="2" style="font-family:monospace; font-size:10px; width:100%; resize:vertical; line-height:1.2; padding:5px 8px;" placeholder="Chetki shakl SVG kodi yoki rasm URL..." oninput="updateStepWatermarkPreview(2, this.value)"></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 3-Qadam -->
+                  <div style="background:#f0f9ff; padding:16px; border-radius:14px; border:1px solid #bae6fd; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <label class="form-label" style="font-weight:800; color:#0369a1; margin-bottom:0; font-size:14px;">3-Qadam (03)</label>
+                        <span style="font-size:11px; background:#0284c7; color:#ffffff; padding:2px 8px; border-radius:10px; font-weight:700;">AI Jamoa</span>
+                      </div>
+                      <input type="text" class="form-input" id="cmsStep3Title" style="margin-bottom:6px;" placeholder="Sarlavha (masalan: AI jamoani tuzadi)">
+                      <input type="text" class="form-input" id="cmsStep3Desc" style="margin-bottom:10px;" placeholder="Tavsif">
+                    </div>
+
+                    <!-- Step 3 Watermark / Stars editor -->
+                    <div style="margin-top:6px; padding:12px; background:#ffffff; border:1px dashed #38bdf8; border-radius:10px;">
+                      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <label class="form-label" style="font-weight:700; color:#0284c7; margin-bottom:0; font-size:12px;">⭐ 03-Yulduzlar (Watermark)</label>
+                        <span id="cmsStep3ScaleVal" style="font-size:11px; font-weight:700; color:#0284c7;">100%</span>
+                      </div>
+
+                      <!-- Scale Presets & Slider -->
+                      <div style="background:#f0f9ff; padding:8px 10px; border-radius:8px; margin-bottom:10px; border:1px solid #e0f2fe;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                          <span style="font-size:11px; font-weight:600; color:#0369a1;">📐 Masshtab:</span>
+                          <div style="display:flex; gap:3px;">
+                            <button type="button" class="btn-xs-preset" onclick="setStepScale(3, 0.85)">85%</button>
+                            <button type="button" class="btn-xs-preset active" onclick="setStepScale(3, 1.0)">100%</button>
+                            <button type="button" class="btn-xs-preset" onclick="setStepScale(3, 1.25)">125%</button>
+                            <button type="button" class="btn-xs-preset" onclick="setStepScale(3, 1.5)">150%</button>
+                          </div>
+                        </div>
+                        <input type="range" min="0.5" max="2.0" step="0.05" value="1.0" id="slider_cmsStep3Scale" style="width:100%; cursor:pointer;" oninput="setStepScale(3, this.value)">
+                        <input type="hidden" id="cmsStep3Scale" value="1.0">
+                      </div>
+
+                      <!-- Color Dots -->
+                      <div style="margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+                        <span style="font-size:11px; font-weight:600; color:#0369a1;">🎨 Rangi:</span>
+                        <button type="button" class="star-color-dot active" style="width:18px; height:18px; border-radius:50%; background:#bde4fc; border:1px solid #93c5fd; cursor:pointer;" onclick="setStepColor(3, '#bde4fc')" title="Moviy"></button>
+                        <button type="button" class="star-color-dot" style="width:18px; height:18px; border-radius:50%; background:#ffffff; border:1px solid #cbd5e1; cursor:pointer;" onclick="setStepColor(3, '#ffffff')" title="Oq"></button>
+                        <button type="button" class="star-color-dot" style="width:18px; height:18px; border-radius:50%; background:#fde047; border:1px solid #eab308; cursor:pointer;" onclick="setStepColor(3, '#fde047')" title="Oltin"></button>
+                        <button type="button" class="star-color-dot" style="width:18px; height:18px; border-radius:50%; background:#38bdf8; border:1px solid #0284c7; cursor:pointer;" onclick="setStepColor(3, '#38bdf8')" title="Yorqin"></button>
+                        <button type="button" class="star-color-dot" style="width:18px; height:18px; border-radius:50%; background:#c084fc; border:1px solid #a855f7; cursor:pointer;" onclick="setStepColor(3, '#c084fc')" title="Binafsha"></button>
+                      </div>
+
+                      <div style="display:flex; gap:10px; align-items:flex-start;">
+                        <div id="preview_cmsStep3Icon" style="width:80px; height:56px; background:#0284c7; border-radius:8px; border:1px solid #0369a1; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0; position:relative;" title="Yulduzlar ko'rinishi">
+                        </div>
+                        <div style="flex:1;">
+                          <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px;">
+                            <button type="button" class="btn-xs-preset" onclick="setStepWatermarkPreset(3, 'figma')">⭐ Figma 2 Yulduz</button>
+                            <button type="button" class="btn-xs-preset" onclick="setStepWatermarkPreset(3, 'big_star')">🌟 Katta Yulduz</button>
+                            <button type="button" class="btn-xs-preset" onclick="setStepWatermarkPreset(3, 'sparkles')">✨ Nozik</button>
+                            <button type="button" class="btn-xs-preset" onclick="document.getElementById('file_cmsStep3Icon').click()">💻 Yuklash</button>
+                            <button type="button" class="btn-xs-preset" style="color:#ef4444;" onclick="clearStepWatermark(3)">❌</button>
+                          </div>
+                          <input type="file" id="file_cmsStep3Icon" accept="image/*,.svg,.png,.jpg,.jpeg,.webp,.ico" style="display:none;" onchange="uploadStepWatermark(this, 3)">
+                          <textarea class="form-textarea" id="cmsStep3Icon" rows="2" style="font-family:monospace; font-size:10px; width:100%; resize:vertical; line-height:1.2; padding:5px 8px;" placeholder="Yulduzlar SVG kodi yoki rasm URL..." oninput="updateStepWatermarkPreview(3, this.value)"></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7. TAXMIN EMAS — ANIQ TAHLIL -->
+            <div class="cms-card">
+              <div class="cms-card-header">
+                <span class="cms-badge">7</span>
+                <h3>📈 "Taxmin emas — aniq tahlil" Bo'limi</h3>
+              </div>
+              <div class="cms-card-body">
+                <div class="form-group">
+                  <label class="form-label">Sarlavha</label>
+                  <input type="text" class="form-input" id="cmsAnalysisTitle">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Tavsif Matni</label>
+                  <textarea class="form-textarea" id="cmsAnalysisSubtitle" style="min-height:70px;"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- 8. NEGA AYNAN STARTUPBRIDGE (AFZALLIKLAR) -->
+            <div class="cms-card">
+              <div class="cms-card-header">
+                <span class="cms-badge">8</span>
+                <h3>⭐ "Nega aynan DevStartBridge?" (Afzalliklar) & Ikonkalari</h3>
+              </div>
+              <div class="cms-card-body">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Tag (Yorliq)</label>
+                    <input type="text" class="form-input" id="cmsFeaturesTag">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Sarlavha</label>
+                    <input type="text" class="form-input" id="cmsFeaturesTitle">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Taglavha</label>
+                  <textarea class="form-textarea" id="cmsFeaturesSubtitle" style="min-height:55px;"></textarea>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                  <!-- Item 1 -->
+                  <div style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0;">
+                    <div class="form-row">
+                      <div class="form-group" style="margin-bottom:6px;">
+                        <label class="form-label">1-Ikonka</label>
+                        <select class="form-select" id="cmsFeat1IconType">
+                          <option value="star">⭐ Yulduz (Star)</option>
+                          <option value="shield">🛡️ Qalqon (Shield)</option>
+                          <option value="rocket">🚀 Raketa (Rocket)</option>
+                          <option value="zap">⚡ Tezlik (Lightning)</option>
+                        </select>
+                      </div>
+                      <div class="form-group" style="margin-bottom:6px;">
+                        <label class="form-label">1-Sarlavha</label>
+                        <input type="text" class="form-input" id="cmsFeat1Title">
+                      </div>
+                    </div>
+                    <textarea class="form-textarea" id="cmsFeat1Desc" style="min-height:48px;" placeholder="Tavsif"></textarea>
+                      <div class="form-group" style="margin-top:6px;">
+                        <label class="form-label" style="font-size:11.5px;">Maxsus Ikonka</label>
+                        <div class="icon-upload-control" style="padding:8px 10px;">
+                          <div class="icon-preview-box" id="preview_cmsFeat1CustomIcon">
+                            <span class="icon-placeholder">⭐</span>
+                          </div>
+                          <div class="icon-upload-details">
+                            <div class="icon-upload-btn-row">
+                              <button type="button" class="btn-notebook-upload" onclick="document.getElementById('file_cmsFeat1CustomIcon').click()">
+                                💻 Notebookdan tanlash
+                              </button>
+                              <button type="button" class="btn-icon-clear" onclick="clearCmsIcon('cmsFeat1CustomIcon', 'preview_cmsFeat1CustomIcon', '⭐')">
+                                ❌ Tozalash
+                              </button>
+                            </div>
+                            <input type="file" id="file_cmsFeat1CustomIcon" accept="image/*,.svg,.png,.jpg,.jpeg,.webp,.ico" style="display:none;" onchange="uploadCmsIcon(this, 'cmsFeat1CustomIcon', 'preview_cmsFeat1CustomIcon')">
+                            <input type="text" class="form-input icon-url-input" id="cmsFeat1CustomIcon" placeholder="Maxsus SVG yoki rasm URL">
+                          </div>
+                        </div>
+                      </div>
+                  </div>
+
+                  <!-- Item 2 -->
+                  <div style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0;">
+                    <div class="form-row">
+                      <div class="form-group" style="margin-bottom:6px;">
+                        <label class="form-label">2-Ikonka</label>
+                        <select class="form-select" id="cmsFeat2IconType">
+                          <option value="map">🗺️ Xarita (Map)</option>
+                          <option value="compass">🧭 Kompas (Compass)</option>
+                          <option value="cpu">🧠 AI / Chip (CPU)</option>
+                          <option value="layers">📑 Qatlamlar (Layers)</option>
+                        </select>
+                      </div>
+                      <div class="form-group" style="margin-bottom:6px;">
+                        <label class="form-label">2-Sarlavha</label>
+                        <input type="text" class="form-input" id="cmsFeat2Title">
+                      </div>
+                    </div>
+                    <textarea class="form-textarea" id="cmsFeat2Desc" style="min-height:48px;" placeholder="Tavsif"></textarea>
+                      <div class="form-group" style="margin-top:6px;">
+                        <label class="form-label" style="font-size:11.5px;">Maxsus Ikonka</label>
+                        <div class="icon-upload-control" style="padding:8px 10px;">
+                          <div class="icon-preview-box" id="preview_cmsFeat2CustomIcon">
+                            <span class="icon-placeholder">🗺️</span>
+                          </div>
+                          <div class="icon-upload-details">
+                            <div class="icon-upload-btn-row">
+                              <button type="button" class="btn-notebook-upload" onclick="document.getElementById('file_cmsFeat2CustomIcon').click()">
+                                💻 Notebookdan tanlash
+                              </button>
+                              <button type="button" class="btn-icon-clear" onclick="clearCmsIcon('cmsFeat2CustomIcon', 'preview_cmsFeat2CustomIcon', '🗺️')">
+                                ❌ Tozalash
+                              </button>
+                            </div>
+                            <input type="file" id="file_cmsFeat2CustomIcon" accept="image/*,.svg,.png,.jpg,.jpeg,.webp,.ico" style="display:none;" onchange="uploadCmsIcon(this, 'cmsFeat2CustomIcon', 'preview_cmsFeat2CustomIcon')">
+                            <input type="text" class="form-input icon-url-input" id="cmsFeat2CustomIcon" placeholder="Maxsus SVG yoki rasm URL">
+                          </div>
+                        </div>
+                      </div>
+                  </div>
+
+                  <!-- Item 3 -->
+                  <div style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0;">
+                    <div class="form-row">
+                      <div class="form-group" style="margin-bottom:6px;">
+                        <label class="form-label">3-Ikonka</label>
+                        <select class="form-select" id="cmsFeat3IconType">
+                          <option value="plane">✈️ Samolyot (Plane / Tez taklif)</option>
+                          <option value="send">📨 Xabar (Send)</option>
+                          <option value="zap">⚡ Tezkor (Fast)</option>
+                          <option value="bell">🔔 Bildirishnoma (Bell)</option>
+                        </select>
+                      </div>
+                      <div class="form-group" style="margin-bottom:6px;">
+                        <label class="form-label">3-Sarlavha</label>
+                        <input type="text" class="form-input" id="cmsFeat3Title">
+                      </div>
+                    </div>
+                    <textarea class="form-textarea" id="cmsFeat3Desc" style="min-height:48px;" placeholder="Tavsif"></textarea>
+                      <div class="form-group" style="margin-top:6px;">
+                        <label class="form-label" style="font-size:11.5px;">Maxsus Ikonka</label>
+                        <div class="icon-upload-control" style="padding:8px 10px;">
+                          <div class="icon-preview-box" id="preview_cmsFeat3CustomIcon">
+                            <span class="icon-placeholder">✈️</span>
+                          </div>
+                          <div class="icon-upload-details">
+                            <div class="icon-upload-btn-row">
+                              <button type="button" class="btn-notebook-upload" onclick="document.getElementById('file_cmsFeat3CustomIcon').click()">
+                                💻 Notebookdan tanlash
+                              </button>
+                              <button type="button" class="btn-icon-clear" onclick="clearCmsIcon('cmsFeat3CustomIcon', 'preview_cmsFeat3CustomIcon', '✈️')">
+                                ❌ Tozalash
+                              </button>
+                            </div>
+                            <input type="file" id="file_cmsFeat3CustomIcon" accept="image/*,.svg,.png,.jpg,.jpeg,.webp,.ico" style="display:none;" onchange="uploadCmsIcon(this, 'cmsFeat3CustomIcon', 'preview_cmsFeat3CustomIcon')">
+                            <input type="text" class="form-input icon-url-input" id="cmsFeat3CustomIcon" placeholder="Maxsus SVG yoki rasm URL">
+                          </div>
+                        </div>
+                      </div>
+                  </div>
+
+                  <!-- Item 4 -->
+                  <div style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0;">
+                    <div class="form-row">
+                      <div class="form-group" style="margin-bottom:6px;">
+                        <label class="form-label">4-Ikonka</label>
+                        <select class="form-select" id="cmsFeat4IconType">
+                          <option value="lock">🔒 Qulf / Maxfiylik (Lock)</option>
+                          <option value="shield">🛡️ Himoya (Shield)</option>
+                          <option value="key">🔑 Kalit (Key)</option>
+                          <option value="eye_off">👁️ Maxfiy (Private)</option>
+                        </select>
+                      </div>
+                      <div class="form-group" style="margin-bottom:6px;">
+                        <label class="form-label">4-Sarlavha</label>
+                        <input type="text" class="form-input" id="cmsFeat4Title">
+                      </div>
+                    </div>
+                    <textarea class="form-textarea" id="cmsFeat4Desc" style="min-height:48px;" placeholder="Tavsif"></textarea>
+                      <div class="form-group" style="margin-top:6px;">
+                        <label class="form-label" style="font-size:11.5px;">Maxsus Ikonka</label>
+                        <div class="icon-upload-control" style="padding:8px 10px;">
+                          <div class="icon-preview-box" id="preview_cmsFeat4CustomIcon">
+                            <span class="icon-placeholder">🔒</span>
+                          </div>
+                          <div class="icon-upload-details">
+                            <div class="icon-upload-btn-row">
+                              <button type="button" class="btn-notebook-upload" onclick="document.getElementById('file_cmsFeat4CustomIcon').click()">
+                                💻 Notebookdan tanlash
+                              </button>
+                              <button type="button" class="btn-icon-clear" onclick="clearCmsIcon('cmsFeat4CustomIcon', 'preview_cmsFeat4CustomIcon', '🔒')">
+                                ❌ Tozalash
+                              </button>
+                            </div>
+                            <input type="file" id="file_cmsFeat4CustomIcon" accept="image/*,.svg,.png,.jpg,.jpeg,.webp,.ico" style="display:none;" onchange="uploadCmsIcon(this, 'cmsFeat4CustomIcon', 'preview_cmsFeat4CustomIcon')">
+                            <input type="text" class="form-input icon-url-input" id="cmsFeat4CustomIcon" placeholder="Maxsus SVG yoki rasm URL">
+                          </div>
+                        </div>
+                      </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 9. CTA BO'LIMI -->
+            <div class="cms-card">
+              <div class="cms-card-header">
+                <span class="cms-badge">9</span>
+                <h3>📱 CTA (Ilovani yuklab olish)</h3>
+              </div>
+              <div class="cms-card-body">
+                <div class="form-group">
+                  <label class="form-label">Karta Sarlavhasi</label>
+                  <input type="text" class="form-input" id="cmsCtaTitle">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Taglavha</label>
+                  <input type="text" class="form-input" id="cmsCtaSubtitle">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">1-tugma matni (To'q rangli)</label>
+                    <input type="text" class="form-input" id="cmsCtaBtn1">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">2-tugma matni (Oq/konturli)</label>
+                    <input type="text" class="form-input" id="cmsCtaBtn2">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 10. FOOTER & ALOQA -->
+            <div class="cms-card">
+              <div class="cms-card-header">
+                <span class="cms-badge">10</span>
+                <h3>📞 Footer & Aloqa Kontaktlari</h3>
+              </div>
+              <div class="cms-card-body">
+                <div class="form-group">
+                  <label class="form-label">Mualliflik Huquqi (Copyright)</label>
+                  <input type="text" class="form-input" id="cmsFooterCopyright" oninput="triggerLiveSync()">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Aloqa Email</label>
+                    <input type="email" class="form-input" id="cmsFooterEmail" oninput="triggerLiveSync()">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Telefon Raqami</label>
+                    <input type="text" class="form-input" id="cmsFooterPhone" oninput="triggerLiveSync()">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Maxfiylik Siyosati Xabari</label>
+                  <textarea class="form-textarea" id="cmsFooterPrivacyAlert" style="min-height:55px;" oninput="triggerLiveSync()"></textarea>
+                </div>
+              </div>
+            </div>
+
+              </div><!-- end cms-sections-grid -->
+
+              <!-- Bottom Actions Bar -->
+              <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px; padding:16px; background:#ffffff; border-radius:12px; border:1px solid #e2e8f0;">
+                <button type="button" class="btn-secondary" onclick="resetSiteSettings()">🔄 Birlamchi Holat</button>
+                <button type="button" class="btn-primary" onclick="saveSiteSettings()">💾 Barcha O'zgarishlarni Saqlash</button>
+              </div>
+
+            </div><!-- end cms-editor-pane -->
+
+            <!-- RIGHT: Interactive Live Website Preview Mockup -->
+            <div class="cms-preview-pane" id="cmsPreviewPane">
+              <div class="browser-mockup-header">
+                <div class="browser-dots">
+                  <span class="browser-dot red"></span>
+                  <span class="browser-dot yellow"></span>
+                  <span class="browser-dot green"></span>
+                </div>
+                <div class="browser-url-bar">
+                  <span>🔒</span>
+                  <span class="url-text" id="liveFrameUrl">http://127.0.0.1:8000/ (Jonli Veb-Sayt)</span>
+                </div>
+                <div class="browser-actions">
+                  <span style="font-size:11px; color:#10b981; font-weight:800; display:flex; align-items:center; gap:5px;">
+                    <span style="width:8px; height:8px; border-radius:50%; background:#10b981; display:inline-block; box-shadow:0 0 8px #10b981;"></span>
+                    JONLI SAYT
+                  </span>
+                </div>
+              </div>
+              <div class="browser-viewport-wrap">
+                <iframe id="liveSiteFrame" src="about:blank" data-src="/site-preview?edit_mode=1" class="browser-viewport-iframe dev-desktop"></iframe>
+              </div>
+            </div>
+
+          </div><!-- end cms-split-container -->
+
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ==============================================================================
+       MODAL 1: MUTAXASSIS QO'SHISH VA TAHRIRLASH
+       ============================================================================== -->
+  <div class="modal-overlay" id="specialistModal">
+    <div class="modal-box" style="max-width: 680px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="specialistModalTitle">Yangi Mutaxassis Qo'shish</h3>
+        <button type="button" class="btn-close-modal" onclick="closeModal('specialistModal')">&times;</button>
+      </div>
+
+      <form id="specialistForm" onsubmit="handleSpecialistFormSubmit(event)">
+        <input type="hidden" id="specId">
+        <div class="modal-body">
+          
+          <!-- Ism va Familiya -->
+          <div class="form-group">
+            <label class="form-label">Ism va Familiya <span class="req">*</span></label>
+            <input type="text" class="form-input" id="specFullName" placeholder="Masalan: Aziz Eshmatov" required>
+          </div>
+
+          <!-- Yo'nalish va Tajriba -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Dasturchi Yo'nalishi / Kasbi (Ruchnoy) <span class="req">*</span></label>
+              <input type="text" class="form-input" id="specRole" list="roleSuggestions" placeholder="Masalan: Frontend dasturchi, Python Backend..." required autocomplete="off">
+              <datalist id="roleSuggestions">
+                <option value="Frontend dasturchi">
+                <option value="Backend dasturchi">
+                <option value="Mobile dasturchi">
+                <option value="Fullstack dasturchi">
+                <option value="UI/UX dizayner">
+                <option value="DevOps muhandisi">
+                <option value="AI / LLM mutaxassisi">
+                <option value="QA Tester">
+                <option value="Product Manager">
+                <option value="Data Scientist">
+                <option value="Flutter dasturchi">
+                <option value="Python Backend dasturchi">
+                <option value="Telegram Bot dasturchi">
+                <option value="Grafik dizayner">
+                <option value="Kiberxavfsizlik mutaxassisi">
+                <option value="System Administrator">
+              </datalist>
+              <select style="display:none;" id="old_specRole">
+                <option value="">Tanlang...</option>
+                <option value="Frontend dasturchi">Frontend dasturchi (React, Vue, Next.js)</option>
+                <option value="Backend dasturchi">Backend dasturchi (Python, Node.js, Go)</option>
+                <option value="Mobile dasturchi">Mobile dasturchi (Flutter, Swift, Kotlin)</option>
+                <option value="Fullstack dasturchi">Fullstack dasturchi</option>
+                <option value="UI/UX dizayner">UI/UX dizayner (Figma)</option>
+                <option value="DevOps muhandisi">DevOps muhandisi (Docker, K8s, CI/CD)</option>
+                <option value="AI / LLM mutaxassisi">AI & LLM muhandisi (LangChain, PyTorch)</option>
+                <option value="QA Tester">QA Tester / Avtomatlashtiruvchi</option>
+                <option value="Product Manager">Product Manager</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Tajriba Darajasi (Ruchnoy) <span class="req">*</span></label>
+              <input type="text" class="form-input" id="specExp" list="expSuggestions" placeholder="Masalan: 1-3 yil, Junior, Senior..." required autocomplete="off">
+              <datalist id="expSuggestions">
+                <option value="Tajribasiz (Intern)">
+                <option value="1 yilgacha (Junior)">
+                <option value="1-3 yil (Middle)">
+                <option value="3-5 yil (Middle+)">
+                <option value="3-6 yil">
+                <option value="5+ yil (Senior / Lead)">
+              </datalist>
+              <select style="display:none;" id="old_specExp">
+                <option value="Tajribasiz">Tajribasiz (Intern)</option>
+                <option value="1 yilgacha">1 yilgacha (Junior)</option>
+                <option value="1-3 yil" selected>1-3 yil (Middle)</option>
+                <option value="3-5 yil">3-5 yil (Middle+)</option>
+                <option value="3-6 yil">3-6 yil</option>
+                <option value="5+ yil Senior">5+ yildan ortiq (Senior / Lead)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Aloqa ma'lumotlari -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Telefon Raqami (Login) <span class="req">*</span></label>
+              <input type="tel" class="form-input" id="specPhone" placeholder="+998 90 123 45 67" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email Manzili</label>
+              <input type="email" class="form-input" id="specEmail" placeholder="mutaxassis@example.com (ixtiyoriy)">
+            </div>
+          </div>
+
+          <!-- Mentor Panelga Kirish Paroli (4 xonali PIN) -->
+          <div class="form-group" id="specPasswordGroup" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px; margin-bottom:16px;">
+            <label class="form-label" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+              <span>🔑 Mentor Panelga Kirish Paroli (4 xonali PIN) <span class="req" id="specPasswordReq">*</span></span>
+              <span style="font-size:11px; font-weight:700; color:#2563eb; background:#eff6ff; border:1px solid #bfdbfe; padding:2px 8px; border-radius:6px;">4 xonali PIN</span>
+            </label>
+            <input type="password" class="form-input" id="specPassword" placeholder="Masalan: 1234" maxlength="4" pattern="\d{4}" inputmode="numeric" style="letter-spacing:6px; font-weight:800; font-size:17px; background:#fff;" autocomplete="new-password">
+            <small style="color:var(--text-muted); font-size:12px; display:block; margin-top:5px; line-height:1.4;">
+              Mutaxassis o'zining telefon raqami va ushbu <b>4 xonali PIN</b> orqali <b>Mentor Panelga</b> (<code>mentor.devstartbridge.uz</code>) kiradi.
+            </small>
+          </div>
+
+          <!-- Ish sharoiti va To'lov -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ish Sharoiti</label>
+              <select class="form-select" id="specWorkCondition">
+                <option value="Masofaviy" selected>Masofaviy (Remote)</option>
+                <option value="Ofisda">Ofisda (On-site)</option>
+                <option value="Gibrid">Gibrid (Hybrid)</option>
+                <option value="Loyiha asosida">Loyiha asosida (Freelance)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Soatlik To'lov / Maosh ($ / soat)</label>
+              <input type="number" class="form-input" id="specHourlyRate" step="0.5" min="0" placeholder="Masalan: 20">
+            </div>
+          </div>
+
+          <!-- Havolalar (Portfolio va GitHub) -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Portfolio Havolasi</label>
+              <input type="url" class="form-input" id="specPortfolioUrl" placeholder="https://portfolio.uz yoki behance.net/...">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">GitHub Havolasi</label>
+              <input type="url" class="form-input" id="specGithubUrl" placeholder="https://github.com/username">
+            </div>
+          </div>
+
+          <!-- Rasm (Avatar) -->
+          <div class="form-group">
+            <label class="form-label">Profil Rasmi (Avatar)</label>
+            <div class="avatar-preview-wrap">
+              <img id="avatarPreview" class="preview-img" style="display:none;" alt="Preview">
+              <div style="flex:1;">
+                <div style="display:flex; gap:8px;">
+                  <input type="text" class="form-input" id="specAvatarUrl" placeholder="Rasm URL manzili (yoki bo'sh qoldiring)" oninput="updateAvatarPreview(this.value)">
+                  <button type="button" class="btn-secondary" style="white-space:nowrap; padding:0 12px;" onclick="clearAvatarSelection()">✕ Tozalash</button>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; margin-top:6px;">
+                  <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(this)">
+                  <button type="button" class="btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="document.getElementById('avatarFileInput').click()">
+                    📁 Fayldan yuklash
+                  </button>
+                  <span style="font-size:11.5px; color:var(--text-muted);">yoki tayyor avatarlardan birini tanlang:</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="avatar-presets-box" id="avatarPresetsBox">
+              <!-- JS orqali 6 ta preset rasmlar qo'yiladi -->
+            </div>
+          </div>
+
+          <!-- Ko'nikmalar -->
+          <div class="form-group">
+            <label class="form-label">Ko'nikmalar (Vergul bilan ajrating)</label>
+            <input type="text" class="form-input" id="specSkills" placeholder="Masalan: Python, FastAPI, Docker, PostgreSQL">
+          </div>
+
+          <!-- Mutaxassis haqida qisqacha ma'lumot (Bio) -->
+          <div class="form-group">
+            <label class="form-label">Mutaxassis haqida qisqacha ma'lumot (Bio)</label>
+            <textarea class="form-textarea" id="specBio" rows="3" placeholder="Mutaxassisning tajribasi, amalga oshirgan loyihalari va qobiliyatlari haqida..."></textarea>
+          </div>
+
+          <!-- Holati (Faqatgina holati qoldirildi) -->
+          <div class="form-group">
+            <label class="form-label">Holati</label>
+            <select class="form-select" id="specStatus">
+              <option value="AVAILABLE" selected>Faol qidirmoqda</option>
+              <option value="OPEN_TO_OFFERS">Takliflarga ochiq</option>
+              <option value="BUSY">Band</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('specialistModal')">Bekor qilish</button>
+          <button type="submit" class="btn-primary">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==============================================================================
+       MODAL 2: FAQ QO'SHISH VA TAHRIRLASH
+       ============================================================================== -->
+  <div class="modal-overlay" id="faqModal">
+    <div class="modal-box" style="max-width: 680px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="faqModalTitle">Yangi FAQ Savoli Qo'shish</h3>
+        <button type="button" class="btn-close-modal" onclick="closeModal('faqModal')">&times;</button>
+      </div>
+
+      <form id="faqForm" onsubmit="handleFaqFormSubmit(event)">
+        <input type="hidden" id="faqId">
+        <div class="modal-body">
+          
+          <!-- i18n Language Tabs Bar -->
+          <div class="i18n-tab-bar" id="faqI18nTabBar" style="display:flex; align-items:center; gap:8px; margin-bottom:14px; border-bottom:1px solid rgba(226,232,240,0.8); padding-bottom:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-tab-lang active" data-lang="uz" onclick="switchFaqModalLang('uz')">🇺🇿 O'zbekcha</button>
+            <button type="button" class="btn-tab-lang" data-lang="uz_cyrl" onclick="switchFaqModalLang('uz_cyrl')">🇺🇿 Ўзбекча</button>
+            <button type="button" class="btn-tab-lang" data-lang="ru" onclick="switchFaqModalLang('ru')">🇷🇺 Русский</button>
+            <button type="button" class="btn-tab-lang" data-lang="en" onclick="switchFaqModalLang('en')">🇬🇧 English</button>
+            <button type="button" id="faqBtnRetranslate" onclick="retranslateCurrentFaq()" style="margin-left:auto; font-size:12px; font-weight:600; padding:5px 12px; border-radius:6px; background:rgba(37,99,235,0.08); color:#2563eb; border:1px solid rgba(37,99,235,0.25); cursor:pointer;">
+              🔄 Qayta tarjima qilish
+            </button>
+          </div>
+          <div id="faqI18nStatusBanner" style="margin-bottom:10px; display:flex; align-items:center; gap:6px; font-size:12px;"></div>
+
+          <div class="form-group">
+            <label class="form-label">Savol Matni <span class="req">*</span> <span id="faqQuestionBadge"></span></label>
+            <input type="text" class="form-input" id="faqQuestion" placeholder="Masalan: DevStartBridge platformasi bepulmi?" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Javob Matni <span class="req">*</span> <span id="faqAnswerBadge"></span></label>
+            <textarea class="form-textarea" id="faqAnswer" style="min-height: 120px;" placeholder="Savolning batafsil javobi..." required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Kategoriya</label>
+              <select class="form-select" id="faqCategory">
+                <option value="Umumiy">Umumiy</option>
+                <option value="Platforma">Platforma</option>
+                <option value="AI Baholash">AI Baholash</option>
+                <option value="Mutaxassislar">Mutaxassislar</option>
+                <option value="Xavfsizlik">Xavfsizlik</option>
+                <option value="Matchmaking">Matchmaking</option>
+                <option value="Sohalar">Sohalar</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Tartib Raqami</label>
+              <input type="number" class="form-input" id="faqOrder" value="0">
+            </div>
+          </div>
+
+          <div class="form-group" style="flex-direction:row; align-items:center; gap:8px;">
+            <input type="checkbox" id="faqActive" checked style="width:18px; height:18px; cursor:pointer;">
+            <label for="faqActive" style="font-size:13.5px; font-weight:600; cursor:pointer;">Saytda faol ko'rinishi (is_active)</label>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('faqModal')">Bekor qilish</button>
+          <button type="submit" class="btn-primary">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+    <!-- ==============================================================================
+       MODAL 3: HAMKOR KOMPANIYA QO'SHISH VA TAHRIRLASH
+       ============================================================================== -->
+  <div class="modal-overlay" id="partnerModal">
+    <div class="modal-box" style="max-width: 680px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="partnerModalTitle">Yangi Hamkor Kompaniya Qo'shish</h3>
+        <button type="button" class="btn-close-modal" onclick="closeModal('partnerModal')">&times;</button>
+      </div>
+
+      <form id="partnerForm" onsubmit="handlePartnerFormSubmit(event)">
+        <input type="hidden" id="partnerId">
+        <div class="modal-body">
+          
+          <!-- i18n Language Tabs Bar -->
+          <div class="i18n-tab-bar" id="partnerI18nTabBar" style="display:flex; align-items:center; gap:8px; margin-bottom:14px; border-bottom:1px solid rgba(226,232,240,0.8); padding-bottom:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-tab-lang active" data-lang="uz" onclick="switchPartnerModalLang('uz')">🇺🇿 O'zbekcha</button>
+            <button type="button" class="btn-tab-lang" data-lang="uz_cyrl" onclick="switchPartnerModalLang('uz_cyrl')">🇺🇿 Ўзбекча</button>
+            <button type="button" class="btn-tab-lang" data-lang="ru" onclick="switchPartnerModalLang('ru')">🇷🇺 Русский</button>
+            <button type="button" class="btn-tab-lang" data-lang="en" onclick="switchPartnerModalLang('en')">🇬🇧 English</button>
+            <button type="button" id="partnerBtnRetranslate" onclick="retranslateCurrentPartner()" style="margin-left:auto; font-size:12px; font-weight:600; padding:5px 12px; border-radius:6px; background:rgba(37,99,235,0.08); color:#2563eb; border:1px solid rgba(37,99,235,0.25); cursor:pointer;">
+              🔄 Qayta tarjima qilish
+            </button>
+          </div>
+          <div id="partnerI18nStatusBanner" style="margin-bottom:10px; display:flex; align-items:center; gap:6px; font-size:12px;"></div>
+
+          <div class="form-group">
+            <label class="form-label">Kompaniya Nomi <span class="req">*</span> <span id="partnerNameBadge"></span></label>
+            <input type="text" class="form-input" id="partnerName" placeholder="Masalan: IT Park Uzbekistan" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Toifasi</label>
+              <select class="form-select" id="partnerCategory">
+                <option value="IT Xab & Akselerator" selected>IT Xab & Akselerator</option>
+                <option value="Venchur Fondi">Venchur Fondi</option>
+                <option value="Xalqaro Akselerator">Xalqaro Akselerator</option>
+                <option value="Fintech & Ekotizim">Fintech & Ekotizim</option>
+                <option value="Universitet / Ta'lim">Universitet / Ta'lim</option>
+                <option value="Hamkor">Boshqa Hamkor</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Tartib Raqami</label>
+              <input type="number" class="form-input" id="partnerOrder" value="0">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Logo URL Manzili</label>
+            <input type="text" class="form-input" id="partnerLogoUrl" placeholder="https://... yoki pastdan yuklang">
+            <div style="display:flex; align-items:center; gap:8px; margin-top:6px;">
+              <input type="file" id="partnerLogoFileInput" accept="image/*" style="display:none;" onchange="handlePartnerLogoUpload(this)">
+              <button type="button" class="btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="document.getElementById('partnerLogoFileInput').click()">
+                📁 Fayldan yuklash
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Veb-sayt Havolasi</label>
+            <input type="url" class="form-input" id="partnerWebsiteUrl" placeholder="https://company.uz">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Qisqacha Tavsif <span id="partnerDescBadge"></span></label>
+            <textarea class="form-textarea" id="partnerDesc" placeholder="Kompaniya haqida qisqacha ma'lumot..."></textarea>
+          </div>
+
+          <div class="form-group" style="flex-direction:row; align-items:center; gap:8px;">
+            <input type="checkbox" id="partnerActive" checked style="width:18px; height:18px; cursor:pointer;">
+            <label for="partnerActive" style="font-size:13.5px; font-weight:600; cursor:pointer;">Saytda ko'rinishi (Faol)</label>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('partnerModal')">Bekor qilish</button>
+          <button type="submit" class="btn-primary">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ==============================================================================
+       MODAL: FOYDALANUVCHI QO'SHISH VA TAHRIRLASH
+       ============================================================================== -->
+  <div class="modal-overlay" id="userModal">
+    <div class="modal-box" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="userModalTitle">Yangi Foydalanuvchi / Admin Qo'shish</h3>
+        <button type="button" class="btn-close-modal" onclick="closeModal('userModal')">&times;</button>
+      </div>
+
+      <form id="userForm" onsubmit="handleUserFormSubmit(event)">
+        <input type="hidden" id="adminUserId">
+        <div class="modal-body">
+          
+          <div class="form-group">
+            <label class="form-label">To'liq Ism va Familiya <span class="req">*</span></label>
+            <input type="text" class="form-input" id="adminUserFullName" placeholder="Masalan: Sardor Rahimov" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Telefon Raqami (Login) <span class="req">*</span></label>
+              <input type="tel" class="form-input" id="adminUserPhone" placeholder="+998 90 123 45 67" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email Manzili</label>
+              <input type="email" class="form-input" id="adminUserEmail" placeholder="user@devstart.uz">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Roli (DevStartBridge Jamoasi / RBAC) <span class="req">*</span></label>
+              <select class="form-select" id="adminUserRole" required>
+                <option value="DEVELOPER">💻 DevStartBridge Dasturchisi (Developer)</option>
+                <option value="MANAGER">👔 DevStartBridge Menejeri (Manager)</option>
+                <option value="ADMIN">🛡️ Administrator</option>
+                <option value="SUPER_ADMIN">👑 Bosh Super Admin</option>
+                <option value="OPERATOR">🎧 Qo'llab-quvvatlash Operatori</option>
+                <option value="MODERATOR">⚖️ Moderator (UGC & Kontent)</option>
+                <option value="FOUNDER">🚀 Startap Egasi (Founder)</option>
+                <option value="SPECIALIST">🧑‍💻 Mutaxassis (Specialist)</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="adminUserPasswordGroup">
+              <label class="form-label">Parol (kamida 6 ta belgi) <span class="req">*</span></label>
+              <input type="password" class="form-input" id="adminUserPassword" placeholder="Parol (kamida 6 ta belgi)" minlength="6">
+            </div>
+          </div>
+
+          <div class="form-group" style="flex-direction:row; align-items:center; gap:8px; margin-top:8px;">
+            <input type="checkbox" id="adminUserActive" checked style="width:18px; height:18px; cursor:pointer;">
+            <label for="adminUserActive" style="font-size:13.5px; font-weight:600; cursor:pointer;">Hisob faol (is_active)</label>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('userModal')">Bekor qilish</button>
+          <button type="submit" class="btn-primary">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==============================================================================
+       MODAL: PAROLNI QAYTA O'RNATISH (RESET PASSWORD)
+       ============================================================================== -->
+  <div class="modal-overlay" id="userResetPasswordModal">
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 class="modal-title">🔑 Parolni Qayta O'rnatish</h3>
+        <button type="button" class="btn-close-modal" onclick="closeModal('userResetPasswordModal')">&times;</button>
+      </div>
+
+      <form onsubmit="handleResetPasswordSubmit(event)">
+        <input type="hidden" id="resetUserId">
+        <div class="modal-body">
+          <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:14px;" id="resetUserPrompt">
+            Foydalanuvchi uchun yangi xavfsiz parol kiriting:
+          </p>
+          <div class="form-group">
+            <label class="form-label">Yangi Parol <span class="req">*</span></label>
+            <input type="password" class="form-input" id="resetNewPassword" minlength="6" placeholder="Yangi parol (kamida 6 ta belgi)" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('userResetPasswordModal')">Bekor qilish</button>
+          <button type="submit" class="btn-primary">Parolni Yangilash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==============================================================================
+       MODAL: RBAC ROLLAR VA RUXSATLAR MATRITSASI
+       ============================================================================== -->
+  <div class="modal-overlay" id="rbacMatrixModal">
+    <div class="modal-box" style="max-width: 820px;">
+      <div class="modal-header">
+        <h3 class="modal-title">🛡️ Rollar va Ruxsatlar Matritsasi (RBAC)</h3>
+        <button type="button" class="btn-close-modal" onclick="closeModal('rbacMatrixModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="rbacMatrixContainer">
+          <!-- JS orqali to'ldiriladi -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" onclick="closeModal('rbacMatrixModal')">Tushunarli</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================================================================
+       ADMIN LOGIN OVERLAY / MODAL
+       ============================================================================== -->
+  <div class="admin-login-overlay" id="adminLoginOverlay" style="display:flex;">
+    <div class="admin-login-card">
+      <div class="login-header-logo">
+        <svg width="44" height="36" viewBox="0 0 43 34" fill="none" stroke="#0284c7" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 2 11 V 3 C 2 2.5 2.5 2 3.2 2 H 16.5 C 17.2 2 17.5 2.5 17.5 3 V 7"/>
+          <path d="M 25.5 7 V 3 C 25.5 2.5 25.8 2 26.5 2 H 39.8 C 40.5 2 41 2.5 41 3 V 11"/>
+          <path d="M 0.5 21.5 L 21.5 11 L 42.5 21.5"/>
+          <path d="M 2 22.5 V 31 C 2 31.5 2.5 32 3.2 32 H 15.5 C 16.2 32 16.5 31.5 16.5 31 V 19.5"/>
+          <path d="M 26.5 19.5 V 31 C 26.5 31.5 26.8 32 27.5 32 H 39.8 C 40.5 32 41 31.5 41 31 V 22.5"/>
+        </svg>
+        <h2 style="font-size:22px; font-weight:800; color:var(--dark-navy); margin-top:12px;">DevStartBridge</h2>
+        <span class="login-badge">ADMIN & DEV ACCESS</span>
+      </div>
+
+      <form onsubmit="handleAdminLoginSubmit(event)">
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label">Telefon Raqami / Gmail (Login) <span class="req">*</span></label>
+          <input type="text" class="form-input" id="loginAdminEmail" placeholder="+998900000000 yoki login" required autofocus>
+        </div>
+
+        <div class="form-group" style="margin-bottom:20px;">
+          <label class="form-label">Parol <span class="req">*</span></label>
+          <input type="password" class="form-input" id="loginAdminPassword" placeholder="••••••••••••" required>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%; padding:12px; font-size:14px; font-weight:700;">
+          🔐 Tizimga Kirish
+        </button>
+      </form>
+    </div>
+  </div>
+
+    <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ==============================================================================
+       PROJECT MODAL (LOVIHANI QO'SHISH VA TAHRIRLASH)
+       ============================================================================== -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-box" style="max-width: 640px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="projectModalTitle">Yangi Startap Loyiha Qo'shish</h3>
+        <button type="button" class="btn-close-modal" onclick="closeModal('projectModal')">&times;</button>
+      </div>
+      <form id="projectForm" onsubmit="handleProjectFormSubmit(event)">
+        <input type="hidden" id="adminProjectId">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Loyiha Nomi <span class="req">*</span></label>
+            <input type="text" class="form-input" id="adminProjectTitle" placeholder="Masalan: EduPay, FinTravel" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Kategoriya <span class="req">*</span></label>
+              <select class="form-select" id="adminProjectCategory" required>
+                <option value="EdTech">🎓 EdTech (Ta'lim)</option>
+                <option value="FinTech">💳 FinTech (Moliya)</option>
+                <option value="AI">🤖 AI & Mashinali O'rganish</option>
+                <option value="SaaS">☁️ SaaS (Bulutli Dastur)</option>
+                <option value="E-commerce">🛒 E-commerce (Savdo)</option>
+                <option value="HealthTech">🏥 HealthTech (Tibbiyot)</option>
+                <option value="Boshqa">🌐 Boshqa</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Bosqich (Stage) <span class="req">*</span></label>
+              <select class="form-select" id="adminProjectStage" required>
+                <option value="IDEA">💡 G'oya (IDEA)</option>
+                <option value="MVP" selected>🚀 MVP (Sinov nusxasi)</option>
+                <option value="PROTOTYPE">🛠️ Prototip</option>
+                <option value="GROWTH">📈 O'sish / Masshtab</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Holat (Status) <span class="req">*</span></label>
+              <select class="form-select" id="adminProjectStatus" required>
+                <option value="ACTIVE" selected>Faol (ACTIVE)</option>
+                <option value="DRAFT">Qoralama (DRAFT)</option>
+                <option value="COMPLETED">Tugallangan (COMPLETED)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Asoschi (Founder ID / Email)</label>
+              <input type="number" class="form-input" id="adminProjectFounderId" placeholder="Founder User ID (bo'sh qolsa birinchi asoschi)">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Loyiha Tavsifi</label>
+            <textarea class="form-textarea" id="adminProjectDesc" rows="2" placeholder="Loyiha haqida batafsil ma'lumot..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Muammo (Problem Statement)</label>
+            <input type="text" class="form-input" id="adminProjectProblem" placeholder="Loyiha qanday muammoni hal qiladi?">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Yechim (Solution Statement)</label>
+            <input type="text" class="form-input" id="adminProjectSolution" placeholder="Platformaning asosiy yechimi nima?">
+          </div>
+          <div class="form-group" style="flex-direction:row; align-items:center; gap:8px;">
+            <input type="checkbox" id="adminProjectPublic" checked style="width:18px; height:18px; cursor:pointer;">
+            <label for="adminProjectPublic" style="font-size:13.5px; font-weight:600; cursor:pointer;">Ommaviy ko'rinadigan (is_public)</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('projectModal')">Bekor qilish</button>
+          <button type="submit" class="btn-primary">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==============================================================================
+       CONTRACT MODAL (SHARTNOMA TUZISH VA TAHRIRLASH)
+       ============================================================================== -->
+  <div class="modal-overlay" id="contractModal">
+    <div class="modal-box" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="contractModalTitle">Yangi Raqamli Shartnoma Tuzish</h3>
+        <button type="button" class="btn-close-modal" onclick="closeModal('contractModal')">&times;</button>
+      </div>
+      <form id="contractForm" onsubmit="handleContractFormSubmit(event)">
+        <input type="hidden" id="adminContractId">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Loyiha (Project ID) <span class="req">*</span></label>
+              <select class="form-select" id="adminContractProjectId" required>
+                <!-- JS orqali to'ldiriladi -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Rol / Lavozim <span class="req">*</span></label>
+              <input type="text" class="form-input" id="adminContractRoleTitle" placeholder="Masalan: Frontend dasturchi" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Asoschi (Founder User ID) <span class="req">*</span></label>
+              <input type="number" class="form-input" id="adminContractFounderId" placeholder="User ID" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mutaxassis (Specialist User ID) <span class="req">*</span></label>
+              <input type="number" class="form-input" id="adminContractSpecialistId" placeholder="User ID" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Oylik To'lov (so'm)</label>
+              <input type="number" class="form-input" id="adminContractAmount" placeholder="3000000">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Loyihadan Ulush (%)</label>
+              <input type="number" step="0.1" class="form-input" id="adminContractEquity" placeholder="10.0">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ish Tartibi</label>
+              <select class="form-select" id="adminContractWorkShape">
+                <option value="Masofaviy">Masofaviy</option>
+                <option value="Ofisda">Ofisda</option>
+                <option value="Gibrid">Gibrid</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Shartnoma Holati</label>
+              <select class="form-select" id="adminContractStatus">
+                <option value="ACCEPTED" selected>Tasdiqlangan (ACCEPTED)</option>
+                <option value="PENDING">Kutilmoqda (PENDING)</option>
+                <option value="REJECTED">Rad etilgan (REJECTED)</option>
+                <option value="CANCELLED">Bekor qilingan (CANCELLED)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Vazifalar (Responsibilities)</label>
+            <textarea class="form-textarea" id="adminContractResponsibilities" rows="2" placeholder="Shartnoma bo'yicha asosiy majburiyatlar..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('contractModal')">Bekor qilish</button>
+          <button type="submit" class="btn-primary">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==============================================================================
+       IMPERSONATE MODAL (FOYDALANUVCHI NOMIDAN KIRISH)
+       ============================================================================== -->
+  <div class="modal-overlay" id="impersonateModal">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 class="modal-title">👤 Foydalanuvchi Nomidan Kirish</h3>
+        <button type="button" class="btn-close-modal" onclick="closeModal('impersonateModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div style="font-weight:700; color:#0369a1; font-size:15px; margin-bottom:4px;" id="impersonateUserName">—</div>
+          <div style="font-size:13px; color:#0284c7;" id="impersonateUserInfo">—</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Generatsiya qilingan JWT Kirish Tokeni:</label>
+          <textarea class="form-textarea" id="impersonateTokenVal" rows="3" readonly style="font-family:monospace; font-size:11.5px;"></textarea>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <button type="button" class="btn-secondary" onclick="copyImpersonateToken()" style="flex:1;">
+            📋 Tokenni Nusxalash
+          </button>
+          <button type="button" class="btn-primary" onclick="openPlatformWithToken()" style="flex:1;">
+            🚀 Mobil/Saytda Ochish
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('impersonateModal')">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================================================================
+       RECEIPT VIEW MODAL (KVITANSIYA KO'RISH)
+       ============================================================================== -->
+  <div class="modal-overlay" id="receiptViewModal">
+    <div class="modal-box" style="max-width: 760px; max-height: 90vh; display:flex; flex-direction:column;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="receiptModalTitle">📄 To'lov Kvitansiyasi</h3>
+        <button type="button" class="btn-close-modal" onclick="closeModal('receiptViewModal')">&times;</button>
+      </div>
+      <div class="modal-body" style="flex:1; overflow-y:auto; text-align:center; padding: 20px;">
+        <div id="receiptModalContent" style="min-height: 300px; display:flex; align-items:center; justify-content:center;">
+          <!-- dynamic iframe or img -->
+        </div>
+      </div>
+      <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center;">
+        <a id="receiptDownloadBtn" href="#" target="_blank" download class="btn-secondary" style="text-decoration:none;">
+          ⬇️ Faylni Yuklab Olish
+        </a>
+        <button type="button" class="btn-secondary" onclick="closeModal('receiptViewModal')">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================================================================
+       REJECT ORDER MODAL (TO'LOVNI RAD ETISH)
+       ============================================================================== -->
+  <div class="modal-overlay" id="rejectOrderModal">
+    <div class="modal-box" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color:#ef4444;">⚠️ To'lovni Rad Etish</h3>
+        <button type="button" class="btn-close-modal" onclick="closeModal('rejectOrderModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="rejectTargetOrderId">
+        <p style="font-size:13.5px; color:#475569; margin-bottom: 12px;">
+          To'lov rad etilganda startapperga Telegram orqali bildirishnoma yuboriladi. Iltimos, rad etish sababini ko'rsating:
+        </p>
+        <div class="form-group">
+          <label class="form-label">Rad etish sababi:</label>
+          <textarea class="form-textarea" id="rejectReasonInput" rows="3" placeholder="Masalan: Kvitansiyada summa to'liq emas yoki chek rekvizitlari mos kelmadi..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('rejectOrderModal')">Bekor qilish</button>
+        <button type="button" class="btn-primary" style="background:#ef4444; border-color:#ef4444;" onclick="submitRejectOrder()">
+          ❌ Rad Etish va Bildirish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js?v=2.2"></script>
+</body>
+</html>

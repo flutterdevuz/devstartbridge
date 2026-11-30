@@ -1203,12 +1203,15 @@ class AINotificationGenerateRequest(BaseModel):
 # --- 1. Admin Authentication Endpoints ---
 
 @router.post("/auth/check-email", summary="Gmail manzil bazada va ruxsat etilganlar ro'yxatida mavjudligini tekshirish")
-def check_admin_or_mentor_email(req: AdminCheckEmailRequest, db: Session = Depends(get_db)):
+def check_admin_or_mentor_email(req: AdminCheckEmailRequest, request: Request, db: Session = Depends(get_db)):
     """
     Gmail manzil bazadagi mutaxassis yoki tasdiqlangan ma'murlar orasida mavjudligini tekshirish.
     Agar kiritilgan Gmail bazadagiga to'g'ri kelmasa:
     Parol mutlaqo so'ralmaydi va darhol 404 ga yo'naltiriladi!
     """
+    host = request.headers.get("host", "").lower()
+    redirect_404 = "https://devstartbridge.uz/404" if "devstartbridge.uz" in host else "/404"
+
     identifier = (req.email or req.login or req.phone or "").strip()
     if not identifier:
         return JSONResponse(
@@ -1216,7 +1219,7 @@ def check_admin_or_mentor_email(req: AdminCheckEmailRequest, db: Session = Depen
             content={
                 "allowed": False,
                 "detail": "Gmail manzil yoki login kiritilmadi.",
-                "redirect_url": "http://localhost:8000/404"
+                "redirect_url": redirect_404
             }
         )
 
@@ -1246,7 +1249,7 @@ def check_admin_or_mentor_email(req: AdminCheckEmailRequest, db: Session = Depen
             content={
                 "allowed": False,
                 "detail": "Bazada bunday Gmail manzil yoki foydalanuvchi topilmadi.",
-                "redirect_url": "http://localhost:8000/404"
+                "redirect_url": redirect_404
             }
         )
 
@@ -1258,7 +1261,7 @@ def check_admin_or_mentor_email(req: AdminCheckEmailRequest, db: Session = Depen
             content={
                 "allowed": False,
                 "detail": "Ushbu hisobga kirish huquqi yo'q.",
-                "redirect_url": "http://localhost:8000/404"
+                "redirect_url": redirect_404
             }
         )
 
@@ -1284,7 +1287,7 @@ def check_admin_or_mentor_email(req: AdminCheckEmailRequest, db: Session = Depen
             content={
                 "allowed": False,
                 "detail": "Ruxsat etilmagan hisob!",
-                "redirect_url": "http://localhost:8000/404"
+                "redirect_url": redirect_404
             }
         )
 

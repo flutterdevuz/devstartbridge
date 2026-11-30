@@ -37,5 +37,5 @@ sudo systemctl reload nginx
 
 echo "=== [6/6] SSL Sertifikatini olish (Certbot) ==="
 echo "SSL sertifikatini olish uchun quyidagi buyruqni bering:"
-echo "sudo certbot --nginx -d devstartbridge.uz -d www.devstartbridge.uz -d api.devstartbridge.uz -d admin.devstartbridge.uz -d manager.devstartbridge.uz"
+echo "sudo certbot --nginx -d devstartbridge.uz -d www.devstartbridge.uz -d api.devstartbridge.uz -d mkmkmkmkmkwoqqpsow.devstartbridge.uz -d manager.devstartbridge.uz -d mentor.devstartbridge.uz"
 echo "=== DevStartBridge Muvaffaqiyatli O'rnatildi! ==="

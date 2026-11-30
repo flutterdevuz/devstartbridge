@@ -4,16 +4,22 @@
 
 function getMentorApiBase() {
   const loc = window.location;
+  if (loc.hostname.endsWith('devstartbridge.uz')) {
+    return `${loc.protocol}//api.devstartbridge.uz/api/v1/mentor`;
+  }
   if (loc.hostname.endsWith('localhost')) {
     return `${loc.protocol}//api.localhost:${loc.port || '8000'}/api/v1/mentor`;
   }
   if (loc.protocol.startsWith('http')) {
     return '/api/v1/mentor';
   }
-  return 'http://api.localhost:8000/api/v1/mentor';
+  return 'https://api.devstartbridge.uz/api/v1/mentor';
 }
 function getApiHostBase() {
   const loc = window.location;
+  if (loc.hostname.endsWith('devstartbridge.uz')) {
+    return `${loc.protocol}//api.devstartbridge.uz`;
+  }
   if (loc.hostname.endsWith('localhost')) {
     return `${loc.protocol}//api.localhost:${loc.port || '8000'}`;
   }
@@ -87,7 +93,7 @@ async function handleManagerLoginSubmit(e) {
 
     if (!res.ok) {
       // Login yoki parol noto'g'ri bo'lsa yoki ruxsat etilmagan bo'lsa: darhol 404 ga o'tsin avto
-      window.location.replace("http://localhost:8000/404");
+      window.location.replace(window.location.hostname.endsWith('devstartbridge.uz') ? "https://devstartbridge.uz/404" : "/404");
       return;
     }
 
@@ -98,7 +104,7 @@ async function handleManagerLoginSubmit(e) {
     showToast(`Xush kelibsiz, ${data.user?.full_name || 'Mentor / Menejer'}!`, "success");
     loadAllMentorData();
   } catch (err) {
-    window.location.replace("http://localhost:8000/404");
+    window.location.replace(window.location.hostname.endsWith('devstartbridge.uz') ? "https://devstartbridge.uz/404" : "/404");
   }
 }
 
@@ -179,7 +185,7 @@ async function initManagerAuth() {
       sessionStorage.removeItem('devstart_mentor_token');
       if (res.status === 403) {
         alert("Ruxsat berilmagan hisob! Siz asosiy saytga yo'naltirilmoqdasiz.");
-        window.location.href = "http://localhost:8000/";
+        window.location.href = window.location.hostname.endsWith('devstartbridge.uz') ? "https://devstartbridge.uz/" : "/";
         return;
       }
       showManagerLoginOverlay();

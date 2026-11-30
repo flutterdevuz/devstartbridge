@@ -34,10 +34,10 @@ class Settings(BaseSettings):
     BACKEND_CORS_ORIGINS: List[str] = ["*"]
 
     # Subdomain konfiguratsiyasi
-    ADMIN_SUBDOMAIN: str = "mkmkmkmkmkwoqqpsow"
-    MANAGER_SUBDOMAIN: str = "manager"
-    API_SUBDOMAIN: str = "api"
-    MAIN_DOMAIN: str = "localhost"
+    ADMIN_SUBDOMAIN: str = os.getenv("ADMIN_SUBDOMAIN", "mkmkmkmkmkwoqqpsow")
+    MANAGER_SUBDOMAIN: str = os.getenv("MANAGER_SUBDOMAIN", "manager")
+    API_SUBDOMAIN: str = os.getenv("API_SUBDOMAIN", "api")
+    MAIN_DOMAIN: str = os.getenv("MAIN_DOMAIN", "devstartbridge.uz")
 
     # Ruxsat etilgan admin / menejer email manzillari oq ro'yxati (Whitelist)
     ALLOWED_ADMIN_EMAILS: List[str] = [
@@ -70,7 +70,7 @@ class Settings(BaseSettings):
     # Canva Connect API Sozlamalari (OAuth 2.0 PKCE & Designs API)
     CANVA_CLIENT_ID: Optional[str] = os.getenv("CANVA_CLIENT_ID", "AAHOGFZi-w0")
     CANVA_CLIENT_SECRET: Optional[str] = os.getenv("CANVA_CLIENT_SECRET", "")
-    CANVA_REDIRECT_URI: str = os.getenv("CANVA_REDIRECT_URI", "http://localhost:8000/api/v1/integrations/canva/callback")
+    CANVA_REDIRECT_URI: str = os.getenv("CANVA_REDIRECT_URI", "https://api.devstartbridge.uz/api/v1/integrations/canva/callback")
     CANVA_SCOPES: str = "design:content:read design:content:write design:meta:read asset:read asset:write profile:read"
     CANVA_TOKEN_URL: str = "https://api.canva.com/rest/v1/oauth/token"
     CANVA_AUTH_URL: str = "https://www.canva.com/api/oauth/authorize"

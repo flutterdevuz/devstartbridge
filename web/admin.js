@@ -3,16 +3,22 @@
 // ==============================================================================
 function getAdminApiBase() {
   const loc = window.location;
+  if (loc.hostname.endsWith('devstartbridge.uz')) {
+    return `${loc.protocol}//api.devstartbridge.uz/api/v1/admin`;
+  }
   if (loc.hostname.endsWith('localhost')) {
     return `${loc.protocol}//api.localhost:${loc.port || '8000'}/api/v1/admin`;
   }
   if (loc.protocol.startsWith('http')) {
     return '/api/v1/admin';
   }
-  return 'http://api.localhost:8000/api/v1/admin';
+  return 'https://api.devstartbridge.uz/api/v1/admin';
 }
 function getApiHostBase() {
   const loc = window.location;
+  if (loc.hostname.endsWith('devstartbridge.uz')) {
+    return `${loc.protocol}//api.devstartbridge.uz`;
+  }
   if (loc.hostname.endsWith('localhost')) {
     return `${loc.protocol}//api.localhost:${loc.port || '8000'}`;
   }
@@ -2564,7 +2570,7 @@ async function initAdminAuth() {
       localStorage.removeItem('devstart_admin_token');
       if (res.status === 403) {
         alert("Ruxsat berilmagan hisob! Siz asosiy saytga yo'naltirilmoqdasiz.");
-        window.location.href = "http://localhost:8000/";
+        window.location.href = window.location.hostname.endsWith('devstartbridge.uz') ? "https://devstartbridge.uz/" : "/";
         return;
       }
       showAdminLoginOverlay();
@@ -2615,7 +2621,7 @@ async function handleAdminLoginSubmit(e) {
     });
     if (!res.ok) {
       // Parol noto'g'ri bo'lsa yoki ruxsatsiz bo'lsa: darhol 404 ga o'tsin avto
-      window.location.replace("http://localhost:8000/404");
+      window.location.replace(window.location.hostname.endsWith('devstartbridge.uz') ? "https://devstartbridge.uz/404" : "/404");
       return;
     }
 
@@ -4254,10 +4260,13 @@ function getSupportStatusBadge(status) {
 // ==============================================================================
 function getPaymentApiBase() {
   const loc = window.location;
+  if (loc.hostname.endsWith('devstartbridge.uz')) {
+    return `${loc.protocol}//api.devstartbridge.uz/api/v1/payment`;
+  }
   if (loc.hostname.endsWith('localhost')) {
     return `${loc.protocol}//api.localhost:${loc.port || '8000'}/api/v1/payment`;
   }
-  return (window.location.protocol.startsWith('http') ? '' : 'http://127.0.0.1:8000') + '/api/v1/payment';
+  return (window.location.protocol.startsWith('http') ? '' : 'https://api.devstartbridge.uz') + '/api/v1/payment';
 }
 const PAYMENT_API = getPaymentApiBase();
 

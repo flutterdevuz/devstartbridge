@@ -138,6 +138,18 @@ app.add_middleware(
         f"http://{settings.API_SUBDOMAIN}.localhost:8000",
         "http://mkmkmkmkwoqqpsow.localhost:8000",
         "http://mkmkmkmkmkwoqqpsow.localhost:8000",
+        "https://devstartbridge.uz",
+        "http://devstartbridge.uz",
+        "https://www.devstartbridge.uz",
+        "http://www.devstartbridge.uz",
+        "https://api.devstartbridge.uz",
+        "http://api.devstartbridge.uz",
+        "https://mkmkmkmkmkwoqqpsow.devstartbridge.uz",
+        "http://mkmkmkmkmkwoqqpsow.devstartbridge.uz",
+        "https://manager.devstartbridge.uz",
+        "http://manager.devstartbridge.uz",
+        "https://mentor.devstartbridge.uz",
+        "http://mentor.devstartbridge.uz",
         "http://127.0.0.1:54976",
         "http://localhost:54976"
     ],
@@ -150,22 +162,34 @@ app.add_middleware(
 def is_admin_host(host_header: str) -> bool:
     return host_header in [
         f"{settings.ADMIN_SUBDOMAIN}.localhost",
+        f"{settings.ADMIN_SUBDOMAIN}.devstartbridge.uz",
+        f"{settings.ADMIN_SUBDOMAIN}.{settings.MAIN_DOMAIN}",
         settings.ADMIN_SUBDOMAIN,
-        "mkmkmkmkwoqqpsow.localhost",
-        "mkmkmkmkwoqqpsow",
+        "mkmkmkmkmkwoqqpsow.devstartbridge.uz",
         "mkmkmkmkmkwoqqpsow.localhost",
         "mkmkmkmkmkwoqqpsow",
-        "admin.localhost",
+        "mkmkmkmkwoqqpsow.devstartbridge.uz",
+        "mkmkmkmkwoqqpsow.localhost",
+        "mkmkmkmkwoqqpsow",
         "admin.devstartbridge.uz",
+        "admin.localhost",
         "admin"
     ]
+
+def get_404_target(request: Request) -> str:
+    host = request.headers.get("host", "").lower()
+    if "devstartbridge.uz" in host:
+        scheme = request.headers.get("x-forwarded-proto", request.url.scheme) or "https"
+        return f"{scheme}://devstartbridge.uz/404"
+    port_suffix = f":{request.url.port}" if request.url.port else ""
+    return f"{request.url.scheme}://localhost{port_suffix}/404"
 
 @app.middleware("http")
 async def subdomain_routing_middleware(request: Request, call_next):
     host_header = request.headers.get("host", "").split(":")[0].lower()
     path = request.url.path
 
-    # 1. Admin Subdomain: mkmkmkmkmkwoqqpsow.localhost, mkmkmkmkwoqqpsow.localhost, admin.localhost
+    # 1. Admin Subdomain: mkmkmkmkmkwoqqpsow.devstartbridge.uz, mkmkmkmkmkwoqqpsow.localhost
     if is_admin_host(host_header):
         if path == "/site-preview" or (path == "/" and request.query_params.get("edit_mode")):
             if os.path.exists("web/index.html"):
@@ -175,14 +199,18 @@ async def subdomain_routing_middleware(request: Request, call_next):
                 return FileResponse("web/admin.html")
         return await call_next(request)
 
-    # 2. Manager & Mentor Subdomain: manager.localhost, mentor.localhost, mentor.devstartbridge.uz
+    # 2. Manager & Mentor Subdomain: manager.devstartbridge.uz, manager.localhost
     is_mentor_subdomain = host_header in [
         f"{settings.MANAGER_SUBDOMAIN}.localhost",
+        f"{settings.MANAGER_SUBDOMAIN}.devstartbridge.uz",
+        f"{settings.MANAGER_SUBDOMAIN}.{settings.MAIN_DOMAIN}",
         settings.MANAGER_SUBDOMAIN,
-        "mentor.localhost",
-        "mentor",
+        "manager.devstartbridge.uz",
+        "manager.localhost",
+        "manager",
         "mentor.devstartbridge.uz",
-        "manager.devstartbridge.uz"
+        "mentor.localhost",
+        "mentor"
     ]
     if is_mentor_subdomain:
         if path in ["/", "/mentor", "/mentor/", "/mentor.html"]:
@@ -190,13 +218,15 @@ async def subdomain_routing_middleware(request: Request, call_next):
                 return FileResponse("web/mentor.html")
         return await call_next(request)
 
-    # 3. API Subdomain: api.localhost, api.devstartbridge.uz
+    # 3. API Subdomain: api.devstartbridge.uz, api.localhost
     is_api_subdomain = host_header in [
         f"{settings.API_SUBDOMAIN}.localhost",
+        f"{settings.API_SUBDOMAIN}.devstartbridge.uz",
+        f"{settings.API_SUBDOMAIN}.{settings.MAIN_DOMAIN}",
         settings.API_SUBDOMAIN,
+        "api.devstartbridge.uz",
         "api.localhost",
-        "api",
-        "api.devstartbridge.uz"
+        "api"
     ]
     if is_api_subdomain:
         if path == "/":
@@ -215,63 +245,83 @@ async def subdomain_routing_middleware(request: Request, call_next):
             request.scope["path"] = f"/api{path}"
         return await call_next(request)
 
-    # 4. Asosiy domen (localhost, 127.0.0.1 yoki devstartbridge.uz):
+    # 4. Asosiy domen (devstartbridge.uz, localhost, 127.0.0.1):
     # Agar foydalanuvchi to'g'ridan-to'g'ri /admin yoki /mentor sahifalariga ruxsatsiz kirishga urinsa,
     # ular xavfsizlik maqsadida darhol katta saytga (bosh sahifaga) yo'naltiriladi!
     if path in ["/admin", "/admin/", "/admin.html", "/mentor", "/mentor/", "/mentor.html"]:
         return RedirectResponse(url="/", status_code=302)
 
-    # Agar asosiy domenda (katta saytda) /api/ ga so'rov kelsa, uni api.localhost ga yo'naltiramiz (307 Temporary Redirect)
+    # Agar asosiy domenda (katta saytda) /api/ ga so'rov kelsa, uni api ga yo'naltiramiz (307 Temporary Redirect)
     if path.startswith("/api/"):
         port_suffix = f":{request.url.port}" if request.url.port else ""
-        if "localhost" in host_header or "127.0.0.1" in host_header:
+        query_str = f"?{request.url.query}" if request.url.query else ""
+        if "devstartbridge.uz" in host_header:
+            scheme = request.headers.get("x-forwarded-proto", request.url.scheme) or "https"
+            return RedirectResponse(
+                url=f"{scheme}://api.devstartbridge.uz{path}{query_str}",
+                status_code=307
+            )
+        elif "localhost" in host_header or "127.0.0.1" in host_header:
             api_host = f"api.localhost{port_suffix}"
+            return RedirectResponse(
+                url=f"{request.url.scheme}://{api_host}{path}{query_str}",
+                status_code=307
+            )
         else:
             api_host = f"api.{host_header}"
-        query_str = f"?{request.url.query}" if request.url.query else ""
-        return RedirectResponse(
-            url=f"{request.url.scheme}://{api_host}{path}{query_str}",
-            status_code=307
-        )
+            return RedirectResponse(
+                url=f"{request.url.scheme}://{api_host}{path}{query_str}",
+                status_code=307
+            )
 
-    # Agar asosiy domenda /docs yoki /redoc ochilsa, api.localhost ga yo'naltiramiz
+    # Agar asosiy domenda /docs yoki /redoc ochilsa, api ga yo'naltiramiz
     if path in ["/docs", "/redoc"]:
         port_suffix = f":{request.url.port}" if request.url.port else ""
-        if "localhost" in host_header or "127.0.0.1" in host_header:
-            api_host = f"api.localhost{port_suffix}"
+        if "devstartbridge.uz" in host_header:
+            scheme = request.headers.get("x-forwarded-proto", request.url.scheme) or "https"
+            return RedirectResponse(
+                url=f"{scheme}://api.devstartbridge.uz{path}",
+                status_code=302
+            )
+        elif "localhost" in host_header or "127.0.0.1" in host_header:
+            return RedirectResponse(
+                url=f"{request.url.scheme}://api.localhost{port_suffix}{path}",
+                status_code=302
+            )
         else:
-            api_host = f"api.{host_header}"
-        return RedirectResponse(
-            url=f"{request.url.scheme}://{api_host}{path}",
-            status_code=302
-        )
+            return RedirectResponse(
+                url=f"{request.url.scheme}://api.{host_header}{path}",
+                status_code=302
+            )
 
     return await call_next(request)
 
 # Maxsus 404, 403, 401 va Redirect Xatoliklar Handlerlari (Chiroyli 404 Page)
 @app.exception_handler(StarletteHTTPException)
 async def custom_http_exception_handler(request: Request, exc: StarletteHTTPException):
+    target_404 = get_404_target(request)
+
     # 301, 302, 303, 307 Redirectlarni to'g'ridan-to'g'ri manzilga yo'naltirish
     if exc.status_code in [301, 302, 303, 307, 308]:
         headers = getattr(exc, "headers", {}) or {}
-        location = headers.get("Location") or "http://localhost:8000/404"
+        location = headers.get("Location") or target_404
         return RedirectResponse(url=location, status_code=exc.status_code)
 
     if exc.status_code == 401:
         headers = getattr(exc, "headers", None) or {}
         accept_header = request.headers.get("accept", "")
-        # Brauzer so'rovi bo'lsa (bekor qilinsa yoki xato bo'lsa), qora JSON o'rniga avtomatik localhost:8000/404 ga o'tkazish
+        # Brauzer so'rovi bo'lsa (bekor qilinsa yoki xato bo'lsa), qora JSON o'rniga avtomatik 404 ga o'tkazish
         if "text/html" in accept_header or "*/*" in accept_header:
-            html_cancel_redirect = """<!DOCTYPE html>
+            html_cancel_redirect = f"""<!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="utf-8">
   <title>404 — Sahifa Topilmadi</title>
-  <meta http-equiv="refresh" content="0; url=http://localhost:8000/404">
-  <script>window.location.replace("http://localhost:8000/404");</script>
+  <meta http-equiv="refresh" content="0; url={target_404}">
+  <script>window.location.replace("{target_404}");</script>
 </head>
 <body style="background:#f4f9fd; font-family:sans-serif; text-align:center; padding-top:100px;">
-  <p>Sahifa topilmadi. Yo'naltirilmoqda... <a href="http://localhost:8000/404">http://localhost:8000/404</a></p>
+  <p>Sahifa topilmadi. Yo'naltirilmoqda... <a href="{target_404}">{target_404}</a></p>
 </body>
 </html>"""
             return HTMLResponse(content=html_cancel_redirect, status_code=401, headers=headers)
@@ -279,14 +329,14 @@ async def custom_http_exception_handler(request: Request, exc: StarletteHTTPExce
 
     if exc.status_code == 403:
         accept_header = request.headers.get("accept", "")
-        # Boshqa Gmail yoki ruxsatsiz hisob bo'lsa brauzerda avtomatik localhost:8000/404 ga yo'naltirish
+        # Boshqa Gmail yoki ruxsatsiz hisob bo'lsa brauzerda avtomatik 404 ga yo'naltirish
         if "text/html" in accept_header or "*/*" in accept_header:
-            return RedirectResponse(url="http://localhost:8000/404", status_code=302)
+            return RedirectResponse(url=target_404, status_code=302)
         if request.url.path.startswith("/api/") or "application/json" in accept_header:
             return JSONResponse(status_code=403, content={"detail": exc.detail or "Kirish taqiqlangan (Forbidden)"})
         if os.path.exists("web/404.html"):
             return FileResponse("web/404.html", status_code=404)
-        return RedirectResponse(url="http://localhost:8000/404", status_code=302)
+        return RedirectResponse(url=target_404, status_code=302)
 
     if exc.status_code == 404:
         accept_header = request.headers.get("accept", "")
@@ -460,17 +510,17 @@ def verify_docs_authorized_user(
                 return u
             else:
                 logger.warning(f"Boshqa Gmail yoki ruxsat etilmagan hisob orqali docs ga urinish: {u.email or u.phone}")
-                # Parol login to'g'ri bo'lmasa yoki boshqa gmail bo'lsa localhost:8000/404 ga o'tsin avto
+                # Parol login to'g'ri bo'lmasa yoki boshqa gmail bo'lsa 404 ga o'tsin avto
                 raise HTTPException(
                     status_code=status.HTTP_302_FOUND,
-                    headers={"Location": "http://localhost:8000/404"}
+                    headers={"Location": get_404_target(request)}
                 )
         else:
             logger.warning(f"Docs login/parol xato: {ident}")
-            # Parol login to'g'ri bo'lmasa localhost:8000/404 ga o'tsin avto
+            # Parol login to'g'ri bo'lmasa 404 ga o'tsin avto
             raise HTTPException(
                 status_code=status.HTTP_302_FOUND,
-                headers={"Location": "http://localhost:8000/404"}
+                headers={"Location": get_404_target(request)}
             )
 
     # 3. Tizimga kirmagan bo'lsa, brauzerdan login so'rash (eskisi: brauzer Basic Auth oynasi)
@@ -580,7 +630,7 @@ def get_admin_page(request: Request):
             return FileResponse("web/admin.html")
         return JSONResponse({"detail": "Admin sahifasi topilmadi"}, status_code=404)
     # Asosiy domenda /admin ga kirilsa asosiy saytga qaytariladi
-    return RedirectResponse(url="http://localhost:8000/", status_code=302)
+    return RedirectResponse(url="https://devstartbridge.uz/" if "devstartbridge.uz" in host_header else "/", status_code=302)
 
 
 @app.get("/404", include_in_schema=False)
@@ -595,14 +645,14 @@ def get_404_page():
 @app.get("/mentor.html", include_in_schema=False)
 def get_mentor_page(request: Request):
     host_header = request.headers.get("host", "").split(":")[0].lower()
-    if host_header in [f"{settings.MANAGER_SUBDOMAIN}.localhost", settings.MANAGER_SUBDOMAIN, "mentor.localhost", "mentor", "mentor.devstartbridge.uz", "manager.devstartbridge.uz"]:
+    if host_header in [f"{settings.MANAGER_SUBDOMAIN}.localhost", f"{settings.MANAGER_SUBDOMAIN}.devstartbridge.uz", settings.MANAGER_SUBDOMAIN, "mentor.localhost", "mentor", "mentor.devstartbridge.uz", "manager.devstartbridge.uz"]:
         if os.path.exists("web/mentor.html"):
             return FileResponse("web/mentor.html")
         if os.path.exists("web/404.html"):
             return FileResponse("web/404.html", status_code=404)
         return JSONResponse({"detail": "Mentor sahifasi topilmadi"}, status_code=404)
     # Asosiy domenda /mentor ga kirilsa asosiy saytga qaytariladi
-    return RedirectResponse(url="/", status_code=302)
+    return RedirectResponse(url="https://devstartbridge.uz/" if "devstartbridge.uz" in host_header else "/", status_code=302)
 
 
 @app.get("/mentor.css", include_in_schema=False)
@@ -630,10 +680,10 @@ def get_root_index_page():
 def root(request: Request):
     """
     Subdomainlarga qarab tegishli panel yoki asosiy saytni uzatish:
-    - mkmkmkmkmkwoqqpsow.localhost:8000 -> Admin Panel
-    - manager.localhost:8000 -> Menejer / Mentor Portali
-    - api.localhost:8000 -> API Holati / Docs
-    - localhost:8000 -> Asosiy foydalanuvchilar sayti (index.html)
+    - mkmkmkmkmkwoqqpsow.devstartbridge.uz -> Admin Panel
+    - manager.devstartbridge.uz -> Menejer / Mentor Portali
+    - api.devstartbridge.uz -> API Holati / Docs
+    - devstartbridge.uz -> Asosiy foydalanuvchilar sayti (index.html)
     """
     host_header = request.headers.get("host", "").split(":")[0].lower()
 
@@ -641,11 +691,11 @@ def root(request: Request):
         if os.path.exists("web/admin.html"):
             return FileResponse("web/admin.html")
 
-    if host_header in [f"{settings.MANAGER_SUBDOMAIN}.localhost", settings.MANAGER_SUBDOMAIN, "mentor.localhost", "mentor", "mentor.devstartbridge.uz", "manager.devstartbridge.uz"]:
+    if host_header in [f"{settings.MANAGER_SUBDOMAIN}.localhost", f"{settings.MANAGER_SUBDOMAIN}.devstartbridge.uz", settings.MANAGER_SUBDOMAIN, "mentor.localhost", "mentor", "mentor.devstartbridge.uz", "manager.devstartbridge.uz"]:
         if os.path.exists("web/mentor.html"):
             return FileResponse("web/mentor.html")
 
-    if host_header in [f"{settings.API_SUBDOMAIN}.localhost", settings.API_SUBDOMAIN]:
+    if host_header in [f"{settings.API_SUBDOMAIN}.localhost", f"{settings.API_SUBDOMAIN}.devstartbridge.uz", settings.API_SUBDOMAIN, "api.devstartbridge.uz"]:
         return JSONResponse({
             "service": "DevStartBridge Central API",
             "docs": "/docs",
@@ -656,6 +706,11 @@ def root(request: Request):
     accept = request.headers.get("accept", "")
     if "text/html" in accept and "application/json" not in accept and os.path.exists("web/index.html"):
         return FileResponse("web/index.html")
+
+    is_prod = "devstartbridge.uz" in host_header
+    admin_url = "https://mkmkmkmkmkwoqqpsow.devstartbridge.uz/" if is_prod else f"http://{settings.ADMIN_SUBDOMAIN}.localhost:8000/"
+    manager_url = "https://manager.devstartbridge.uz/" if is_prod else f"http://{settings.MANAGER_SUBDOMAIN}.localhost:8000/"
+    api_url = "https://api.devstartbridge.uz/" if is_prod else f"http://{settings.API_SUBDOMAIN}.localhost:8000/"
 
     return JSONResponse({
         "project": settings.PROJECT_NAME,
@@ -668,9 +723,9 @@ def root(request: Request):
         "api_v1_prefix": settings.API_V1_STR,
         "unified_platform": "Web va Mobil qurilmalar uchun yagona backend va yagona API",
         "subdomains": {
-            "admin": f"http://{settings.ADMIN_SUBDOMAIN}.localhost:8000/",
-            "manager": f"http://{settings.MANAGER_SUBDOMAIN}.localhost:8000/",
-            "api": f"http://{settings.API_SUBDOMAIN}.localhost:8000/"
+            "admin": admin_url,
+            "manager": manager_url,
+            "api": api_url
         },
         "test_credentials": {
             "founder": {

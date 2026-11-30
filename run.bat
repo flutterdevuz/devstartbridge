@@ -9,10 +9,10 @@ echo Kutubxonalar tekshirilmoqda...
 pip install -r requirements.txt
 echo.
 echo ================================================================
-echo  🌐 Asosiy Web Sayt:          http://localhost:8000
-echo  🛡️ To'g'ridan-to'g'ri Admin: http://localhost:8000/admin
-echo  📖 Swagger API Docs:         http://localhost:8000/docs
-echo  👤 mentor panel:             http://localhost:8000/mentor
+echo  🌐 Asosiy Web Sayt:          https://devstartbridge.uz / http://localhost:8000
+echo  🛡️ Maxfiy Admin Panel:       https://mkmkmkmkmkwoqqpsow.devstartbridge.uz
+echo  👤 Mentor / Menejer Portali: https://manager.devstartbridge.uz
+echo  📖 Swagger API Docs:         https://api.devstartbridge.uz/docs
 echo ================================================================
 echo.
 python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload

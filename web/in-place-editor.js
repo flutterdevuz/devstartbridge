@@ -22,11 +22,11 @@
 
   function getEditorApiBase() {
     const loc = window.location;
+    if (loc && loc.hostname && loc.hostname.endsWith('devstartbridge.uz')) {
+      return `${loc.protocol}//api.devstartbridge.uz`;
+    }
     if (loc && loc.hostname && loc.hostname.endsWith('localhost')) {
       return `${loc.protocol}//api.localhost:${loc.port || '8000'}`;
-    }
-    if (loc && loc.hostname && loc.hostname.includes('devstartbridge.uz')) {
-      return `${loc.protocol}//api.devstartbridge.uz`;
     }
     return '';
   }

@@ -198,17 +198,17 @@ class SMSService:
         )
 
         # Foydalanuvchi ro'yxatdan o'tgan / onboard holati:
-        # Agar avval ro'yxatdan o'tgan bo'lsa (is_new_user == False) yoki user.is_onboarded True bo'lsa,
-        # yoki roli mavjud bo'lsa -> foydalanuvchi allaqachon onboard qilingan deb belgilanadi
-        is_onboarded = bool(
-            user.is_onboarded
-            or (not is_new_user)
-            or (user.role and user.role in [UserRole.FOUNDER, UserRole.SPECIALIST, UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.MENTOR])
-            or (user.full_name and user.full_name != f"Foydalanuvchi {phone[-4:]}")
-        )
-        if not user.is_onboarded and is_onboarded:
-            user.is_onboarded = True
-            db.commit()
+        # Yangi yaratilgan foydalanuvchi hech qachon avtomatik onboarded deb belgilanmaydi!
+        if is_new_user:
+            is_onboarded = False
+        else:
+            has_real_name = bool(user.full_name and not user.full_name.startswith("Foydalanuvchi "))
+            has_staff_role = bool(user.role and user.role in [UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.MENTOR, UserRole.MANAGER, UserRole.DEVELOPER])
+            is_onboarded = bool(user.is_onboarded and (has_real_name or has_staff_role))
+            if not user.is_onboarded and (has_real_name or has_staff_role):
+                is_onboarded = True
+                user.is_onboarded = True
+                db.commit()
 
         return True, "Muvaffaqiyatli", {
             "access_token": access_token,

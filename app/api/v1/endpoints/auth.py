@@ -235,11 +235,8 @@ def resend_phone_code(req: PhoneSendCodeRequest, db: Session = Depends(get_db)):
                 detail="Ushbu hisob faolsizlantirilgan"
             )
     elif flow == "register":
-        if existing_user:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Ushbu raqam allaqachon ro'yxatdan o'tgan"
-            )
+        # Qayta kod yuborishda ham send-code bilan bir xil mantiq
+        pass
 
     try:
         res = SMSService.send_code(db, req.phone_number, getattr(req, "email", None))

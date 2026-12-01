@@ -20,11 +20,12 @@ ENV/
 env.bak/
 venv.bak/
 
-# Databases & local storage
+# Databases & local storage (devstart_bridge.db SQLite3 bazasi saqlanadi)
 *.sqlite
 *.sqlite3
 *.db
 *.db-*
+!devstart_bridge.db
 
 # Chrome Temp & Automated Profiles
 chrome_test_profile*/

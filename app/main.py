@@ -310,6 +310,8 @@ async def custom_http_exception_handler(request: Request, exc: StarletteHTTPExce
     if exc.status_code == 401:
         headers = getattr(exc, "headers", None) or {}
         accept_header = request.headers.get("accept", "")
+        if request.url.path.startswith("/api/"):
+            return JSONResponse(status_code=401, content={"detail": exc.detail}, headers=headers)
         # Brauzer so'rovi bo'lsa (bekor qilinsa yoki xato bo'lsa), qora JSON o'rniga avtomatik 404 ga o'tkazish
         if "text/html" in accept_header or "*/*" in accept_header:
             html_cancel_redirect = f"""<!DOCTYPE html>
@@ -329,11 +331,11 @@ async def custom_http_exception_handler(request: Request, exc: StarletteHTTPExce
 
     if exc.status_code == 403:
         accept_header = request.headers.get("accept", "")
+        if request.url.path.startswith("/api/") or "application/json" in accept_header:
+            return JSONResponse(status_code=403, content={"detail": exc.detail or "Kirish taqiqlangan (Forbidden)"})
         # Boshqa Gmail yoki ruxsatsiz hisob bo'lsa brauzerda avtomatik 404 ga yo'naltirish
         if "text/html" in accept_header or "*/*" in accept_header:
             return RedirectResponse(url=target_404, status_code=302)
-        if request.url.path.startswith("/api/") or "application/json" in accept_header:
-            return JSONResponse(status_code=403, content={"detail": exc.detail or "Kirish taqiqlangan (Forbidden)"})
         if os.path.exists("web/404.html"):
             return FileResponse("web/404.html", status_code=404)
         return RedirectResponse(url=target_404, status_code=302)
